@@ -52,33 +52,9 @@
     overflow: hidden;
   }
 
-  .progress-track {
-    position: absolute;
-    top: 86px;
-    left: 64px;
-    right: 64px;
-    height: 6px;
-    display: flex;
-    gap: 10px;
-    z-index: 25;
-  }
-  .progress-seg {
-    flex: 1;
-    height: 6px;
-    background: var(--track-bg);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: var(--accent);
-    border-radius: 999px;
-  }
-
   .topbar {
     position: absolute;
-    top: 118px;
+    top: 106px;
     left: 64px;
     right: 64px;
     display: flex;
@@ -505,12 +481,61 @@
     z-index: 30;
     filter: drop-shadow(0 6px 10px rgba(0,0,0,0.28));
   }
+
+  /* Minimal Cover Intro */
+  .intro-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 76px;
+    z-index: 18;
+  }
+  .intro-pill {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--secondary);
+    background: var(--secondary-bg);
+    border: 1.5px solid var(--accent-soft);
+    padding: 10px 24px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+    margin-bottom: 40px;
+  }
+  .intro-title {
+    font-size: 82px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: var(--ink);
+    max-width: 920px;
+  }
+  .intro-title-accent {
+    color: var(--accent);
+  }
+  .intro-rule {
+    width: 110px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    margin: 42px auto 34px;
+  }
+  .intro-sub {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 22px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
 </style>
 </head>
 <body>
 <div class="canvas" id="root">
-  <div class="progress-track" id="progressTrack"></div>
-
   <div class="topbar">
     <div class="brand">
       <img src="../assets/logo.png" alt="logo" />
@@ -529,7 +554,9 @@
 
   <div class="stage" id="stage"></div>
 
-  <div class="subtitle-bar">
+  <div class="intro-cover" id="introCover" style="display:none;"></div>
+
+  <div class="subtitle-bar" id="subtitleBar">
     <div class="subtitle-pill" id="subtitlePill"></div>
     <div class="footer-meta" id="footerMeta"></div>
   </div>
@@ -626,10 +653,18 @@
     LAST_SCENE_IDX = -1;
     applyTheme(spec.theme);
     document.getElementById('topicBadge').textContent = spec.badge || spec.pillar || 'DATA & AI';
-    const track = document.getElementById('progressTrack');
-    track.innerHTML = spec.scenes.map((_, i) =>
-      `<div class="progress-seg"><div class="progress-fill" id="pfill-${i}"></div></div>`
-    ).join('');
+    const words = String(spec.title || '').trim().split(/\s+/);
+    const splitAt = Math.max(1, Math.ceil(words.length / 2));
+    const line1 = words.slice(0, splitAt).join(' ');
+    const line2 = words.slice(splitAt).join(' ');
+    document.getElementById('introCover').innerHTML = `
+      <div class="intro-pill">${esc(spec.badge || spec.pillar || 'DATA & AI')}</div>
+      <div class="intro-title">
+        ${esc(line1)}${line2 ? `<br><span class="intro-title-accent">${esc(line2)}</span>` : ''}
+      </div>
+      <div class="intro-rule"></div>
+      <div class="intro-sub">EXPLAINED IN 30 SECONDS</div>
+    `;
   };
 
   function buildSceneMarkup(scene) {
@@ -835,6 +870,28 @@
 
   window.renderAtTime = function(tSec) {
     if (!REEL_SPEC || !TIMINGS.length) return;
+    const introEl = document.getElementById('introCover');
+    const stageEl = document.getElementById('stage');
+    const headEl = document.querySelector('.headline-wrap');
+    const subEl = document.getElementById('subtitleBar');
+
+    if (tSec < TIMINGS[0].start) {
+      introEl.style.display = 'flex';
+      stageEl.style.display = 'none';
+      headEl.style.display = 'none';
+      subEl.style.display = 'none';
+      const dur = Math.max(0.2, TIMINGS[0].start);
+      const enterCover = easeOutCubic(Math.min(1, tSec / 0.35));
+      introEl.style.opacity = 0.4 + 0.6 * enterCover;
+      introEl.style.transform = `translateY(${(1 - enterCover) * 16}px)`;
+      return;
+    }
+
+    introEl.style.display = 'none';
+    stageEl.style.display = 'block';
+    headEl.style.display = 'block';
+    subEl.style.display = 'flex';
+
     let idx = TIMINGS.length - 1;
     for (let i = 0; i < TIMINGS.length; i++) {
       if (tSec < TIMINGS[i].end) { idx = i; break; }
@@ -843,14 +900,6 @@
     const scene = REEL_SPEC.scenes[idx];
     const localT = Math.max(0, tSec - timing.start);
     const p = clamp01(localT / Math.max(0.1, timing.duration));
-
-    TIMINGS.forEach((tm, i) => {
-      const fill = document.getElementById(`pfill-${i}`);
-      if (!fill) return;
-      if (i < idx) fill.style.width = '100%';
-      else if (i > idx) fill.style.width = '0%';
-      else fill.style.width = `${(p * 100).toFixed(1)}%`;
-    });
 
     if (idx !== LAST_SCENE_IDX) {
       LAST_SCENE_IDX = idx;

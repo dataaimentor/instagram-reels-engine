@@ -57,10 +57,11 @@ class ReelsPipelineTest(unittest.TestCase):
 
     def test_procedural_audio_builds_master_wav(self):
         with tempfile.TemporaryDirectory() as tmp:
-            wav, timings = audio.build_audio_track(SAMPLE["scenes"], Path(tmp), use_tts=False)
+            wav, timings = audio.build_audio_track(SAMPLE["scenes"], Path(tmp), use_tts=False, intro_sec=1.6)
             self.assertTrue(wav.exists())
             self.assertGreater(wav.stat().st_size, 50_000)
             self.assertEqual(len(timings), 5)
+            self.assertAlmostEqual(timings[0]["start"], 1.6, places=2)
 
     def test_mark_posted_wraps_cleanly(self):
         with tempfile.TemporaryDirectory() as tmp:

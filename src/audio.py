@@ -96,6 +96,7 @@ def build_audio_track(
     scenes: list[dict],
     work_dir: Path,
     use_tts: bool = True,
+    intro_sec: float = 0.0,
 ) -> tuple[Path, list[dict]]:
     """Create smooth per-scene voiceovers + gentle background bed.
 
@@ -105,8 +106,22 @@ def build_audio_track(
     ffmpeg = ffmpeg_exe()
     clip_paths: list[Path] = []
     timings: list[dict] = []
-    cursor = 0.0
+    cursor = max(0.0, float(intro_sec))
     pad_between = 0.22
+
+    if cursor > 0.0:
+        intro_wav = work_dir / "voice_intro.wav"
+        subprocess.run(
+            [
+                ffmpeg, "-y", "-f", "lavfi",
+                "-i", f"anullsrc=r={SAMPLE_RATE}:cl=mono",
+                "-t", f"{cursor:.3f}",
+                str(intro_wav),
+            ],
+            check=True,
+            capture_output=True,
+        )
+        clip_paths.append(intro_wav)
 
     for idx, scene in enumerate(scenes):
         narration = str(scene.get("narration", "")).strip()

@@ -26,6 +26,9 @@ def _launch_browser(pw):
         return pw.chromium.launch(channel="msedge", headless=True, args=args)
 
 
+INTRO_SEC = float(os.environ.get("REEL_INTRO_SEC", "1.6"))
+
+
 def render_reel(
     spec: dict,
     out_dir: Path,
@@ -35,7 +38,9 @@ def render_reel(
     """Render spec into out_dir/reel.mp4 + out_dir/cover.jpg, returning (mp4, cover, info)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     audio_dir = out_dir / "_audio"
-    master_wav, timings = audio.build_audio_track(spec["scenes"], audio_dir, use_tts=use_tts)
+    master_wav, timings = audio.build_audio_track(
+        spec["scenes"], audio_dir, use_tts=use_tts, intro_sec=INTRO_SEC
+    )
     total_duration = timings[-1]["end"] + 0.35
     total_frames = max(1, round(total_duration * fps))
 
@@ -73,7 +78,7 @@ def render_reel(
             page.evaluate("([s, t]) => window.initReel(s, t)", [spec, timings])
 
             assert ff_proc.stdin is not None
-            cover_frame = min(total_frames - 1, round(min(timings[0]["duration"] * 0.65, 1.5) * fps))
+            cover_frame = min(total_frames - 1, round(min(INTRO_SEC * 0.55 if INTRO_SEC > 0 else 1.0, 1.0) * fps))
             for frame in range(total_frames):
                 t = frame / fps
                 page.evaluate(f"window.renderAtTime({t:.4f})")
