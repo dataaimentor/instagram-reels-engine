@@ -1,4 +1,12 @@
 {
-  "next_topic_index": 0,
-  "posted": []
+  "next_topic_index": 1,
+  "posted": [
+    {
+      "date": "2026-11-29",
+      "slug": "how-mcp-works",
+      "tag": "reel-2026-11-29-how-mcp-works",
+      "archive_dir": "archive/2026-11-29-how-mcp-works",
+      "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-11-29-how-mcp-works/reel.mp4"
+    }
+  ]
 }

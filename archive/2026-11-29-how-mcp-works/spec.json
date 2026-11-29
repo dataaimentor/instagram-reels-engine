@@ -1,0 +1,139 @@
+{
+  "badge": "MCP \u00b7 AI AGENTS",
+  "hook_summary": "Stop writing custom API integrations for every LLM. Model Context Protocol standardizes how AI connects to tools and data.",
+  "scenes": [
+    {
+      "type": "hub_flow",
+      "headline": "STOP CUSTOM GLUE",
+      "accent_headline": "ONE PROTOCOL WINS",
+      "narration": "Connecting LLMs to internal databases and APIs used to require messy custom glue code for every tool. MCP fixes that.",
+      "subtitle": "THE USB-C STANDARD FOR AI AGENTS",
+      "center_label": "MCP CLIENT",
+      "center_sub": "HOST LLM",
+      "nodes": [
+        {
+          "label": "POSTGRES DB",
+          "tag": "SQL",
+          "status": "LIVE"
+        },
+        {
+          "label": "GITHUB REPO",
+          "tag": "GIT",
+          "status": "LIVE"
+        },
+        {
+          "label": "SLACK API",
+          "tag": "CHAT",
+          "status": "LIVE"
+        },
+        {
+          "label": "LOCAL FILES",
+          "tag": "FS",
+          "status": "LIVE"
+        },
+        {
+          "label": "BRAVE SEARCH",
+          "tag": "WEB",
+          "status": "LIVE"
+        },
+        {
+          "label": "KAFKA QUEUE",
+          "tag": "STREAM",
+          "status": "LIVE"
+        }
+      ],
+      "footer": "N TOOLS CONNECTED VIA 1 OPEN STANDARD"
+    },
+    {
+      "type": "pipeline_flow",
+      "headline": "HOW MCP WORKS",
+      "accent_headline": "CLIENT TO SERVER",
+      "narration": "The client discovers tools, sends JSON-RPC requests to MCP servers, and gets structured data back instantly.",
+      "subtitle": "UNIVERSAL JSON-RPC EXECUTION PIPELINE",
+      "steps": [
+        {
+          "step": "01",
+          "title": "HOST INITIALIZE",
+          "detail": "Client negotiates capabilities"
+        },
+        {
+          "step": "02",
+          "title": "TOOL DISCOVERY",
+          "detail": "Server exposes tools and schemas"
+        },
+        {
+          "step": "03",
+          "title": "LLM TOOL CALL",
+          "detail": "Model selects tool with arguments"
+        },
+        {
+          "step": "04",
+          "title": "SERVER EXECUTE",
+          "detail": "MCP server queries local or remote API"
+        },
+        {
+          "step": "05",
+          "title": "CONTEXT RETURN",
+          "detail": "Structured context sent back to LLM"
+        }
+      ],
+      "footer": "SECURE LOCAL OR REMOTE TRANSPORT"
+    },
+    {
+      "type": "code_terminal",
+      "headline": "BUILD AN MCP TOOL",
+      "accent_headline": "FAST PYTHON SDK",
+      "narration": "With the Python MCP SDK, you expose a production tool in under ten lines using a simple decorator.",
+      "subtitle": "PYTHON FASTMCP SERVER DEFINITION",
+      "filename": "server.py",
+      "lang": "python",
+      "code": [
+        "from mcp.server.fastmcp import FastMCP",
+        "",
+        "mcp = FastMCP(\"DataEngine\")",
+        "",
+        "@mcp.tool()",
+        "def run_query(sql: str) -> dict:",
+        "    \"\"\"Query the operational warehouse.\"\"\"",
+        "    return db.execute(sql).fetchall()",
+        "",
+        "mcp.run(transport=\"stdio\")"
+      ],
+      "status": "MCP SERVER READY \u00b7 STDIO LISTENING"
+    },
+    {
+      "type": "clock_cycle",
+      "headline": "AGENT CYCLE",
+      "accent_headline": "CONTINUOUS LOOP",
+      "narration": "MCP standardizes tools, resources, and prompts, letting agents reason and act in a continuous loop without breaking.",
+      "subtitle": "THE STANDARD AGENT EXECUTION LIFECYCLE",
+      "center_label": "MCP CORE",
+      "ring_items": [
+        "PROMPT",
+        "REASON",
+        "DISCOVER",
+        "EXECUTE",
+        "VALIDATE",
+        "RESPOND"
+      ],
+      "footer": "STANDARDIZED PROTOCOL FOR AUTONOMY"
+    },
+    {
+      "type": "cta_card",
+      "headline": "SCALE YOUR AGENTS",
+      "accent_headline": "BUILD WITH MCP",
+      "narration": "Stop writing custom connectors. Build standard MCP servers once and connect your agents to anything.",
+      "subtitle": "MODERN AGENT ARCHITECTURE BLUEPRINT",
+      "takeaways": [
+        "One standard replaces bespoke tool integrations",
+        "Secure boundaries between LLMs and sensitive data",
+        "Works across Claude Desktop, IDEs, and custom apps"
+      ],
+      "cta_title": "MASTER MODERN AI ENGINEERING",
+      "cta_button": "FOLLOW @DATAAIMENTOR ->"
+    }
+  ],
+  "slug": "how-mcp-works",
+  "pillar": "MCP & AI Agents",
+  "title": "How MCP Connects AI to Everything"
+}
