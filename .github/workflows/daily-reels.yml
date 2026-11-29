@@ -2,8 +2,8 @@ name: Daily Data & AI Animated Reels
 
 on:
   schedule:
-    # 13:30 UTC = 7:00 PM IST daily
-    - cron: "30 13 * * *"
+    # 01:30 UTC = 7:00 AM IST daily
+    - cron: "30 1 * * *"
   workflow_dispatch:
     inputs:
       publish:
@@ -68,7 +68,7 @@ jobs:
           if [ "$(gh release view "$TAG" --json isDraft -q .isDraft 2>/dev/null || true)" = "true" ]; then
             gh release delete "$TAG" --yes
           fi
-          gh release create "$TAG" output/reel.mp4 output/cover.jpg --title "$TITLE" --notes-file output/caption.txt
+          gh release create "$TAG" output/reel.mp4 --title "$TITLE" --notes-file output/caption.txt
 
       - name: Direct Instagram Graph API publish (optional zero-Zapier mode)
         if: env.PUBLISH == 'true' && vars.DIRECT_IG_PUBLISH == 'true'
@@ -81,13 +81,13 @@ jobs:
         if: env.PUBLISH == 'true'
         run: |
           python src/generate.py --mark-posted
-          REELS_DIR=$(python -c "import json; print(json.load(open('output/post.json'))['reels_dir'])")
-          mkdir -p "$REELS_DIR"
-          cp output/reel.mp4 output/cover.jpg output/spec.json output/caption.txt "$REELS_DIR/"
+          ARCHIVE_DIR=$(python -c "import json; print(json.load(open('output/post.json'))['archive_dir'])")
+          mkdir -p "$ARCHIVE_DIR"
+          cp output/reel.mp4 output/cover.jpg output/spec.json output/caption.txt "$ARCHIVE_DIR/"
           cp output/post.json latest_post.json
           git config user.name "dataaimentor-bot"
           git config user.email "dataaimentor-bot@users.noreply.github.com"
-          git add history.json latest_post.json reels/
+          git add history.json latest_post.json archive/
           git commit -m "chore: add generated Data & AI reel"
           git pull --rebase
           git push

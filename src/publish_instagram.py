@@ -77,7 +77,7 @@ def main() -> int:
     caption = (ROOT / "output" / "caption.txt").read_text(encoding="utf-8")
     tag = meta["tag"]
     video_url = f"https://github.com/{repo}/releases/download/{tag}/reel.mp4"
-    cover_url = f"https://github.com/{repo}/releases/download/{tag}/cover.jpg"
+    cover_url = None
     media_id = publish_reel(video_url, caption, cover_url)
     print(f"Published Instagram Reel directly via Graph API: media_id={media_id}")
     return 0

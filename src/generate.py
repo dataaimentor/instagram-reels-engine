@@ -324,7 +324,7 @@ def mark_posted() -> None:
         "date": meta["date"],
         "slug": meta["slug"],
         "tag": meta["tag"],
-        "reels_dir": meta.get("reels_dir", ""),
+        "archive_dir": meta.get("archive_dir", ""),
         "video_url": meta.get("video_url", ""),
     })
     write_json(HISTORY, history)
@@ -351,7 +351,7 @@ def main() -> int:
 
     today = datetime.now(IST).strftime("%Y-%m-%d")
     tag = f"reel-{today}-{spec['slug']}"
-    reels_dir = f"reels/{today}-{spec['slug']}"
+    archive_dir = f"archive/{today}-{spec['slug']}"
     repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
     branch = os.environ.get("GITHUB_REF_NAME", "main").strip() or "main"
     mp4_path, cover_path, info = render.render_reel(spec, OUT, use_tts=not args.no_tts)
@@ -359,7 +359,7 @@ def main() -> int:
     write_json(OUT / "spec.json", spec)
     (OUT / "caption.txt").write_text(caption, encoding="utf-8")
     video_url = (
-        f"https://raw.githubusercontent.com/{repo}/{branch}/{reels_dir}/reel.mp4"
+        f"https://raw.githubusercontent.com/{repo}/{branch}/{archive_dir}/reel.mp4"
         if repo
         else str(mp4_path)
     )
@@ -368,7 +368,7 @@ def main() -> int:
         "slug": spec["slug"],
         "tag": tag,
         "title": spec["title"],
-        "reels_dir": reels_dir,
+        "archive_dir": archive_dir,
         "video": str(mp4_path.relative_to(ROOT)),
         "cover": str(cover_path.relative_to(ROOT)),
         "video_url": video_url,
