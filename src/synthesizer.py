@@ -2,12 +2,13 @@
 
 Generates structurally varied, deeply technical, verified Instagram Reel specs
 without requiring external API keys, tokens, or credit cards.
-Supports 5 distinct visual archetypes:
-  0. Comparison & Benchmark Breakdown (concept_cards -> comparison_table -> code_terminal -> metric_callout -> cta_card)
-  1. Architecture & Pipeline Flow (hub_flow -> pipeline_flow -> code_terminal -> clock_cycle -> cta_card)
-  2. Practical Deep Dive (concept_cards -> pipeline_flow -> grid_matrix -> comparison_table -> cta_card)
-  3. Developer Quickstart (hub_flow -> code_terminal -> comparison_table -> metric_callout -> cta_card)
-  4. Autonomous Agent Workflow (clock_cycle -> concept_cards -> code_terminal -> grid_matrix -> cta_card)
+Supports 6 distinct visual archetypes where each starts with a DIFFERENT visual element:
+  0. Comparison Battle (comparison_table -> concept_cards -> code_terminal -> metric_callout -> cta_card)
+  1. Metric First (metric_callout -> concept_cards -> code_terminal -> grid_matrix -> cta_card)
+  2. Code Deepdive (code_terminal -> comparison_table -> pipeline_flow -> metric_callout -> cta_card)
+  3. Agentic Loop (clock_cycle -> concept_cards -> code_terminal -> grid_matrix -> cta_card)
+  4. Concept Pipeline (concept_cards -> pipeline_flow -> grid_matrix -> comparison_table -> cta_card)
+  5. Hub Comparison (hub_flow -> comparison_table -> code_terminal -> metric_callout -> cta_card)
 """
 
 from __future__ import annotations
@@ -16,11 +17,12 @@ import re
 from typing import Any
 
 ARCHETYPES = (
-    "comparison_breakdown",
-    "architecture_blueprint",
-    "practical_deep_dive",
-    "developer_quickstart",
-    "agentic_workflow",
+    "comparison_battle",
+    "metric_first",
+    "code_deepdive",
+    "agentic_loop",
+    "concept_pipeline",
+    "hub_comparison",
 )
 
 
@@ -54,7 +56,7 @@ TOPIC_DATA: dict[str, dict[str, Any]] = {
                 "    collection_name='kb',",
                 "    prefetch=[",
                 "        models.Prefetch(query=dense_vec, limit=20),",
-                "        models.Prefetch(query=sparse_tokens, limit=20),",
+                "        models.Prefetch(query=sparse, limit=20),",
                 "    ],",
                 "    query=models.FusionQuery(fusion='rrf'),",
                 "    limit=5,",
@@ -115,11 +117,20 @@ TOPIC_DATA: dict[str, dict[str, Any]] = {
                 "mcp.run()",
             ],
         },
-        "clock_cycle": {
-            "center_label": "MCP",
-            "ring_items": ["HOST", "CLIENT", "SERVER", "TOOLS", "RESOURCES", "PROMPTS"],
-            "footer": "STANDARDIZED PROTOCOL LIFECYCLE",
+        "comparison_table": {
+            "col_feature": "STANDARD", "col_old": "CUSTOM ADAPTERS", "col_new": "MCP PROTOCOL",
+            "rows": [
+                {"feature": "GLUE CODE", "old_val": "✗ 100+ CLIENTS", "new_val": "✓ 1 STANDARD"},
+                {"feature": "TOOL DISCOVERY", "old_val": "✗ HARDCODED JSON", "new_val": "✓ DYNAMIC SCHEMA"},
+                {"feature": "MAINTENANCE", "old_val": "✗ HIGH OVERHEAD", "new_val": "✓ ZERO PER AGENT"},
+                {"feature": "PORTABILITY", "old_val": "✗ VENDOR LOCKED", "new_val": "✓ ANY AI CLIENT"},
+            ],
         },
+        "metric_callout": [
+            {"stat": "100%", "tag": "STANDARDIZED", "label": "Unified protocol across databases, files, and APIs"},
+            {"stat": "0", "tag": "CUSTOM ADAPTERS", "label": "Write tool server once and reuse across any agent"},
+            {"stat": "< 5ms", "tag": "TOOL DISCOVERY", "label": "Instant JSON schema reflection over standard transports"},
+        ],
         "takeaways": [
             "MCP is the USB-C standard for AI applications",
             "Write your server once and reuse across any agent",
@@ -321,7 +332,7 @@ def synthesize_spec(topic: dict, topic_index: int = 0) -> dict[str, Any]:
     slug = topic.get("slug", "")
     data = TOPIC_DATA.get(slug) or _generic_topic_data(topic)
 
-    # 5 rotating archetypes
+    # 6 rotating archetypes (each starts with a different visual scene)
     archetype_idx = topic_index % len(ARCHETYPES)
     archetype = ARCHETYPES[archetype_idx]
 
@@ -348,34 +359,34 @@ def synthesize_spec(topic: dict, topic_index: int = 0) -> dict[str, Any]:
         "cta_button": "FOLLOW @DATAAIMENTOR ->",
     }
 
-    # Build scenes based on the selected Archetype
-    if archetype == "comparison_breakdown":
-        # Style 0: concept_cards -> comparison_table -> code_terminal -> metric_callout -> cta_card
+    # Build scenes based on the selected Archetype (6 distinct structural flows)
+    if archetype == "comparison_battle":
+        # Style 0: comparison_table -> concept_cards -> code_terminal -> metric_callout -> cta_card
         comp = data.get("comparison_table") or _generic_topic_data(topic)["comparison_table"]
+        cards = data.get("concept_cards") or _generic_topic_data(topic)["concept_cards"]
         code = data.get("code_terminal") or _generic_topic_data(topic)["code_terminal"]
         metrics = data.get("metric_callout") or _generic_topic_data(topic)["metric_callout"]
-        cards = data.get("concept_cards") or _generic_topic_data(topic)["concept_cards"]
         scenes = [
-            {
-                "type": "concept_cards",
-                "headline": h1,
-                "accent_headline": h2,
-                "narration": f"Here is how modern engineering rethinks {topic.get('title', 'this concept')}.",
-                "subtitle": "KEY ARCHITECTURAL PILLARS",
-                "cards": cards[:3],
-                "footer": "3 CORE PRINCIPLES",
-            },
             {
                 "type": "comparison_table",
                 "headline": "OLD WAY VS",
                 "accent_headline": "MODERN STACK.",
-                "narration": "Compare the traditional bottlenecks against the modern AI-native standard.",
+                "narration": f"Here is how {topic.get('title', 'this technology')} compares to legacy approaches.",
                 "subtitle": "HEAD-TO-HEAD COMPARISON",
                 "col_feature": comp.get("col_feature", "FEATURE"),
                 "col_old": comp.get("col_old", "OLD"),
                 "col_new": comp.get("col_new", "NEW"),
                 "rows": comp.get("rows", [])[:4],
                 "footer": "MODERN ARCHITECTURE WINS",
+            },
+            {
+                "type": "concept_cards",
+                "headline": "WHY THIS",
+                "accent_headline": "WORKS BETTER.",
+                "narration": "Three foundational pillars deliver massive speed, precision, and reliability.",
+                "subtitle": "CORE ENGINEERING PILLARS",
+                "cards": cards[:3],
+                "footer": "3 CORE PRINCIPLES",
             },
             {
                 "type": "code_terminal",
@@ -400,59 +411,160 @@ def synthesize_spec(topic: dict, topic_index: int = 0) -> dict[str, Any]:
             cta_scene,
         ]
 
-    elif archetype == "architecture_blueprint":
-        # Style 1: hub_flow -> pipeline_flow -> code_terminal -> clock_cycle -> cta_card
-        hub = data.get("hub_flow") or _generic_topic_data(topic)["hub_flow"]
-        pipe = data.get("pipeline_flow") or _generic_topic_data(topic)["pipeline_flow"]
+    elif archetype == "metric_first":
+        # Style 1: metric_callout -> concept_cards -> code_terminal -> grid_matrix -> cta_card
+        metrics = data.get("metric_callout") or _generic_topic_data(topic)["metric_callout"]
+        cards = data.get("concept_cards") or _generic_topic_data(topic)["concept_cards"]
         code = data.get("code_terminal") or _generic_topic_data(topic)["code_terminal"]
-        clock = data.get("clock_cycle") or _generic_topic_data(topic)["clock_cycle"]
+        matrix = data.get("grid_matrix") or _generic_topic_data(topic)["grid_matrix"]
         scenes = [
             {
-                "type": "hub_flow",
-                "headline": h1,
-                "accent_headline": h2,
-                "narration": f"Every component connects through one central hub for maximum modularity.",
-                "subtitle": "CENTRAL ARCHITECTURE HUB",
-                "center_label": hub.get("center_label", "CORE")[:12],
-                "center_sub": hub.get("center_sub", "ENGINE")[:12],
-                "nodes": hub.get("nodes", [])[:6],
-                "footer": hub.get("footer", "STANDARDIZED INTEGRATIONS"),
+                "type": "metric_callout",
+                "headline": "THE NUMBERS",
+                "accent_headline": "DONT LIE.",
+                "narration": f"Here is the measurable production impact of {topic.get('title', 'modern AI')}.",
+                "subtitle": "MEASURED BENCHMARKS",
+                "metrics": metrics[:3],
+                "footer": "PRODUCTION BENCHMARKS",
             },
             {
-                "type": "pipeline_flow",
-                "headline": "STEP-BY-STEP",
-                "accent_headline": "EXECUTION FLOW.",
-                "narration": "Data flows seamlessly from ingestion to validation and final intelligence dispatch.",
-                "subtitle": "END-TO-END PIPELINE",
-                "steps": pipe.get("steps", [])[:5],
-                "footer": pipe.get("footer", "DETERMINISTIC STAGES"),
+                "type": "concept_cards",
+                "headline": "THREE RULES",
+                "accent_headline": "THAT MATTER.",
+                "narration": "Achieving these metrics comes down to three non-negotiable engineering rules.",
+                "subtitle": "CORE PRINCIPLES",
+                "cards": cards[:3],
+                "footer": "ARCHITECTURAL RULES",
             },
             {
                 "type": "code_terminal",
-                "headline": "CLEAN PATTERN.",
-                "accent_headline": "ZERO GLUE CODE.",
-                "narration": "Implement the core logic using standard interfaces and verified schemas.",
-                "subtitle": "PRODUCTION IMPLEMENTATION",
-                "filename": code.get("filename", "runner.py"),
+                "headline": "PRODUCTION",
+                "accent_headline": "READY CODE.",
+                "narration": "Here is the exact implementation that makes this possible in Python.",
+                "subtitle": "IMPLEMENTATION SNIPPET",
+                "filename": code.get("filename", "engine.py"),
                 "lang": code.get("lang", "python"),
                 "code": list(code.get("code", [])),
-                "status": code.get("status", "ACTIVE · 12MS"),
+                "status": code.get("status", "ACTIVE · 14MS"),
             },
             {
+                "type": "grid_matrix",
+                "headline": "MODULAR",
+                "accent_headline": "SYSTEM STACK.",
+                "narration": "Every tier is decoupled, observable, and built to scale horizontally.",
+                "subtitle": "ENTERPRISE CAPABILITIES",
+                "matrix_title": matrix.get("matrix_title", "SYSTEM STACK"),
+                "toggle_label": matrix.get("toggle_label", "AUTONOMOUS · ON"),
+                "cells": matrix.get("cells", [])[:6],
+                "footer": "HIGH THROUGHPUT STACK",
+            },
+            cta_scene,
+        ]
+
+    elif archetype == "code_deepdive":
+        # Style 2: code_terminal -> comparison_table -> pipeline_flow -> metric_callout -> cta_card
+        code = data.get("code_terminal") or _generic_topic_data(topic)["code_terminal"]
+        comp = data.get("comparison_table") or _generic_topic_data(topic)["comparison_table"]
+        pipe = data.get("pipeline_flow") or _generic_topic_data(topic)["pipeline_flow"]
+        metrics = data.get("metric_callout") or _generic_topic_data(topic)["metric_callout"]
+        scenes = [
+            {
+                "type": "code_terminal",
+                "headline": "CLEAN CODE.",
+                "accent_headline": "REAL PATTERNS.",
+                "narration": f"Here is how you implement {topic.get('title', 'this pattern')} in just a few lines.",
+                "subtitle": "CODE FIRST WALKTHROUGH",
+                "filename": code.get("filename", "quickstart.py"),
+                "lang": code.get("lang", "python"),
+                "code": list(code.get("code", [])),
+                "status": code.get("status", "VERIFIED · 200 OK"),
+            },
+            {
+                "type": "comparison_table",
+                "headline": "WHY THIS",
+                "accent_headline": "BEATS OLD WAYS.",
+                "narration": "Notice the direct contrast between brittle legacy glue and modern protocols.",
+                "subtitle": "ARCHITECTURE BENCHMARKS",
+                "col_feature": comp.get("col_feature", "FEATURE"),
+                "col_old": comp.get("col_old", "LEGACY"),
+                "col_new": comp.get("col_new", "MODERN"),
+                "rows": comp.get("rows", [])[:4],
+                "footer": "CLEANER & 10X FASTER",
+            },
+            {
+                "type": "pipeline_flow",
+                "headline": "EXECUTION",
+                "accent_headline": "LIFECYCLE.",
+                "narration": "Under the hood, requests flow cleanly from input to verified completion.",
+                "subtitle": "STEP-BY-STEP FLOW",
+                "steps": pipe.get("steps", [])[:5],
+                "footer": "DETERMINISTIC STAGES",
+            },
+            {
+                "type": "metric_callout",
+                "headline": "MEASURED",
+                "accent_headline": "PRODUCTION GAINS.",
+                "narration": "Sub-millisecond latency and zero downtime across high-traffic workloads.",
+                "subtitle": "BENCHMARK RESULTS",
+                "metrics": metrics[:3],
+                "footer": "FIELD TESTED",
+            },
+            cta_scene,
+        ]
+
+    elif archetype == "agentic_loop":
+        # Style 3: clock_cycle -> concept_cards -> code_terminal -> grid_matrix -> cta_card
+        clock = data.get("clock_cycle") or _generic_topic_data(topic)["clock_cycle"]
+        cards = data.get("concept_cards") or _generic_topic_data(topic)["concept_cards"]
+        code = data.get("code_terminal") or _generic_topic_data(topic)["code_terminal"]
+        matrix = data.get("grid_matrix") or _generic_topic_data(topic)["grid_matrix"]
+        scenes = [
+            {
                 "type": "clock_cycle",
-                "headline": "CONTINUOUS",
-                "accent_headline": "FEEDBACK LOOP.",
-                "narration": "The engine runs in an autonomous closed loop that monitors and refines itself.",
+                "headline": "CLOSED LOOP",
+                "accent_headline": "INTELLIGENCE.",
+                "narration": f"Modern systems operate in a continuous loop of reasoning and action.",
                 "subtitle": "AUTONOMOUS CLOSED-LOOP",
                 "center_label": clock.get("center_label", "LOOP")[:10],
                 "ring_items": clock.get("ring_items", ["PLAN", "ACT", "EVAL", "STORE", "SYNC", "RETRY"])[:6],
                 "footer": clock.get("footer", "NON-STOP AUTOMATION"),
             },
+            {
+                "type": "concept_cards",
+                "headline": "KEY SYSTEM",
+                "accent_headline": "SUPERPOWERS.",
+                "narration": "Every autonomous system requires reasoning, dynamic tools, and guardrails.",
+                "subtitle": "CORE CAPABILITIES",
+                "cards": cards[:3],
+                "footer": "INTELLIGENT SYSTEMS",
+            },
+            {
+                "type": "code_terminal",
+                "headline": "AUTONOMOUS",
+                "accent_headline": "REACT LOOP.",
+                "narration": "Here is how simple it is to implement a robust agent loop with guardrails in Python.",
+                "subtitle": "AGENT IMPLEMENTATION",
+                "filename": code.get("filename", "agent_loop.py"),
+                "lang": code.get("lang", "python"),
+                "code": list(code.get("code", [])),
+                "status": code.get("status", "AGENT DISPATCH · 18MS"),
+            },
+            {
+                "type": "grid_matrix",
+                "headline": "PRODUCTION",
+                "accent_headline": "GUARDRAILS.",
+                "narration": "Each stage is protected with automated timeout budgets, schema checks, and audit logs.",
+                "subtitle": "ENTERPRISE GUARDRAILS",
+                "matrix_title": matrix.get("matrix_title", "SAFETY MATRIX"),
+                "toggle_label": matrix.get("toggle_label", "GUARDRAILS · ON"),
+                "cells": matrix.get("cells", [])[:6],
+                "footer": "ENTERPRISE GRADE SECURITY",
+            },
             cta_scene,
         ]
 
-    elif archetype == "practical_deep_dive":
-        # Style 2: concept_cards -> pipeline_flow -> grid_matrix -> comparison_table -> cta_card
+    elif archetype == "concept_pipeline":
+        # Style 4: concept_cards -> pipeline_flow -> grid_matrix -> comparison_table -> cta_card
         cards = data.get("concept_cards") or _generic_topic_data(topic)["concept_cards"]
         pipe = data.get("pipeline_flow") or _generic_topic_data(topic)["pipeline_flow"]
         matrix = data.get("grid_matrix") or _generic_topic_data(topic)["grid_matrix"]
@@ -485,7 +597,7 @@ def synthesize_spec(topic: dict, topic_index: int = 0) -> dict[str, Any]:
                 "matrix_title": matrix.get("matrix_title", "MODULAR STACK"),
                 "toggle_label": matrix.get("toggle_label", "AUTONOMOUS · ON"),
                 "cells": matrix.get("cells", [])[:6],
-                "footer": matrix.get("footer", "PRODUCTION TESTED"),
+                "footer": "PRODUCTION TESTED",
             },
             {
                 "type": "comparison_table",
@@ -502,11 +614,11 @@ def synthesize_spec(topic: dict, topic_index: int = 0) -> dict[str, Any]:
             cta_scene,
         ]
 
-    elif archetype == "developer_quickstart":
-        # Style 3: hub_flow -> code_terminal -> comparison_table -> metric_callout -> cta_card
+    else:
+        # Style 5: hub_flow -> comparison_table -> code_terminal -> metric_callout -> cta_card
         hub = data.get("hub_flow") or _generic_topic_data(topic)["hub_flow"]
-        code = data.get("code_terminal") or _generic_topic_data(topic)["code_terminal"]
         comp = data.get("comparison_table") or _generic_topic_data(topic)["comparison_table"]
+        code = data.get("code_terminal") or _generic_topic_data(topic)["code_terminal"]
         metrics = data.get("metric_callout") or _generic_topic_data(topic)["metric_callout"]
         scenes = [
             {
@@ -521,27 +633,27 @@ def synthesize_spec(topic: dict, topic_index: int = 0) -> dict[str, Any]:
                 "footer": hub.get("footer", "PLUG-AND-PLAY TOOLS"),
             },
             {
-                "type": "code_terminal",
-                "headline": "QUICKSTART",
-                "accent_headline": "SETUP CODE.",
-                "narration": "Get started in minutes with standard Python libraries and typed interfaces.",
-                "subtitle": "DEVELOPER QUICKSTART",
-                "filename": code.get("filename", "quickstart.py"),
-                "lang": code.get("lang", "python"),
-                "code": list(code.get("code", [])),
-                "status": code.get("status", "COMPILED · OK"),
+                "type": "comparison_table",
+                "headline": "UNIFIED VS",
+                "accent_headline": "CUSTOM GLUE.",
+                "narration": "Standard protocols completely eliminate hundreds of brittle custom adapters.",
+                "subtitle": "STANDARDS VS GLUE CODE",
+                "col_feature": comp.get("col_feature", "FEATURE"),
+                "col_old": comp.get("col_old", "CUSTOM GLUE"),
+                "col_new": comp.get("col_new", "STANDARD"),
+                "rows": comp.get("rows", [])[:4],
+                "footer": "ZERO MAINTENANCE OVERHEAD",
             },
             {
-                "type": "comparison_table",
-                "headline": "WHY THIS",
-                "accent_headline": "OUTPERFORMS.",
-                "narration": "Notice the direct contrast between fragile custom glue and standardized protocols.",
-                "subtitle": "WHY THIS WINS",
-                "col_feature": comp.get("col_feature", "METRIC"),
-                "col_old": comp.get("col_old", "MANUAL"),
-                "col_new": comp.get("col_new", "AUTOMATED"),
-                "rows": comp.get("rows", [])[:4],
-                "footer": "MAINTENANCE COSTS DROP TO ZERO",
+                "type": "code_terminal",
+                "headline": "ONE SERVER.",
+                "accent_headline": "ANY CLIENT.",
+                "narration": "Write your typed server once and any autonomous AI agent can query it.",
+                "subtitle": "UNIFIED SERVER CODE",
+                "filename": code.get("filename", "server.py"),
+                "lang": code.get("lang", "python"),
+                "code": list(code.get("code", [])),
+                "status": code.get("status", "STANDARDIZED · READY"),
             },
             {
                 "type": "metric_callout",
@@ -551,57 +663,6 @@ def synthesize_spec(topic: dict, topic_index: int = 0) -> dict[str, Any]:
                 "subtitle": "PRODUCTION IMPACT",
                 "metrics": metrics[:3],
                 "footer": "MEASURABLE ROI",
-            },
-            cta_scene,
-        ]
-
-    else:
-        # Style 4: clock_cycle -> concept_cards -> code_terminal -> grid_matrix -> cta_card
-        clock = data.get("clock_cycle") or _generic_topic_data(topic)["clock_cycle"]
-        cards = data.get("concept_cards") or _generic_topic_data(topic)["concept_cards"]
-        code = data.get("code_terminal") or _generic_topic_data(topic)["code_terminal"]
-        matrix = data.get("grid_matrix") or _generic_topic_data(topic)["grid_matrix"]
-        scenes = [
-            {
-                "type": "clock_cycle",
-                "headline": h1,
-                "accent_headline": h2,
-                "narration": f"Autonomous intelligence works through an continuous loop of observation and action.",
-                "subtitle": "CONTINUOUS REASONING LOOP",
-                "center_label": clock.get("center_label", "AGENT")[:10],
-                "ring_items": clock.get("ring_items", ["THINK", "PLAN", "ACT", "OBSERVE", "REFLECT", "HALT"])[:6],
-                "footer": clock.get("footer", "CLOSED-LOOP AUTONOMY"),
-            },
-            {
-                "type": "concept_cards",
-                "headline": "CORE AGENT",
-                "accent_headline": "CAPABILITIES.",
-                "narration": "Every autonomous system requires reasoning, dynamic tool use, and strict safety guardrails.",
-                "subtitle": "AGENT SUPERPOWERS",
-                "cards": cards[:3],
-                "footer": "INTELLIGENT SYSTEMS",
-            },
-            {
-                "type": "code_terminal",
-                "headline": "AUTONOMOUS",
-                "accent_headline": "REACT LOOP.",
-                "narration": "Here is how simple it is to implement a robust agent loop with guardrails in Python.",
-                "subtitle": "AGENT IMPLEMENTATION",
-                "filename": code.get("filename", "agent_loop.py"),
-                "lang": code.get("lang", "python"),
-                "code": list(code.get("code", [])),
-                "status": code.get("status", "AGENT DISPATCH · 18MS"),
-            },
-            {
-                "type": "grid_matrix",
-                "headline": "PRODUCTION",
-                "accent_headline": "GUARDRAILS.",
-                "narration": "Each stage is protected with automated timeout budgets, schema checks, and audit logs.",
-                "subtitle": "ENTERPRISE GUARDRAILS",
-                "matrix_title": matrix.get("matrix_title", "SAFETY MATRIX"),
-                "toggle_label": matrix.get("toggle_label", "GUARDRAILS · ON"),
-                "cells": matrix.get("cells", [])[:6],
-                "footer": "ENTERPRISE GRADE SECURITY",
             },
             cta_scene,
         ]

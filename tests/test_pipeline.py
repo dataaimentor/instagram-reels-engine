@@ -99,7 +99,7 @@ class ReelsPipelineTest(unittest.TestCase):
         generate.validate(spec)
 
     def test_free_synthesizer_all_archetypes(self):
-        for idx in range(5):
+        for idx in range(len(generate.ARCHETYPES)):
             spec = generate.synthesize_spec(TOPICS[idx], topic_index=idx)
             spec["theme"] = generate.theme_for_index(idx)
             generate.validate(spec)
