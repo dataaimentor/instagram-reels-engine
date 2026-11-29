@@ -6,7 +6,7 @@
 * **Storyboard & Code:** Gemini API (`GEMINI_API_KEY`)
 * **Motion Graphics:** HTML5 / SVG / CSS deterministic animation rendered frame-by-frame via **Playwright (Chromium)**
 * **Voiceover & Audio:** **edge-tts** neural narration + procedural Python ambient chord bed, encoded with **FFmpeg** (`imageio-ffmpeg`)
-* **Automation & Hosting:** **GitHub Actions** + **GitHub Releases** (connect to **Zapier → Publish Reel** or optionally **Meta Graph API** directly via `src/publish_instagram.py`)
+* **Automation & Hosting:** **GitHub Actions** + **GitHub Releases** (connect to **Zapier → Publish Reel** or optionally **Meta Graph API** directly via `src/publish_instagram.py`), storing published Reels (`reel.mp4`, `cover.jpg`, `spec.json`, `caption.txt`) in `reels/<date>-<slug>/` alongside `history.json` and `latest_post.json`.
 
 ## Setup
 1. **Add `GEMINI_API_KEY`** in GitHub → **Settings → Secrets and variables → Actions → Secrets**.

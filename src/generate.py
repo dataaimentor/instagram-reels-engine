@@ -320,7 +320,13 @@ def mark_posted() -> None:
     topics = read_json(TOPICS)["topics"]
     history = read_json(HISTORY)
     history["next_topic_index"] = (history["next_topic_index"] + 1) % len(topics)
-    history["posted"].append({"date": meta["date"], "slug": meta["slug"], "tag": meta["tag"]})
+    history["posted"].append({
+        "date": meta["date"],
+        "slug": meta["slug"],
+        "tag": meta["tag"],
+        "reels_dir": meta.get("reels_dir", ""),
+        "video_url": meta.get("video_url", ""),
+    })
     write_json(HISTORY, history)
 
 
@@ -345,17 +351,27 @@ def main() -> int:
 
     today = datetime.now(IST).strftime("%Y-%m-%d")
     tag = f"reel-{today}-{spec['slug']}"
+    reels_dir = f"reels/{today}-{spec['slug']}"
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    branch = os.environ.get("GITHUB_REF_NAME", "main").strip() or "main"
     mp4_path, cover_path, info = render.render_reel(spec, OUT, use_tts=not args.no_tts)
     caption = caption_for(spec, topic)
     write_json(OUT / "spec.json", spec)
     (OUT / "caption.txt").write_text(caption, encoding="utf-8")
+    video_url = (
+        f"https://raw.githubusercontent.com/{repo}/{branch}/{reels_dir}/reel.mp4"
+        if repo
+        else str(mp4_path)
+    )
     write_json(OUT / "post.json", {
         "date": today,
         "slug": spec["slug"],
         "tag": tag,
         "title": spec["title"],
+        "reels_dir": reels_dir,
         "video": str(mp4_path.relative_to(ROOT)),
         "cover": str(cover_path.relative_to(ROOT)),
+        "video_url": video_url,
         "duration_sec": info["duration_sec"],
     })
     print(f"Rendered {info['duration_sec']}s Reel ({info['frames']} frames) for '{spec['title']}' into {OUT}")

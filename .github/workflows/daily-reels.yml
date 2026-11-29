@@ -77,16 +77,17 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: python src/publish_instagram.py
 
-      - name: Archive spec and advance topic history
+      - name: Save generated Reel & advance topic history
         if: env.PUBLISH == 'true'
         run: |
           python src/generate.py --mark-posted
-          TAG=$(python -c "import json; print(json.load(open('output/post.json'))['tag'])")
-          mkdir -p archive
-          cp output/spec.json "archive/${TAG}.json"
+          REELS_DIR=$(python -c "import json; print(json.load(open('output/post.json'))['reels_dir'])")
+          mkdir -p "$REELS_DIR"
+          cp output/reel.mp4 output/cover.jpg output/spec.json output/caption.txt "$REELS_DIR/"
+          cp output/post.json latest_post.json
           git config user.name "dataaimentor-bot"
           git config user.email "dataaimentor-bot@users.noreply.github.com"
-          git add history.json archive/
-          git commit -m "chore: record published reel"
+          git add history.json latest_post.json reels/
+          git commit -m "chore: add generated Data & AI reel"
           git pull --rebase
           git push
