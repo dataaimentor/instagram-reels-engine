@@ -1,0 +1,12 @@
+Why Vector-Only RAG Fails ⚡
+
+Pure vector search breaks in production when users search exact part numbers or error codes. Here is how hybrid search fixes it.
+
+Key takeaways:
+• Never rely solely on dense vectors for exact queries
+• Combine BM25 with reciprocal rank fusion first
+• Apply a cross-encoder reranker on your top candidates
+
+Save this Reel and follow @dataaimentor for daily Data & AI breakdowns!
+
+#RAG #GenAI #VectorDatabase #AIEngineering #DataAIMentor

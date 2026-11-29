@@ -1,0 +1,139 @@
+{
+  "badge": "GEN AI \u2022 HYBRID RAG",
+  "hook_summary": "Pure vector search breaks in production when users search exact part numbers or error codes. Here is how hybrid search fixes it.",
+  "scenes": [
+    {
+      "type": "hub_flow",
+      "headline": "VECTOR RAG FAILS",
+      "accent_headline": "IN PRODUCTION",
+      "narration": "Pure vector search loses precision whenever users query exact error codes, SKUs, or product IDs.",
+      "subtitle": "SEMANTIC MATCH MISSES EXACT TOKENS",
+      "center_label": "HYBRID ENGINE",
+      "center_sub": "RAG ROUTER",
+      "nodes": [
+        {
+          "label": "Dense Embed",
+          "tag": "VECTOR",
+          "status": "LIVE"
+        },
+        {
+          "label": "BM25 Keyword",
+          "tag": "LEXICAL",
+          "status": "LIVE"
+        },
+        {
+          "label": "Exact SKU",
+          "tag": "FILTER",
+          "status": "LIVE"
+        },
+        {
+          "label": "Rank Fusion",
+          "tag": "RRF",
+          "status": "LIVE"
+        },
+        {
+          "label": "Cross-Encoder",
+          "tag": "RERANK",
+          "status": "LIVE"
+        },
+        {
+          "label": "LLM Context",
+          "tag": "PROMPT",
+          "status": "LIVE"
+        }
+      ],
+      "footer": "HYBRID SEARCH BEATS DENSE ONLY"
+    },
+    {
+      "type": "pipeline_flow",
+      "headline": "THE 5-STEP FIX",
+      "accent_headline": "HYBRID RETRIEVAL",
+      "narration": "Run dense and lexical queries together, blend their ranks with RRF, and let a reranker pick the best chunks.",
+      "subtitle": "DUAL RETRIEVAL PLUS RERANKING",
+      "steps": [
+        {
+          "step": "01",
+          "title": "Dense Vector Search",
+          "detail": "Captures conceptual context"
+        },
+        {
+          "step": "02",
+          "title": "BM25 Sparse Search",
+          "detail": "Locks exact terms and acronyms"
+        },
+        {
+          "step": "03",
+          "title": "Reciprocal Rank Fusion",
+          "detail": "Merges both ranked document lists"
+        },
+        {
+          "step": "04",
+          "title": "Cross-Encoder Score",
+          "detail": "Re-scores top 25 merged results"
+        },
+        {
+          "step": "05",
+          "title": "Targeted Generation",
+          "detail": "Sends top 5 chunks into LLM"
+        }
+      ],
+      "footer": "RRF COMBINES DENSE AND SPARSE RANKS"
+    },
+    {
+      "type": "code_terminal",
+      "headline": "FUSE AND RERANK",
+      "accent_headline": "WITH PYTHON",
+      "narration": "We pull the top results from both index types and pass them straight into a fast cross-encoder model.",
+      "subtitle": "PRODUCTION HYBRID PIPELINE",
+      "filename": "hybrid_rag.py",
+      "lang": "python",
+      "code": [
+        "dense_docs = vector_store.search(q, k=25)",
+        "sparse_docs = bm25_index.search(q, k=25)",
+        "fused = reciprocal_rank_fusion(",
+        "    dense_docs, sparse_docs, k=60",
+        ")",
+        "top_docs = reranker.rank(",
+        "    query=q, docs=fused[:20], top_k=5",
+        ")",
+        "prompt = build_context(top_docs)"
+      ],
+      "status": "HYBRID FUSION COMPLETE \u00b7 18MS"
+    },
+    {
+      "type": "clock_cycle",
+      "headline": "CONTINUOUS RAG",
+      "accent_headline": "OPTIMIZATION",
+      "narration": "Keep chunk sizes balanced and monitor query latency so your hybrid retrieval stays under fifty milliseconds.",
+      "subtitle": "ENTERPRISE SEARCH LIFECYCLE",
+      "center_label": "RETRIEVAL",
+      "ring_items": [
+        "EMBED",
+        "INVERT",
+        "HYBRID",
+        "FUSION",
+        "RERANK",
+        "INSPECT"
+      ],
+      "footer": "SUB-50MS END-TO-END TARGET"
+    },
+    {
+      "type": "cta_card",
+      "headline": "MASTER GEN AI",
+      "accent_headline": "AND RAG STACKS",
+      "narration": "Follow at dataaimentor for production-grade AI engineering blueprints and daily technical breakdowns.",
+      "subtitle": "SCALE ACCURATE ENTERPRISE AGENTS",
+      "takeaways": [
+        "Never rely solely on dense vectors for exact queries",
+        "Combine BM25 with reciprocal rank fusion first",
+        "Apply a cross-encoder reranker on your top candidates"
+      ],
+      "cta_title": "Follow @dataaimentor",
+      "cta_button": "FOLLOW @DATAAIMENTOR ->"
+    }
+  ],
+  "slug": "rag-hybrid-search",
+  "pillar": "Gen AI & RAG",
+  "title": "Why Vector-Only RAG Fails",
+  "theme": "royal_indigo"
+}

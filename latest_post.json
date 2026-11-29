@@ -1,11 +1,11 @@
 {
   "date": "2026-11-29",
-  "slug": "ai-agent-react-loop",
-  "tag": "reel-2026-11-29-ai-agent-react-loop",
-  "title": "Inside an AI Agent Loop",
-  "archive_dir": "archive/2026-11-29-ai-agent-react-loop",
+  "slug": "rag-hybrid-search",
+  "tag": "reel-2026-11-29-rag-hybrid-search",
+  "title": "Why Vector-Only RAG Fails",
+  "archive_dir": "archive/2026-11-29-rag-hybrid-search",
   "video": "output/reel.mp4",
   "cover": "output/cover.jpg",
-  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-11-29-ai-agent-react-loop/reel.mp4",
-  "duration_sec": 37.97
+  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-11-29-rag-hybrid-search/reel.mp4",
+  "duration_sec": 35.41
 }
