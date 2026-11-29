@@ -345,10 +345,12 @@ def theme_for_index(index: int) -> str:
 def generate_spec(topic: dict, topic_index: int = 0) -> dict:
     theme = theme_for_index(topic_index)
     key = os.environ.get("GEMINI_API_KEY", "").strip()
+    use_gemini = os.environ.get("USE_GEMINI", "false").lower() in ("1", "true", "yes")
     is_mocked = call_gemini is not _ORIGINAL_CALL_GEMINI
+    arch = ARCHETYPES[topic_index % len(ARCHETYPES)]
 
-    # If Gemini key is set or call_gemini is mocked in tests, try LLM generation
-    if key or is_mocked:
+    # Only call Gemini if explicitly requested via USE_GEMINI=true or when mocked in unit tests
+    if is_mocked or (use_gemini and key):
         scene4_type = "grid_matrix" if topic_index % 2 == 1 else "clock_cycle"
         prompt = build_prompt(topic, scene4_type=scene4_type)
         feedback = ""
@@ -367,9 +369,8 @@ def generate_spec(topic: dict, topic_index: int = 0) -> dict:
         if is_mocked:
             raise RuntimeError("Gemini could not produce a valid Reel storyboard")
 
-    # 100% Free Procedural AI Generation (zero cost, zero quota limits, highly dynamic)
-    arch = ARCHETYPES[topic_index % len(ARCHETYPES)]
-    print(f"[FREE ENGINE] Synthesizing Reel for '{topic['title']}' using Archetype '{arch}'")
+    # 100% Free Open-Source Procedural AI Engine (zero cost, 0 quota limits, dynamic 6 archetypes)
+    print(f"[FREE OSS ENGINE] Generating Reel for '{topic['title']}' using Archetype '{arch}'")
     spec = synthesize_spec(topic, topic_index=topic_index)
     spec["theme"] = theme
     validate(spec)
