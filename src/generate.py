@@ -31,7 +31,14 @@ MODELS = [m.strip() for m in os.environ.get(
     "GEMINI_MODEL", "gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash").split(",") if m.strip()]
 MAX_HASHTAGS = 5
 ATTEMPTS = 3
-SCENE_ORDER = ("hub_flow", "pipeline_flow", "code_terminal", "clock_cycle", "cta_card")
+THEMES = (
+    "terracotta_cream",
+    "midnight_cyan",
+    "royal_indigo",
+    "obsidian_lime",
+    "emerald_paper",
+    "cobalt_blueprint",
+)
 
 
 def discover_models(key: str) -> list[str]:
@@ -143,15 +150,23 @@ def validate(spec: dict) -> None:
     scenes = spec.get("scenes")
     need(isinstance(scenes, list) and len(scenes) == 5, "exactly 5 scenes required")
 
-    for idx, (scene, expected_type) in enumerate(zip(scenes, SCENE_ORDER)):
-        where = f"scene[{idx}] ({expected_type})"
-        need(scene.get("type") == expected_type, f"{where}: expected type {expected_type}")
+    expected_types = (
+        ("hub_flow",),
+        ("pipeline_flow",),
+        ("code_terminal",),
+        ("clock_cycle", "grid_matrix"),
+        ("cta_card",),
+    )
+    for idx, (scene, allowed) in enumerate(zip(scenes, expected_types)):
+        kind = scene.get("type")
+        where = f"scene[{idx}] ({kind})"
+        need(kind in allowed, f"{where}: expected one of {allowed}")
         text_ok(scene.get("headline"), 22, f"{where}.headline")
         text_ok(scene.get("accent_headline"), 22, f"{where}.accent_headline")
-        text_ok(scene.get("narration"), 200, f"{where}.narration")
+        text_ok(scene.get("narration"), 170, f"{where}.narration")
         text_ok(scene.get("subtitle"), 48, f"{where}.subtitle")
 
-        if expected_type == "hub_flow":
+        if kind == "hub_flow":
             text_ok(scene.get("center_label"), 14, f"{where}.center_label")
             text_ok(scene.get("center_sub"), 14, f"{where}.center_sub")
             nodes = scene.get("nodes")
@@ -159,13 +174,13 @@ def validate(spec: dict) -> None:
             for n in nodes:
                 text_ok(n.get("label"), 14, f"{where}.node.label")
                 text_ok(n.get("tag"), 8, f"{where}.node.tag")
-        elif expected_type == "pipeline_flow":
+        elif kind == "pipeline_flow":
             steps = scene.get("steps")
             need(isinstance(steps, list) and 4 <= len(steps) <= 5, f"{where}: 4-5 steps required")
             for s in steps:
                 text_ok(s.get("title"), 24, f"{where}.step.title")
                 text_ok(s.get("detail"), 40, f"{where}.step.detail")
-        elif expected_type == "code_terminal":
+        elif kind == "code_terminal":
             text_ok(scene.get("filename"), 26, f"{where}.filename")
             code = scene.get("code")
             need(isinstance(code, list) and 4 <= len(code) <= 12, f"{where}: 4-12 code lines required")
@@ -177,13 +192,22 @@ def validate(spec: dict) -> None:
                 except SyntaxError as exc:
                     raise ValueError(f"{where}: invalid Python syntax: {exc.msg}") from exc
             text_ok(scene.get("status"), 44, f"{where}.status")
-        elif expected_type == "clock_cycle":
+        elif kind == "clock_cycle":
             text_ok(scene.get("center_label"), 10, f"{where}.center_label")
             items = scene.get("ring_items")
             need(isinstance(items, list) and len(items) == 6, f"{where}: exactly 6 ring_items required")
             for it in items:
                 text_ok(it, 10, f"{where}.ring_item")
-        elif expected_type == "cta_card":
+        elif kind == "grid_matrix":
+            text_ok(scene.get("matrix_title"), 28, f"{where}.matrix_title")
+            text_ok(scene.get("toggle_label"), 22, f"{where}.toggle_label")
+            cells = scene.get("cells")
+            need(isinstance(cells, list) and len(cells) == 6, f"{where}: exactly 6 cells required")
+            for c in cells:
+                text_ok(c.get("tag"), 10, f"{where}.cell.tag")
+                text_ok(c.get("title"), 20, f"{where}.cell.title")
+                text_ok(c.get("detail"), 36, f"{where}.cell.detail")
+        elif kind == "cta_card":
             takeaways = scene.get("takeaways")
             need(isinstance(takeaways, list) and len(takeaways) == 3, f"{where}: 3 takeaways required")
             for tk in takeaways:
@@ -192,8 +216,32 @@ def validate(spec: dict) -> None:
             text_ok(scene.get("cta_button"), 28, f"{where}.cta_button")
 
 
-def build_prompt(topic: dict) -> str:
-    return f"""You are writing a fast-paced, punchy 25-second vertical Instagram Reel script & visual storyboard for @dataaimentor.
+def build_prompt(topic: dict, scene4_type: str = "clock_cycle") -> str:
+    if scene4_type == "grid_matrix":
+        scene4_schema = """    {
+      "type": "grid_matrix",
+      "headline": "max 22 chars",
+      "accent_headline": "max 22 chars",
+      "narration": "1 crisp spoken sentence, max 130 chars",
+      "subtitle": "max 46 chars",
+      "matrix_title": "max 26 chars, e.g. AGENT WORKFLOW",
+      "toggle_label": "max 20 chars, e.g. AUTONOMOUS · ON",
+      "cells": [exactly 6 items of {"tag": "max 10", "title": "max 18", "detail": "max 34"}],
+      "footer": "max 40 chars"
+    },"""
+    else:
+        scene4_schema = """    {
+      "type": "clock_cycle",
+      "headline": "max 22 chars",
+      "accent_headline": "max 22 chars",
+      "narration": "1 crisp spoken sentence, max 130 chars",
+      "subtitle": "max 46 chars",
+      "center_label": "max 10 chars",
+      "ring_items": [exactly 6 short uppercase labels, max 10 chars each],
+      "footer": "max 40 chars"
+    },"""
+
+    return f"""You are writing a fast-paced, punchy 28-second vertical Instagram Reel script & visual storyboard for @dataaimentor.
 Topic: "{topic['title']}"
 Pillar: {topic['pillar']}
 Scope: {topic['scope']}
@@ -202,7 +250,7 @@ Style rules:
 - Focus strictly on Data Engineering, AI Engineering, MCP, APIs, Gen AI, or AI Agents.
 - Technical accuracy first: real APIs/patterns, clear plain-English narration, zero buzzword fluff.
 - Short, punchy ALL-CAPS visual headlines (max 22 chars per line), clean ASCII punctuation only (no emojis in scene JSON).
-- Spoken `narration` per scene: 1-2 crisp natural sentences (under 180 chars) that sound great read aloud by a narrator.
+- Spoken `narration` per scene: 1 natural conversational sentence (90-130 chars) that sounds smooth read aloud.
 - Respect EVERY character limit strictly. Return ONLY valid JSON.
 
 Schema (exactly 5 scenes in this exact order):
@@ -214,7 +262,7 @@ Schema (exactly 5 scenes in this exact order):
       "type": "hub_flow",
       "headline": "max 22 chars",
       "accent_headline": "max 22 chars",
-      "narration": "spoken sentence(s), max 180 chars",
+      "narration": "1 crisp spoken sentence, max 130 chars",
       "subtitle": "SHORT ALL-CAPS SUMMARY, max 46 chars",
       "center_label": "max 14 chars",
       "center_sub": "max 14 chars",
@@ -225,7 +273,7 @@ Schema (exactly 5 scenes in this exact order):
       "type": "pipeline_flow",
       "headline": "max 22 chars",
       "accent_headline": "max 22 chars",
-      "narration": "max 180 chars",
+      "narration": "1 crisp spoken sentence, max 130 chars",
       "subtitle": "max 46 chars",
       "steps": [5 items of {{"step": "01", "title": "max 24 chars", "detail": "max 38 chars"}}],
       "footer": "max 40 chars"
@@ -234,45 +282,42 @@ Schema (exactly 5 scenes in this exact order):
       "type": "code_terminal",
       "headline": "max 22 chars",
       "accent_headline": "max 22 chars",
-      "narration": "max 180 chars",
+      "narration": "1 crisp spoken sentence, max 130 chars",
       "subtitle": "max 46 chars",
       "filename": "max 26 chars",
       "lang": "python",
       "code": [6 to 10 short runnable Python lines, max 50 chars per line],
       "status": "max 42 chars, e.g. CONNECTED · 14MS"
     }},
-    {{
-      "type": "clock_cycle",
-      "headline": "max 22 chars",
-      "accent_headline": "max 22 chars",
-      "narration": "max 180 chars",
-      "subtitle": "max 46 chars",
-      "center_label": "max 10 chars",
-      "ring_items": [exactly 6 short uppercase labels, max 10 chars each],
-      "footer": "max 40 chars"
-    }},
+{scene4_schema}
     {{
       "type": "cta_card",
       "headline": "max 22 chars",
       "accent_headline": "max 22 chars",
-      "narration": "max 180 chars",
+      "narration": "1 warm closing call-to-action asking to follow @dataaimentor, max 130 chars",
       "subtitle": "max 46 chars",
       "takeaways": [exactly 3 crisp rules, max 54 chars each],
-      "cta_title": "max 34 chars",
+      "cta_title": "Follow @dataaimentor",
       "cta_button": "FOLLOW @DATAAIMENTOR ->"
     }}
   ]
 }}"""
 
 
-def generate_spec(topic: dict) -> dict:
-    prompt = build_prompt(topic)
+def theme_for_index(index: int) -> str:
+    return THEMES[index % len(THEMES)]
+
+
+def generate_spec(topic: dict, topic_index: int = 0) -> dict:
+    scene4_type = "grid_matrix" if topic_index % 2 == 1 else "clock_cycle"
+    prompt = build_prompt(topic, scene4_type=scene4_type)
     feedback = ""
     for attempt in range(1, ATTEMPTS + 1):
         spec = call_gemini(prompt + feedback)
         spec["slug"] = topic["slug"]
         spec["pillar"] = topic["pillar"]
         spec["title"] = topic["title"]
+        spec["theme"] = theme_for_index(topic_index)
         try:
             validate(spec)
             return spec
@@ -307,12 +352,12 @@ def write_json(path: Path, data) -> None:
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
-def next_topic() -> dict:
+def next_topic() -> tuple[int, dict]:
     topics = read_json(TOPICS)["topics"]
     index = read_json(HISTORY)["next_topic_index"]
     if index >= len(topics):
         index = 0
-    return topics[index]
+    return index, topics[index]
 
 
 def mark_posted() -> None:
@@ -345,8 +390,8 @@ def main() -> int:
         spec = read_json(args.spec)
         topic = next((t for t in read_json(TOPICS)["topics"] if t["slug"] == spec.get("slug")), spec)
     else:
-        topic = next_topic()
-        spec = generate_spec(topic)
+        idx, topic = next_topic()
+        spec = generate_spec(topic, topic_index=idx)
     validate(spec)
 
     today = datetime.now(IST).strftime("%Y-%m-%d")

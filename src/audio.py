@@ -1,4 +1,4 @@
-"""Free, open-source voiceover (edge-tts) and procedural ambient audio mixer."""
+"""Free, open-source voiceover (edge-tts) and smooth procedural ambient audio mixer."""
 
 from __future__ import annotations
 
@@ -12,8 +12,9 @@ from pathlib import Path
 
 import imageio_ffmpeg
 
-VOICE = os.environ.get("REEL_VOICE", "en-US-AndrewNeural")
-VOICE_RATE = os.environ.get("REEL_VOICE_RATE", "+6%")
+VOICE = os.environ.get("REEL_VOICE", "en-US-BrianNeural")
+FALLBACK_VOICES = (VOICE, "en-US-AvaNeural", "en-US-AndrewNeural", "en-US-EmmaNeural")
+VOICE_RATE = os.environ.get("REEL_VOICE_RATE", "-2%")
 SAMPLE_RATE = 44100
 
 
@@ -40,14 +41,23 @@ def probe_duration(audio_path: Path) -> float:
 async def _synthesize_edge_tts(text: str, out_mp3: Path) -> None:
     import edge_tts
 
-    communicate = edge_tts.Communicate(text, voice=VOICE, rate=VOICE_RATE)
-    await communicate.save(str(out_mp3))
+    candidates = [VOICE, VOICE] + [v for v in FALLBACK_VOICES if v != VOICE]
+    last_exc: Exception | None = None
+    for voice in candidates:
+        try:
+            communicate = edge_tts.Communicate(text, voice=voice, rate=VOICE_RATE)
+            await communicate.save(str(out_mp3))
+            if out_mp3.exists() and out_mp3.stat().st_size > 500:
+                return
+        except Exception as exc:
+            last_exc = exc
+            await asyncio.sleep(0.5)
+    raise RuntimeError(f"edge-tts failed across all fallback voices: {last_exc}")
 
 
 def generate_ambient_bed(duration_sec: float, out_wav: Path) -> Path:
-    """Generate a soft, copyright-free warm ambient chord bed in pure Python."""
+    """Generate a soft, warm ambient chord pad without harsh harmonics."""
     total_samples = max(1, int(duration_sec * SAMPLE_RATE))
-    # Gentle warm Dm9 / Am7 progression frequencies (Hz)
     chords = [
         (146.83, 220.00, 261.63, 329.63),
         (130.81, 196.00, 246.94, 293.66),
@@ -56,24 +66,22 @@ def generate_ambient_bed(duration_sec: float, out_wav: Path) -> Path:
     ]
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     frames = bytearray()
-    fade_samples = int(0.4 * SAMPLE_RATE)
+    fade_samples = int(0.8 * SAMPLE_RATE)
 
     for i in range(total_samples):
         t = i / SAMPLE_RATE
-        chord_idx = int(t // 5.5) % len(chords)
+        chord_idx = int(t // 6.0) % len(chords)
         freqs = chords[chord_idx]
-        # Subtle slow breathing LFO
-        lfo = 0.72 + 0.28 * math.sin(2 * math.pi * 0.35 * t)
-        val = sum(math.sin(2 * math.pi * f * t) for f in freqs) / len(freqs)
-        # Soft sub-pulse every 0.5s
-        beat_phase = (t % 0.5) / 0.5
-        pulse = math.exp(-beat_phase * 7.0) * 0.22 * math.sin(2 * math.pi * 73.42 * t)
+        chord_pos = t % 6.0
+        chord_env = min(1.0, chord_pos / 0.35, (6.0 - chord_pos) / 0.35)
+        lfo = 0.80 + 0.20 * math.sin(2 * math.pi * 0.22 * t)
+        pad = sum(math.sin(2 * math.pi * f * t) for f in freqs) / len(freqs)
         env = 1.0
         if i < fade_samples:
             env = i / fade_samples
         elif i > total_samples - fade_samples:
             env = max(0.0, (total_samples - i) / fade_samples)
-        sample = max(-1.0, min(1.0, (val * lfo * 0.14 + pulse) * env))
+        sample = max(-1.0, min(1.0, pad * lfo * chord_env * 0.16 * env))
         frames.extend(struct.pack("<h", int(sample * 32767)))
 
     with wave.open(str(out_wav), "wb") as wf:
@@ -89,17 +97,16 @@ def build_audio_track(
     work_dir: Path,
     use_tts: bool = True,
 ) -> tuple[Path, list[dict]]:
-    """Create per-scene voiceovers (or fallback timings) + mixed master WAV.
+    """Create smooth per-scene voiceovers + gentle background bed.
 
-    Returns (master_audio_path, scene_timings) where each timing has:
-      {"index": i, "start": float, "duration": float, "end": float}
+    Returns (master_audio_path, scene_timings).
     """
     work_dir.mkdir(parents=True, exist_ok=True)
     ffmpeg = ffmpeg_exe()
     clip_paths: list[Path] = []
     timings: list[dict] = []
     cursor = 0.0
-    pad_between = 0.38
+    pad_between = 0.22
 
     for idx, scene in enumerate(scenes):
         narration = str(scene.get("narration", "")).strip()
@@ -112,11 +119,12 @@ def build_audio_track(
                 asyncio.run(_synthesize_edge_tts(narration, tts_mp3))
                 raw_dur = probe_duration(tts_mp3)
                 if raw_dur > 0.3:
-                    dur = max(3.6, raw_dur + pad_between)
+                    dur = max(3.0, raw_dur + pad_between)
                     subprocess.run(
                         [
                             ffmpeg, "-y", "-i", str(tts_mp3),
-                            "-af", f"aresample={SAMPLE_RATE},apad=whole_dur={dur:.3f}",
+                            "-af",
+                            f"aresample={SAMPLE_RATE},afade=t=in:st=0:d=0.04,apad=whole_dur={dur:.3f}",
                             "-ac", "1", "-ar", str(SAMPLE_RATE),
                             str(padded_wav),
                         ],
@@ -130,7 +138,7 @@ def build_audio_track(
 
         if dur <= 0.0:
             words = max(8, len(narration.split()))
-            dur = max(3.8, min(6.2, words * 0.34 + 0.8))
+            dur = max(3.4, min(5.5, words * 0.32 + 0.6))
             subprocess.run(
                 [
                     ffmpeg, "-y", "-f", "lavfi",
@@ -146,7 +154,7 @@ def build_audio_track(
         timings.append({"index": idx, "start": cursor, "duration": dur, "end": cursor + dur})
         cursor += dur
 
-    total_duration = max(1.0, cursor + 0.4)
+    total_duration = max(1.0, cursor + 0.3)
     concat_list = work_dir / "concat.txt"
     concat_list.write_text(
         "\n".join(f"file '{p.as_posix()}'" for p in clip_paths),
@@ -172,7 +180,9 @@ def build_audio_track(
             "-i", str(voice_master),
             "-i", str(bed_wav),
             "-filter_complex",
-            "[0:a]volume=1.0[v];[1:a]volume=0.35[b];[v][b]amix=inputs=2:duration=first:dropout_transition=0,dynaudnorm[aout]",
+            "[0:a]highpass=f=80,acompressor=threshold=-18dB:ratio=2.5:attack=15:release=180,volume=1.15[v];"
+            "[1:a]lowpass=f=480,volume=0.18[b];"
+            "[v][b]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[aout]",
             "-map", "[aout]",
             "-ac", "2", "-ar", str(SAMPLE_RATE),
             str(master_wav),

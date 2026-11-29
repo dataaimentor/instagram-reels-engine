@@ -69,7 +69,33 @@ class ReelsPipelineTest(unittest.TestCase):
             (tmp / "post.json").write_text('{"date": "2026-11-29", "slug": "s", "tag": "t"}')
             with mock.patch.object(generate, "HISTORY", tmp / "history.json"), mock.patch.object(generate, "OUT", tmp):
                 generate.mark_posted()
-                self.assertEqual(generate.next_topic()["slug"], TOPICS[1]["slug"])
+                _, nxt = generate.next_topic()
+                self.assertEqual(nxt["slug"], TOPICS[1]["slug"])
+
+    def test_theme_rotation_and_grid_matrix_validation(self):
+        themes = [generate.theme_for_index(i) for i in range(len(generate.THEMES))]
+        self.assertEqual(len(set(themes)), len(generate.THEMES))
+        spec = copy.deepcopy(SAMPLE)
+        spec["theme"] = "midnight_cyan"
+        spec["scenes"][3] = {
+            "type": "grid_matrix",
+            "headline": "AUTONOMOUS",
+            "accent_headline": "AGENT FLOW.",
+            "narration": "Each node runs safely in sequence.",
+            "subtitle": "AUTOMATED MULTI-STAGE WORKFLOW",
+            "matrix_title": "AGENT PIPELINE",
+            "toggle_label": "AUTONOMOUS · ON",
+            "cells": [
+                {"tag": "01", "title": "PLAN", "detail": "Break task into steps"},
+                {"tag": "02", "title": "SEARCH", "detail": "Query vector store"},
+                {"tag": "03", "title": "TOOL", "detail": "Call MCP endpoint"},
+                {"tag": "04", "title": "CHECK", "detail": "Validate JSON schema"},
+                {"tag": "05", "title": "SAVE", "detail": "Write to lakehouse"},
+                {"tag": "06", "title": "SHIP", "detail": "Send alert summary"},
+            ],
+            "footer": "ZERO MANUAL INTERVENTION",
+        }
+        generate.validate(spec)
 
 
 if __name__ == "__main__":

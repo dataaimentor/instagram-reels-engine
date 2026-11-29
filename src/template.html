@@ -8,30 +8,74 @@
   @font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Bold.ttf'); font-weight: 700; }
   @font-face { font-family: 'JetBrainsMono'; src: url('../fonts/JetBrainsMono-Regular.ttf'); font-weight: 400; }
 
+  :root {
+    --bg: #FAF6EE;
+    --grid: rgba(17, 19, 29, 0.048);
+    --ink: #11131D;
+    --muted: #5C6274;
+    --accent: #E06D3B;
+    --accent-text: #FFFFFF;
+    --accent-soft: rgba(224, 109, 59, 0.18);
+    --secondary: #4C1DBE;
+    --secondary-bg: #EFEAFE;
+    --card-bg: #FFFFFF;
+    --card-border: #E5DDD0;
+    --center-bg: #11131D;
+    --center-ink: #FAF6EE;
+    --sub-bg: #11131D;
+    --sub-text: #FFFFFF;
+    --track-bg: rgba(17, 19, 29, 0.12);
+    --dial-bg: #FAF6EE;
+    --live: #15803D;
+    --live-dot: #22C55E;
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 1080px;
     height: 1920px;
     overflow: hidden;
-    background-color: #FAF6EE;
-    color: #11131D;
+    background-color: var(--bg);
+    color: var(--ink);
     font-family: 'Poppins', sans-serif;
   }
 
-  /* Subtle warm graph-paper grid matching editorial motion aesthetic */
   .canvas {
     position: relative;
     width: 1080px;
     height: 1920px;
-    background-color: #FAF6EE;
+    background-color: var(--bg);
     background-image:
-      linear-gradient(to right, rgba(17, 19, 29, 0.048) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(17, 19, 29, 0.048) 1px, transparent 1px);
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
     background-size: 54px 54px;
     overflow: hidden;
   }
 
-  /* Top chrome kept inside Reel safe zone */
+  .progress-track {
+    position: absolute;
+    top: 86px;
+    left: 64px;
+    right: 64px;
+    height: 6px;
+    display: flex;
+    gap: 10px;
+    z-index: 25;
+  }
+  .progress-seg {
+    flex: 1;
+    height: 6px;
+    background: var(--track-bg);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 999px;
+  }
+
   .topbar {
     position: absolute;
     top: 118px;
@@ -51,7 +95,7 @@
     width: 58px;
     height: 58px;
     border-radius: 50%;
-    border: 2.5px solid #11131D;
+    border: 2.5px solid var(--ink);
   }
   .brand-text {
     display: flex;
@@ -62,42 +106,26 @@
     font-size: 26px;
     font-weight: 700;
     letter-spacing: -0.02em;
-    color: #11131D;
+    color: var(--ink);
   }
   .brand-sub {
     font-family: 'JetBrainsMono', monospace;
     font-size: 16px;
-    color: #6B7280;
+    color: var(--muted);
     letter-spacing: 0.06em;
-  }
-  .top-right {
-    display: flex;
-    align-items: center;
-    gap: 14px;
   }
   .topic-pill {
     font-family: 'JetBrainsMono', monospace;
-    font-size: 16px;
-    font-weight: 500;
-    color: #4C1DBE;
-    background: #EFEAFE;
-    border: 1.5px solid rgba(76, 29, 190, 0.22);
-    padding: 8px 16px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--secondary);
+    background: var(--secondary-bg);
+    border: 1.5px solid var(--accent-soft);
+    padding: 9px 18px;
     border-radius: 999px;
     letter-spacing: 0.05em;
   }
-  .slide-pill {
-    font-family: 'JetBrainsMono', monospace;
-    font-size: 18px;
-    font-weight: 700;
-    color: #FAF6EE;
-    background: #E06D3B;
-    padding: 8px 18px;
-    border-radius: 999px;
-    letter-spacing: 0.04em;
-  }
 
-  /* Headline area */
   .headline-wrap {
     position: absolute;
     top: 240px;
@@ -111,7 +139,7 @@
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.025em;
-    color: #11131D;
+    color: var(--ink);
     text-transform: uppercase;
   }
   .headline-accent {
@@ -119,11 +147,10 @@
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.025em;
-    color: #E06D3B;
+    color: var(--accent);
     text-transform: uppercase;
   }
 
-  /* Main stage card container */
   .stage {
     position: absolute;
     top: 430px;
@@ -133,15 +160,13 @@
     z-index: 10;
   }
 
-  /* Soft elevated editorial card */
   .card {
-    background: #FFFFFF;
-    border: 2px solid #E5DDD0;
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
     border-radius: 32px;
-    box-shadow: 0 24px 60px rgba(17, 19, 29, 0.08), 0 4px 12px rgba(17, 19, 29, 0.04);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.10), 0 4px 12px rgba(0, 0, 0, 0.05);
   }
 
-  /* Kinetic subtitle pill in Reel lower-safe band */
   .subtitle-bar {
     position: absolute;
     top: 1475px;
@@ -154,63 +179,29 @@
     z-index: 20;
   }
   .subtitle-pill {
-    background: #11131D;
-    color: #FFFFFF;
+    background: var(--sub-bg);
+    color: var(--sub-text);
     font-size: 28px;
     font-weight: 700;
     letter-spacing: 0.03em;
     padding: 16px 32px;
     border-radius: 18px;
     text-align: center;
-    box-shadow: 0 14px 30px rgba(17, 19, 29, 0.18);
-    border: 2px solid rgba(224, 109, 59, 0.45);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.20);
+    border: 2px solid var(--accent);
     max-width: 940px;
   }
   .footer-meta {
     font-family: 'JetBrainsMono', monospace;
     font-size: 18px;
     letter-spacing: 0.08em;
-    color: #6B655B;
+    color: var(--muted);
     text-transform: uppercase;
   }
 
-  /* Progress dots at very top of content */
-  .progress-track {
-    position: absolute;
-    top: 86px;
-    left: 64px;
-    right: 64px;
-    height: 6px;
-    display: flex;
-    gap: 10px;
-    z-index: 25;
-  }
-  .progress-seg {
-    flex: 1;
-    height: 6px;
-    background: rgba(17, 19, 29, 0.12);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: #E06D3B;
-    border-radius: 999px;
-  }
-
   /* Scene 1: Hub Flow */
-  .hub-container {
-    position: relative;
-    width: 100%;
-    height: 100%;
-  }
-  .hub-svg {
-    position: absolute;
-    inset: 0;
-    width: 960px;
-    height: 980px;
-  }
+  .hub-container { position: relative; width: 100%; height: 100%; }
+  .hub-svg { position: absolute; inset: 0; width: 960px; height: 980px; }
   .hub-center {
     position: absolute;
     left: 50%;
@@ -219,57 +210,39 @@
     width: 248px;
     height: 248px;
     border-radius: 40px;
-    background: #11131D;
-    color: #FAF6EE;
+    background: var(--center-bg);
+    color: var(--center-ink);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 24px 50px rgba(17, 19, 29, 0.24);
-    border: 3px solid #E06D3B;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.24);
+    border: 3px solid var(--accent);
     text-align: center;
     padding: 18px;
   }
-  .hub-center-star {
-    font-size: 46px;
-    color: #E06D3B;
-    line-height: 1;
-    margin-bottom: 10px;
-  }
-  .hub-center-title {
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-  }
-  .hub-center-sub {
-    font-family: 'JetBrainsMono', monospace;
-    font-size: 16px;
-    color: #A5B4FC;
-    margin-top: 6px;
-  }
+  .hub-center-star { font-size: 46px; color: var(--accent); line-height: 1; margin-bottom: 10px; }
+  .hub-center-title { font-size: 28px; font-weight: 700; letter-spacing: 0.02em; }
+  .hub-center-sub { font-family: 'JetBrainsMono', monospace; font-size: 16px; color: var(--accent); margin-top: 6px; }
   .sat-node {
     position: absolute;
     width: 224px;
     padding: 18px 20px;
-    background: #FFFFFF;
-    border: 2px solid #E5DDD0;
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
     border-radius: 24px;
-    box-shadow: 0 16px 36px rgba(17, 19, 29, 0.08);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.09);
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
-  .sat-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
+  .sat-top { display: flex; justify-content: space-between; align-items: center; }
   .sat-tag {
     font-family: 'JetBrainsMono', monospace;
     font-size: 15px;
     font-weight: 700;
-    color: #4C1DBE;
-    background: #EFEAFE;
+    color: var(--secondary);
+    background: var(--secondary-bg);
     padding: 4px 10px;
     border-radius: 8px;
   }
@@ -280,19 +253,10 @@
     font-family: 'JetBrainsMono', monospace;
     font-size: 13px;
     font-weight: 700;
-    color: #15803D;
+    color: var(--live);
   }
-  .sat-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #22C55E;
-  }
-  .sat-label {
-    font-size: 24px;
-    font-weight: 700;
-    color: #11131D;
-  }
+  .sat-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--live-dot); }
+  .sat-label { font-size: 24px; font-weight: 700; color: var(--ink); }
 
   /* Scene 2: Pipeline Flow */
   .pipe-container {
@@ -304,39 +268,32 @@
     flex-direction: column;
     justify-content: space-between;
   }
-  .pipe-svg {
-    position: absolute;
-    inset: 0;
-    width: 960px;
-    height: 980px;
-    pointer-events: none;
-  }
+  .pipe-svg { position: absolute; inset: 0; width: 960px; height: 980px; pointer-events: none; }
   .pipe-card {
     position: relative;
     z-index: 2;
     width: 740px;
     padding: 24px 30px;
-    background: #FFFFFF;
-    border: 2.5px solid #E5DDD0;
+    background: var(--card-bg);
+    border: 2.5px solid var(--card-border);
     border-radius: 24px;
-    box-shadow: 0 14px 30px rgba(17, 19, 29, 0.07);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
     display: flex;
     align-items: center;
     gap: 24px;
-    transition: none;
   }
   .pipe-card.right { align-self: flex-end; }
   .pipe-card.left { align-self: flex-start; }
   .pipe-card.active {
-    border-color: #E06D3B;
-    box-shadow: 0 20px 44px rgba(224, 109, 59, 0.22);
+    border-color: var(--accent);
+    box-shadow: 0 20px 44px var(--accent-soft);
   }
   .pipe-num {
     width: 68px;
     height: 68px;
     border-radius: 18px;
-    background: #11131D;
-    color: #FAF6EE;
+    background: var(--center-bg);
+    color: var(--center-ink);
     font-family: 'JetBrainsMono', monospace;
     font-size: 26px;
     font-weight: 700;
@@ -345,36 +302,17 @@
     justify-content: center;
     flex-shrink: 0;
   }
-  .pipe-card.active .pipe-num {
-    background: #E06D3B;
-    color: #FFFFFF;
-  }
-  .pipe-title {
-    font-size: 28px;
-    font-weight: 700;
-    color: #11131D;
-    line-height: 1.2;
-  }
-  .pipe-detail {
-    font-size: 22px;
-    color: #55596B;
-    margin-top: 4px;
-  }
+  .pipe-card.active .pipe-num { background: var(--accent); color: var(--accent-text); }
+  .pipe-title { font-size: 28px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+  .pipe-detail { font-size: 22px; color: var(--muted); margin-top: 4px; }
 
   /* Scene 3: Dark Code Terminal */
-  .term-wrap {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 28px;
-  }
+  .term-wrap { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
   .terminal {
     background: #131624;
     border-radius: 30px;
     border: 2.5px solid #2A304A;
-    box-shadow: 0 30px 70px rgba(17, 19, 29, 0.28);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.28);
     overflow: hidden;
   }
   .term-bar {
@@ -387,17 +325,8 @@
   }
   .term-dots { display: flex; gap: 10px; }
   .term-dots span { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
-  .term-file {
-    font-family: 'JetBrainsMono', monospace;
-    font-size: 20px;
-    color: #CBD5E1;
-  }
-  .term-lang {
-    font-family: 'JetBrainsMono', monospace;
-    font-size: 16px;
-    color: #E06D3B;
-    text-transform: uppercase;
-  }
+  .term-file { font-family: 'JetBrainsMono', monospace; font-size: 20px; color: #CBD5E1; }
+  .term-lang { font-family: 'JetBrainsMono', monospace; font-size: 16px; color: var(--accent); text-transform: uppercase; }
   .term-body {
     padding: 36px 34px;
     font-family: 'JetBrainsMono', monospace;
@@ -407,12 +336,8 @@
     color: #F8FAFC;
     min-height: 540px;
   }
-  .code-line {
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
+  .code-line { white-space: pre-wrap; word-break: break-word; }
   .code-comment { color: #94A3B8; }
-  .code-kw { color: #F59E0B; }
   .term-status {
     background: #1B2034;
     border-top: 1.5px solid #2A304A;
@@ -425,87 +350,152 @@
     color: #4ADE80;
   }
 
-  /* Scene 4: Clock Cycle */
-  .clock-card {
+  /* Scene 4A: Clock Cycle */
+  .clock-card { width: 100%; height: 100%; position: relative; display: flex; align-items: center; justify-content: center; }
+  .clock-svg { width: 900px; height: 900px; }
+
+  /* Scene 4B: Autonomous Matrix Grid */
+  .matrix-card {
     width: 100%;
     height: 100%;
-    position: relative;
+    padding: 36px;
     display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .matrix-head {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--card-border);
   }
-  .clock-svg {
-    width: 900px;
-    height: 900px;
+  .matrix-title { font-size: 30px; font-weight: 700; color: var(--ink); }
+  .matrix-toggle {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    background: var(--accent);
+    color: var(--accent-text);
+    padding: 10px 22px;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
   }
+  .matrix-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .matrix-cell {
+    background: var(--bg);
+    border: 2px solid var(--card-border);
+    border-radius: 24px;
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .matrix-cell.active {
+    border-color: var(--accent);
+    box-shadow: 0 12px 28px var(--accent-soft);
+  }
+  .matrix-tag {
+    align-self: flex-start;
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: var(--secondary-bg);
+    color: var(--secondary);
+  }
+  .matrix-cell.active .matrix-tag { background: var(--accent); color: var(--accent-text); }
+  .matrix-name { font-size: 28px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+  .matrix-sub { font-size: 20px; color: var(--muted); }
 
-  /* Scene 5: CTA Card */
+  /* Scene 5: Big Logo Closing & Follow CTA */
   .cta-wrap {
     width: 100%;
     height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 32px;
+    gap: 28px;
   }
-  .takeaway-card {
-    padding: 38px 40px;
+  .cta-hero {
+    padding: 40px 40px 42px;
     display: flex;
     flex-direction: column;
-    gap: 24px;
-  }
-  .takeaway-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-    font-size: 29px;
-    font-weight: 500;
-    color: #11131D;
-    line-height: 1.35;
-  }
-  .takeaway-num {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: #EFEAFE;
-    color: #4C1DBE;
-    font-family: 'JetBrainsMono', monospace;
-    font-size: 20px;
-    font-weight: 700;
-    display: flex;
     align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-  .cta-box {
-    padding: 44px 40px;
     text-align: center;
     position: relative;
     overflow: hidden;
   }
+  .cta-logo {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 6px solid var(--ink);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+    margin-bottom: 24px;
+  }
   .cta-box-title {
-    font-size: 34px;
+    font-size: 38px;
     font-weight: 700;
-    color: #11131D;
-    margin-bottom: 26px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .cta-box-sub {
+    font-size: 24px;
+    color: var(--muted);
+    margin-bottom: 24px;
   }
   .cta-pill {
     display: inline-block;
     font-family: 'JetBrainsMono', monospace;
     font-size: 26px;
     font-weight: 700;
-    padding: 22px 46px;
+    padding: 20px 44px;
     border-radius: 999px;
-    border: 3px solid #11131D;
-    color: #11131D;
-    background: #FAF6EE;
-    box-shadow: 0 10px 24px rgba(17, 19, 29, 0.08);
+    border: 3px solid var(--ink);
+    color: var(--ink);
+    background: var(--bg);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.10);
   }
   .cta-pill.hovered {
-    background: #E06D3B;
-    border-color: #E06D3B;
-    color: #FFFFFF;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+  .takeaway-card {
+    padding: 28px 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .takeaway-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 25px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .takeaway-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--secondary-bg);
+    color: var(--secondary);
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
   }
   .cursor-svg {
     position: absolute;
@@ -513,7 +503,7 @@
     height: 56px;
     pointer-events: none;
     z-index: 30;
-    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.22));
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.28));
   }
 </style>
 </head>
@@ -529,10 +519,7 @@
         <span class="brand-sub">@dataaimentor</span>
       </div>
     </div>
-    <div class="top-right">
-      <span class="topic-pill" id="topicBadge">MCP • AI AGENTS</span>
-      <span class="slide-pill" id="slideCounter">01 / 05</span>
-    </div>
+    <span class="topic-pill" id="topicBadge">MCP • AI AGENTS</span>
   </div>
 
   <div class="headline-wrap">
@@ -549,9 +536,79 @@
 </div>
 
 <script>
+  const THEMES = {
+    terracotta_cream: {
+      '--bg': '#FAF6EE', '--grid': 'rgba(17, 19, 29, 0.048)', '--ink': '#11131D', '--muted': '#5C6274',
+      '--accent': '#E06D3B', '--accent-text': '#FFFFFF', '--accent-soft': 'rgba(224, 109, 59, 0.22)',
+      '--secondary': '#4C1DBE', '--secondary-bg': '#EFEAFE',
+      '--card-bg': '#FFFFFF', '--card-border': '#E5DDD0',
+      '--center-bg': '#11131D', '--center-ink': '#FAF6EE',
+      '--sub-bg': '#11131D', '--sub-text': '#FFFFFF',
+      '--track-bg': 'rgba(17, 19, 29, 0.12)', '--dial-bg': '#FAF6EE',
+      '--live': '#15803D', '--live-dot': '#22C55E'
+    },
+    royal_indigo: {
+      '--bg': '#F4F5FC', '--grid': 'rgba(76, 29, 190, 0.055)', '--ink': '#0B1026', '--muted': '#525A75',
+      '--accent': '#5B32D6', '--accent-text': '#FFFFFF', '--accent-soft': 'rgba(91, 50, 214, 0.22)',
+      '--secondary': '#C2410C', '--secondary-bg': '#FFEDD5',
+      '--card-bg': '#FFFFFF', '--card-border': '#DCE0F2',
+      '--center-bg': '#0B1026', '--center-ink': '#F8FAFC',
+      '--sub-bg': '#0B1026', '--sub-text': '#FFFFFF',
+      '--track-bg': 'rgba(11, 16, 38, 0.12)', '--dial-bg': '#F4F5FC',
+      '--live': '#15803D', '--live-dot': '#22C55E'
+    },
+    midnight_cyan: {
+      '--bg': '#0B101D', '--grid': 'rgba(56, 189, 248, 0.075)', '--ink': '#F8FAFC', '--muted': '#94A3B8',
+      '--accent': '#38BDF8', '--accent-text': '#081221', '--accent-soft': 'rgba(56, 189, 248, 0.24)',
+      '--secondary': '#FBBF24', '--secondary-bg': 'rgba(251, 191, 36, 0.16)',
+      '--card-bg': '#141B2D', '--card-border': '#28354F',
+      '--center-bg': '#0F172A', '--center-ink': '#F8FAFC',
+      '--sub-bg': '#141B2D', '--sub-text': '#F8FAFC',
+      '--track-bg': 'rgba(248, 250, 252, 0.14)', '--dial-bg': '#0F172A',
+      '--live': '#4ADE80', '--live-dot': '#22C55E'
+    },
+    emerald_paper: {
+      '--bg': '#F2F7F4', '--grid': 'rgba(15, 118, 110, 0.055)', '--ink': '#0D1B18', '--muted': '#4B635D',
+      '--accent': '#0F766E', '--accent-text': '#FFFFFF', '--accent-soft': 'rgba(15, 118, 110, 0.22)',
+      '--secondary': '#B45309', '--secondary-bg': '#FEF3C7',
+      '--card-bg': '#FFFFFF', '--card-border': '#D4E4DC',
+      '--center-bg': '#0D1B18', '--center-ink': '#F2F7F4',
+      '--sub-bg': '#0D1B18', '--sub-text': '#FFFFFF',
+      '--track-bg': 'rgba(13, 27, 24, 0.12)', '--dial-bg': '#F2F7F4',
+      '--live': '#15803D', '--live-dot': '#22C55E'
+    },
+    obsidian_lime: {
+      '--bg': '#101118', '--grid': 'rgba(163, 230, 53, 0.065)', '--ink': '#F8FAFC', '--muted': '#A1A1AA',
+      '--accent': '#A3E635', '--accent-text': '#101118', '--accent-soft': 'rgba(163, 230, 53, 0.24)',
+      '--secondary': '#FB7185', '--secondary-bg': 'rgba(251, 113, 133, 0.16)',
+      '--card-bg': '#1A1C28', '--card-border': '#2D3145',
+      '--center-bg': '#151722', '--center-ink': '#F8FAFC',
+      '--sub-bg': '#1A1C28', '--sub-text': '#F8FAFC',
+      '--track-bg': 'rgba(248, 250, 252, 0.14)', '--dial-bg': '#141620',
+      '--live': '#4ADE80', '--live-dot': '#22C55E'
+    },
+    cobalt_blueprint: {
+      '--bg': '#F4F7FC', '--grid': 'rgba(37, 99, 235, 0.06)', '--ink': '#0F172A', '--muted': '#475569',
+      '--accent': '#2563EB', '--accent-text': '#FFFFFF', '--accent-soft': 'rgba(37, 99, 235, 0.22)',
+      '--secondary': '#EA580C', '--secondary-bg': '#FFEDD5',
+      '--card-bg': '#FFFFFF', '--card-border': '#D7E2F3',
+      '--center-bg': '#0F172A', '--center-ink': '#F8FAFC',
+      '--sub-bg': '#0F172A', '--sub-text': '#FFFFFF',
+      '--track-bg': 'rgba(15, 23, 42, 0.12)', '--dial-bg': '#F4F7FC',
+      '--live': '#15803D', '--live-dot': '#22C55E'
+    }
+  };
+
   let REEL_SPEC = null;
   let TIMINGS = [];
   let LAST_SCENE_IDX = -1;
+  let ACTIVE_THEME = THEMES.terracotta_cream;
+
+  function applyTheme(name) {
+    ACTIVE_THEME = THEMES[name] || THEMES.terracotta_cream;
+    const root = document.documentElement;
+    Object.entries(ACTIVE_THEME).forEach(([k, v]) => root.style.setProperty(k, v));
+  }
 
   function esc(str) {
     return String(str ?? '')
@@ -567,6 +624,7 @@
     REEL_SPEC = spec;
     TIMINGS = timings;
     LAST_SCENE_IDX = -1;
+    applyTheme(spec.theme);
     document.getElementById('topicBadge').textContent = spec.badge || spec.pillar || 'DATA & AI';
     const track = document.getElementById('progressTrack');
     track.innerHTML = spec.scenes.map((_, i) =>
@@ -576,6 +634,7 @@
 
   function buildSceneMarkup(scene) {
     const stage = document.getElementById('stage');
+    const accent = ACTIVE_THEME['--accent'];
 
     if (scene.type === 'hub_flow') {
       const nodes = (scene.nodes || []).slice(0, 6);
@@ -595,9 +654,9 @@
         const my = (490 + c.cy) / 2 + (i < 2 ? -65 : (i >= 4 ? 65 : 0));
         const d = `M 480 490 Q ${mx} ${my} ${c.cx} ${c.cy}`;
         pathsHtml += `
-          <path id="hub-path-${i}" d="${d}" fill="none" stroke="#E06D3B" stroke-width="4" stroke-dasharray="10 10" stroke-opacity="0.55" />
-          <circle id="hub-pulse-${i}" r="11" fill="#E06D3B" />
-          <circle id="hub-halo-${i}" r="20" fill="#E06D3B" fill-opacity="0.22" />
+          <path id="hub-path-${i}" d="${d}" fill="none" stroke="${accent}" stroke-width="4" stroke-dasharray="10 10" stroke-opacity="0.55" />
+          <circle id="hub-pulse-${i}" r="11" fill="${accent}" />
+          <circle id="hub-halo-${i}" r="20" fill="${accent}" fill-opacity="0.22" />
         `;
         nodesHtml += `
           <div class="sat-node" id="sat-${i}" style="left:${c.x}px; top:${c.y}px;">
@@ -640,11 +699,7 @@
           ${cardsHtml}
         </div>
       `;
-      // Build serpentine dotted path connecting card centers
-      const pts = steps.map((_, i) => ({
-        x: i % 2 === 0 ? 370 : 590,
-        y: 85 + i * 200
-      }));
+      const pts = steps.map((_, i) => ({ x: i % 2 === 0 ? 370 : 590, y: 85 + i * 200 }));
       let d = `M ${pts[0].x} ${pts[0].y}`;
       for (let i = 1; i < pts.length; i++) {
         const prev = pts[i - 1], cur = pts[i];
@@ -652,9 +707,9 @@
         d += ` C ${prev.x} ${midY}, ${cur.x} ${midY}, ${cur.x} ${cur.y}`;
       }
       document.getElementById('pipeSvg').innerHTML = `
-        <path id="pipePath" d="${d}" fill="none" stroke="#E06D3B" stroke-width="5" stroke-dasharray="12 12" stroke-opacity="0.5" />
-        <circle id="pipeHalo" r="24" fill="#E06D3B" fill-opacity="0.22" />
-        <circle id="pipePulse" r="12" fill="#E06D3B" />
+        <path id="pipePath" d="${d}" fill="none" stroke="${accent}" stroke-width="5" stroke-dasharray="12 12" stroke-opacity="0.5" />
+        <circle id="pipeHalo" r="24" fill="${accent}" fill-opacity="0.22" />
+        <circle id="pipePulse" r="12" fill="${accent}" />
       `;
       return;
     }
@@ -690,12 +745,17 @@
 
     if (scene.type === 'clock_cycle') {
       const items = (scene.ring_items || ['INGEST', 'CLEAN', 'EMBED', 'QUERY', 'EVAL', 'DEPLOY']).slice(0, 6);
+      const ink = ACTIVE_THEME['--ink'];
+      const muted = ACTIVE_THEME['--muted'];
+      const dialBg = ACTIVE_THEME['--dial-bg'];
+      const cardBg = ACTIVE_THEME['--card-bg'];
+      const cardBorder = ACTIVE_THEME['--card-border'];
       let ticks = '';
       for (let i = 0; i < 24; i++) {
         const a = (i / 24) * Math.PI * 2 - Math.PI / 2;
         const r1 = i % 6 === 0 ? 176 : 188;
         const r2 = 204;
-        ticks += `<line x1="${450 + Math.cos(a)*r1}" y1="${450 + Math.sin(a)*r1}" x2="${450 + Math.cos(a)*r2}" y2="${450 + Math.sin(a)*r2}" stroke="#11131D" stroke-width="${i % 6 === 0 ? 5 : 2.5}" stroke-linecap="round" />`;
+        ticks += `<line x1="${450 + Math.cos(a)*r1}" y1="${450 + Math.sin(a)*r1}" x2="${450 + Math.cos(a)*r2}" y2="${450 + Math.sin(a)*r2}" stroke="${ink}" stroke-width="${i % 6 === 0 ? 5 : 2.5}" stroke-linecap="round" />`;
       }
       let badges = '';
       items.forEach((lbl, i) => {
@@ -704,22 +764,45 @@
         const by = 450 + Math.sin(a) * 342;
         badges += `
           <g id="ring-item-${i}">
-            <rect x="${bx - 82}" y="${by - 28}" width="164" height="56" rx="16" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="3" />
-            <text x="${bx}" y="${by + 8}" text-anchor="middle" font-family="JetBrainsMono" font-size="20" font-weight="700" fill="#11131D">${esc(lbl)}</text>
+            <rect x="${bx - 82}" y="${by - 28}" width="164" height="56" rx="16" fill="${cardBg}" stroke="${cardBorder}" stroke-width="3" />
+            <text x="${bx}" y="${by + 8}" text-anchor="middle" font-family="JetBrainsMono" font-size="20" font-weight="700" fill="${ink}">${esc(lbl)}</text>
           </g>
         `;
       });
       stage.innerHTML = `
         <div class="card clock-card">
           <svg class="clock-svg" viewBox="0 0 900 900">
-            <circle cx="450" cy="450" r="218" fill="#FAF6EE" stroke="#E06D3B" stroke-width="10" />
-            <path id="clockTrail" d="" fill="#E06D3B" fill-opacity="0.16" />
+            <circle cx="450" cy="450" r="218" fill="${dialBg}" stroke="${accent}" stroke-width="10" />
+            <path id="clockTrail" d="" fill="${accent}" fill-opacity="0.18" />
             ${ticks}
-            <line id="clockHand" x1="450" y1="450" x2="450" y2="275" stroke="#E06D3B" stroke-width="11" stroke-linecap="round" />
-            <circle cx="450" cy="450" r="22" fill="#E06D3B" />
-            <text x="450" y="535" text-anchor="middle" font-family="JetBrainsMono" font-size="24" font-weight="700" fill="#6B7280">${esc(scene.center_label || 'AUTO')}</text>
+            <line id="clockHand" x1="450" y1="450" x2="450" y2="275" stroke="${accent}" stroke-width="11" stroke-linecap="round" />
+            <circle cx="450" cy="450" r="22" fill="${accent}" />
+            <text x="450" y="535" text-anchor="middle" font-family="JetBrainsMono" font-size="24" font-weight="700" fill="${muted}">${esc(scene.center_label || 'AUTO')}</text>
             ${badges}
           </svg>
+        </div>
+      `;
+      return;
+    }
+
+    if (scene.type === 'grid_matrix') {
+      const cells = (scene.cells || []).slice(0, 6);
+      const cellsHtml = cells.map((c, i) => `
+        <div class="matrix-cell" id="matrix-cell-${i}">
+          <span class="matrix-tag">${esc(c.tag || 'STAGE')}</span>
+          <div>
+            <div class="matrix-name">${esc(c.title)}</div>
+            <div class="matrix-sub">${esc(c.detail)}</div>
+          </div>
+        </div>
+      `).join('');
+      stage.innerHTML = `
+        <div class="card matrix-card">
+          <div class="matrix-head">
+            <span class="matrix-title">${esc(scene.matrix_title || 'SYSTEM WORKFLOW')}</span>
+            <span class="matrix-toggle">${esc(scene.toggle_label || 'AUTONOMOUS · ON')}</span>
+          </div>
+          <div class="matrix-grid">${cellsHtml}</div>
         </div>
       `;
       return;
@@ -735,14 +818,16 @@
       `).join('');
       stage.innerHTML = `
         <div class="cta-wrap">
-          <div class="card takeaway-card">${rowsHtml}</div>
-          <div class="card cta-box" id="ctaBox">
-            <div class="cta-box-title">${esc(scene.cta_title || 'Daily Data & AI Engineering')}</div>
+          <div class="card cta-hero" id="ctaBox">
+            <img class="cta-logo" src="../assets/logo.png" alt="Data AI Mentor" />
+            <div class="cta-box-title">${esc(scene.cta_title || 'Follow @dataaimentor')}</div>
+            <div class="cta-box-sub">Save this &amp; share with a friend learning Data &amp; AI</div>
             <div class="cta-pill" id="ctaPill">${esc(scene.cta_button || 'FOLLOW @DATAAIMENTOR ->')}</div>
             <svg class="cursor-svg" id="ctaCursor" viewBox="0 0 24 24">
               <path d="M4 2l15 10-6.5 1.8L16 20l-2.6 1.2-3.5-6.2L5 19V2z" fill="#11131D" stroke="#FFFFFF" stroke-width="1.5"/>
             </svg>
           </div>
+          <div class="card takeaway-card">${rowsHtml}</div>
         </div>
       `;
     }
@@ -759,7 +844,6 @@
     const localT = Math.max(0, tSec - timing.start);
     const p = clamp01(localT / Math.max(0.1, timing.duration));
 
-    // Update top progress track
     TIMINGS.forEach((tm, i) => {
       const fill = document.getElementById(`pfill-${i}`);
       if (!fill) return;
@@ -770,33 +854,29 @@
 
     if (idx !== LAST_SCENE_IDX) {
       LAST_SCENE_IDX = idx;
-      document.getElementById('slideCounter').textContent =
-        `${String(idx + 1).padStart(2, '0')} / ${String(REEL_SPEC.scenes.length).padStart(2, '0')}`;
       document.getElementById('headlineMain').textContent = scene.headline || '';
       document.getElementById('headlineAccent').textContent = scene.accent_headline || '';
       document.getElementById('subtitlePill').textContent = scene.subtitle || '';
-      document.getElementById('footerMeta').textContent = scene.footer || 'DATA AI MENTOR · OPEN SOURCE AUTOMATION';
+      document.getElementById('footerMeta').textContent = scene.footer || 'DATA AI MENTOR · DAILY DATA & AI';
       buildSceneMarkup(scene);
     }
 
-    // Smooth entry on headline & subtitle
-    const enter = easeOutCubic(Math.min(1, localT / 0.35));
-    document.querySelector('.headline-wrap').style.opacity = enter;
-    document.querySelector('.headline-wrap').style.transform = `translateY(${(1 - enter) * 18}px)`;
+    const enter = easeOutCubic(Math.min(1, localT / 0.30));
+    document.querySelector('.headline-wrap').style.opacity = 0.25 + 0.75 * enter;
+    document.querySelector('.headline-wrap').style.transform = `translateY(${(1 - enter) * 14}px)`;
 
-    // Scene-specific deterministic frame animations
     if (scene.type === 'hub_flow') {
       const nodes = (scene.nodes || []).slice(0, 6);
-      const centerScale = 0.92 + 0.08 * easeOutCubic(localT / 0.4) + 0.02 * Math.sin(localT * 3.5);
+      const centerScale = 0.94 + 0.06 * easeOutCubic(localT / 0.35) + 0.02 * Math.sin(localT * 3.5);
       document.getElementById('hubCenter').style.transform = `translate(-50%, -50%) scale(${centerScale.toFixed(4)})`;
       nodes.forEach((_, i) => {
         const path = document.getElementById(`hub-path-${i}`);
         const pulse = document.getElementById(`hub-pulse-${i}`);
         const halo = document.getElementById(`hub-halo-${i}`);
         const nodeEl = document.getElementById(`sat-${i}`);
-        const ne = easeOutCubic((localT - i * 0.09) / 0.35);
-        nodeEl.style.opacity = ne;
-        nodeEl.style.transform = `translateY(${(1 - ne) * 20}px)`;
+        const ne = easeOutCubic((localT - i * 0.07) / 0.30);
+        nodeEl.style.opacity = 0.25 + 0.75 * ne;
+        nodeEl.style.transform = `translateY(${(1 - ne) * 16}px)`;
         if (path && pulse && halo) {
           const len = path.getTotalLength();
           const u = ((localT * 0.55) + i * 0.16) % 1;
@@ -810,9 +890,9 @@
       const activeIdx = Math.min(steps.length - 1, Math.floor(p * steps.length));
       steps.forEach((_, i) => {
         const el = document.getElementById(`pipe-card-${i}`);
-        const ne = easeOutCubic((localT - i * 0.12) / 0.35);
-        el.style.opacity = ne;
-        el.style.transform = `translateX(${(1 - ne) * (i % 2 === 0 ? -24 : 24)}px)`;
+        const ne = easeOutCubic((localT - i * 0.09) / 0.28);
+        el.style.opacity = 0.3 + 0.7 * ne;
+        el.style.transform = `translateX(${(1 - ne) * (i % 2 === 0 ? -18 : 18)}px)`;
         el.classList.toggle('active', i === activeIdx);
       });
       const path = document.getElementById('pipePath');
@@ -828,19 +908,17 @@
       const shown = Math.floor(easeOutCubic(Math.min(1, p * 1.35)) * lines.length);
       lines.forEach((_, i) => {
         const el = document.getElementById(`code-line-${i}`);
-        el.style.opacity = i <= shown ? '1' : '0.08';
+        el.style.opacity = i <= shown ? '1' : '0.12';
       });
       const ms = Math.round(12 + 4 * Math.sin(localT * 4));
       document.getElementById('termTimer').textContent = `${ms}ms`;
-      const term = document.getElementById('termBox');
-      term.style.transform = `translateY(${(1 - enter) * 20}px)`;
+      document.getElementById('termBox').style.transform = `translateY(${(1 - enter) * 14}px)`;
     } else if (scene.type === 'clock_cycle') {
       const angle = -Math.PI / 2 + p * Math.PI * 2;
       const hx = 450 + Math.cos(angle) * 175;
       const hy = 450 + Math.sin(angle) * 175;
       const hand = document.getElementById('clockHand');
       hand.setAttribute('x2', hx); hand.setAttribute('y2', hy);
-      // Trail wedge covering last 42 degrees
       const a0 = angle - 0.72;
       const x1 = 450 + Math.cos(a0) * 213, y1 = 450 + Math.sin(a0) * 213;
       const x2 = 450 + Math.cos(angle) * 213, y2 = 450 + Math.sin(angle) * 213;
@@ -849,37 +927,51 @@
       );
       const items = (scene.ring_items || []).slice(0, 6);
       const activeIdx = Math.floor(p * items.length) % items.length;
+      const accent = ACTIVE_THEME['--accent'];
+      const accentText = ACTIVE_THEME['--accent-text'];
+      const cardBg = ACTIVE_THEME['--card-bg'];
+      const cardBorder = ACTIVE_THEME['--card-border'];
+      const ink = ACTIVE_THEME['--ink'];
       items.forEach((_, i) => {
         const g = document.getElementById(`ring-item-${i}`);
         if (!g) return;
         const rect = g.querySelector('rect');
         const txt = g.querySelector('text');
         const active = i === activeIdx;
-        rect.setAttribute('fill', active ? '#E06D3B' : '#FFFFFF');
-        rect.setAttribute('stroke', active ? '#E06D3B' : '#E5DDD0');
-        txt.setAttribute('fill', active ? '#FFFFFF' : '#11131D');
+        rect.setAttribute('fill', active ? accent : cardBg);
+        rect.setAttribute('stroke', active ? accent : cardBorder);
+        txt.setAttribute('fill', active ? accentText : ink);
+      });
+    } else if (scene.type === 'grid_matrix') {
+      const cells = (scene.cells || []).slice(0, 6);
+      const activeIdx = Math.min(cells.length - 1, Math.floor(p * cells.length));
+      cells.forEach((_, i) => {
+        const el = document.getElementById(`matrix-cell-${i}`);
+        const ce = easeOutCubic((localT - i * 0.08) / 0.25);
+        el.style.opacity = 0.3 + 0.7 * ce;
+        el.classList.toggle('active', i === activeIdx);
       });
     } else if (scene.type === 'cta_card') {
       const items = (scene.takeaways || []).slice(0, 3);
       items.forEach((_, i) => {
         const row = document.getElementById(`takeaway-${i}`);
-        const re = easeOutCubic((localT - i * 0.18) / 0.35);
-        row.style.opacity = re;
-        row.style.transform = `translateY(${(1 - re) * 16}px)`;
+        const re = easeOutCubic((localT - i * 0.14) / 0.30);
+        row.style.opacity = 0.25 + 0.75 * re;
+        row.style.transform = `translateY(${(1 - re) * 12}px)`;
       });
       const box = document.getElementById('ctaBox');
       const pill = document.getElementById('ctaPill');
       const cursor = document.getElementById('ctaCursor');
       const bw = box.clientWidth || 960;
-      const bh = box.clientHeight || 280;
-      const cp = easeOutCubic(clamp01((p - 0.25) / 0.45));
-      const cx = bw * 0.78 - cp * (bw * 0.26);
-      const cy = bh * 0.85 - cp * (bh * 0.22);
-      const scale = (p > 0.72 && p < 0.85) ? 0.86 : 1.0;
+      const bh = box.clientHeight || 460;
+      const cp = easeOutCubic(clamp01((p - 0.20) / 0.45));
+      const cx = bw * 0.78 - cp * (bw * 0.24);
+      const cy = bh * 0.88 - cp * (bh * 0.14);
+      const scale = (p > 0.68 && p < 0.84) ? 0.86 : 1.0;
       cursor.style.left = `${cx}px`;
       cursor.style.top = `${cy}px`;
       cursor.style.transform = `scale(${scale})`;
-      pill.classList.toggle('hovered', p >= 0.68);
+      pill.classList.toggle('hovered', p >= 0.64);
     }
   };
 </script>
