@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import math
 import os
+import re
 import struct
 import subprocess
 import wave
@@ -38,14 +39,20 @@ def probe_duration(audio_path: Path) -> float:
     return 0.0
 
 
+def _normalize_tts_text(text: str) -> str:
+    """Ensure handle names and acronyms are pronounced clearly by TTS."""
+    return re.sub(r"@?dataaimentor", "Data A.I. Mentor", text, flags=re.IGNORECASE)
+
+
 async def _synthesize_edge_tts(text: str, out_mp3: Path) -> None:
     import edge_tts
 
+    spoken_text = _normalize_tts_text(text)
     candidates = [VOICE, VOICE] + [v for v in FALLBACK_VOICES if v != VOICE]
     last_exc: Exception | None = None
     for voice in candidates:
         try:
-            communicate = edge_tts.Communicate(text, voice=voice, rate=VOICE_RATE)
+            communicate = edge_tts.Communicate(spoken_text, voice=voice, rate=VOICE_RATE)
             await communicate.save(str(out_mp3))
             if out_mp3.exists() and out_mp3.stat().st_size > 500:
                 return

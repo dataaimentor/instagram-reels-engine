@@ -25,6 +25,14 @@ ARCHETYPES = (
     "hub_comparison",
 )
 
+LAYOUT_STYLES = (
+    "grid_blueprint",
+    "dot_matrix",
+    "glow_mesh",
+    "diagonal_stripe",
+    "split_minimal",
+)
+
 
 TOPIC_DATA: dict[str, dict[str, Any]] = {
     "rag-hybrid-search": {
@@ -229,6 +237,57 @@ TOPIC_DATA: dict[str, dict[str, Any]] = {
             "Validate with Pydantic for end-to-end type safety",
         ],
     },
+    "etl-vs-elt-modern": {
+        "badge": "DATA ENG • ETL VS ELT",
+        "hook": "Why modern data teams load raw events into cloud lakehouses first, then transform with SQL and dbt.",
+        "hub_flow": {
+            "center_label": "LAKEHOUSE",
+            "center_sub": "RAW + GOLD",
+            "nodes": [
+                {"label": "APP EVENTS", "tag": "JSON", "status": "LIVE"},
+                {"label": "POSTGRES CDC", "tag": "WAL", "status": "LIVE"},
+                {"label": "STRIPE API", "tag": "SAAS", "status": "LIVE"},
+                {"label": "DBT SQL", "tag": "TRANS", "status": "LIVE"},
+                {"label": "BI DASHBOARD", "tag": "SQL", "status": "LIVE"},
+                {"label": "AI FEATURES", "tag": "RAG", "status": "LIVE"},
+            ],
+            "footer": "RAW LANDING · UNLIMITED REPLAY",
+        },
+        "comparison_table": {
+            "col_feature": "PIPELINE", "col_old": "CLASSIC ETL", "col_new": "MODERN ELT",
+            "rows": [
+                {"feature": "TRANSFORM", "old_val": "✗ BEFORE LOAD", "new_val": "✓ INSIDE LAKE"},
+                {"feature": "RAW HISTORY", "old_val": "✗ DROPPED", "new_val": "✓ FULL REPLAY"},
+                {"feature": "SCHEMA CHANGE", "old_val": "✗ BREAKS JOBS", "new_val": "✓ FLEXIBLE"},
+                {"feature": "AI READINESS", "old_val": "✗ BI ONLY", "new_val": "✓ BI + GEN AI"},
+            ],
+        },
+        "code_terminal": {
+            "filename": "gold_orders.sql",
+            "lang": "sql",
+            "status": "DBT MODEL · 1.2M ROWS",
+            "code": [
+                "-- Transform raw lakehouse events in SQL",
+                "SELECT",
+                "  user_id,",
+                "  COUNT(*) AS total_orders,",
+                "  SUM(amount_usd) AS lifetime_value",
+                "FROM {{ source('raw', 'orders') }}",
+                "WHERE status = 'COMPLETED'",
+                "GROUP BY 1;",
+            ],
+        },
+        "metric_callout": [
+            {"stat": "10x", "tag": "ITERATION SPEED", "label": "Analysts write SQL models without waiting on ETL jobs"},
+            {"stat": "100%", "tag": "DATA REPLAY", "label": "Reprocess historical raw events anytime schemas evolve"},
+            {"stat": "-65%", "tag": "PIPELINE COST", "label": "Cheap object storage + elastic serverless compute"},
+        ],
+        "takeaways": [
+            "Land raw immutable data in cloud object storage first",
+            "Transform inside the warehouse/lakehouse with dbt & SQL",
+            "Keep raw history so both BI and AI can replay anytime",
+        ],
+    },
 }
 
 
@@ -348,7 +407,7 @@ def synthesize_spec(topic: dict, topic_index: int = 0) -> dict[str, Any]:
         "type": "cta_card",
         "headline": "MASTER DATA & AI.",
         "accent_headline": "DAILY BREAKDOWNS.",
-        "narration": "Follow @dataaimentor for daily deep-dives into modern data and AI engineering.",
+        "narration": "Follow Data A.I. Mentor for daily deep-dives into modern data and AI engineering.",
         "subtitle": "DAILY DATA & AI ANIMATIONS",
         "takeaways": data.get("takeaways", [
             "Build with decoupled, standardized protocols",
@@ -671,6 +730,7 @@ def synthesize_spec(topic: dict, topic_index: int = 0) -> dict[str, Any]:
         "slug": topic["slug"],
         "pillar": topic["pillar"],
         "title": topic["title"],
+        "layout_style": LAYOUT_STYLES[topic_index % len(LAYOUT_STYLES)],
         "badge": data.get("badge", f"{topic['pillar'].upper()} • DATA & AI")[:24],
         "hook_summary": data.get("hook", f"Inside {topic['title']}: architecture patterns, code, and key takeaways.")[:180],
         "scenes": scenes,
