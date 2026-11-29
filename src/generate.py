@@ -1,0 +1,366 @@
+"""Generate a 5-scene animated Data & AI Reel spec with Gemini and render to MP4.
+
+  python src/generate.py                      next topic in topics.json (needs GEMINI_API_KEY)
+  python src/generate.py --spec FILE.json     render an existing spec, no API call
+  python src/generate.py --mark-posted        advance history.json after release succeeds
+"""
+
+from __future__ import annotations
+
+import argparse
+import ast
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import render  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+TOPICS = ROOT / "topics.json"
+HISTORY = ROOT / "history.json"
+OUT = ROOT / "output"
+IST = timezone(timedelta(hours=5, minutes=30))
+MODELS = [m.strip() for m in os.environ.get(
+    "GEMINI_MODEL", "gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash").split(",") if m.strip()]
+MAX_HASHTAGS = 5
+ATTEMPTS = 3
+SCENE_ORDER = ("hub_flow", "pipeline_flow", "code_terminal", "clock_cycle", "cta_card")
+
+
+def discover_models(key: str) -> list[str]:
+    """Discover available generateContent Gemini models for this API key, prioritized."""
+    candidates: list[str] = []
+    req = urllib.request.Request(
+        "https://generativelanguage.googleapis.com/v1beta/models",
+        headers={"x-goog-api-key": key},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.load(resp)
+        for m in data.get("models", []):
+            if "generateContent" not in m.get("supportedGenerationMethods", []):
+                continue
+            name = m.get("name", "").removeprefix("models/")
+            lower = name.lower()
+            if any(s in lower for s in ("embedding", "tts", "image", "live", "cyber", "aqa", "robotics", "computer-use")):
+                continue
+            if "gemini" in lower:
+                candidates.append(name)
+    except Exception as exc:
+        print(f"Model discovery warning: {exc}", file=sys.stderr)
+
+    def rank(name: str) -> tuple[int, str]:
+        lower = name.lower()
+        if lower == "gemini-3.8-flash":
+            return (0, lower)
+        if "3." in lower and "flash" in lower:
+            return (1, lower)
+        if "flash" in lower:
+            return (2, lower)
+        if "3." in lower and "pro" in lower:
+            return (3, lower)
+        if "pro" in lower:
+            return (4, lower)
+        return (5, lower)
+
+    ordered = list(MODELS)
+    for c in sorted(set(candidates), key=rank):
+        if c not in ordered:
+            ordered.append(c)
+    return ordered[:10]
+
+
+def _parse_json_response(raw: str) -> dict:
+    text = raw.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*", "", text)
+        text = re.sub(r"\s*```$", "", text)
+    return json.loads(text)
+
+
+def call_gemini(prompt: str, temperature: float = 0.5) -> dict:
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY is not set")
+    payload = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": temperature,
+            "responseMimeType": "application/json",
+            "maxOutputTokens": 16384,
+        },
+    }).encode()
+    models = discover_models(key)
+    skip: set[str] = set()
+    last = "no model tried"
+    for wait in (0, 20, 60):
+        time.sleep(wait)
+        for model in models:
+            if model in skip:
+                continue
+            req = urllib.request.Request(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                data=payload,
+                headers={"Content-Type": "application/json", "x-goog-api-key": key},
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=180) as resp:
+                    data = json.load(resp)
+                parts = data["candidates"][0]["content"]["parts"]
+                return _parse_json_response("".join(p.get("text", "") for p in parts if not p.get("thought")))
+            except urllib.error.HTTPError as exc:
+                last = f"{model}: HTTP {exc.code} {exc.read().decode(errors='replace')[:300]}"
+                if exc.code in (401, 403):
+                    raise RuntimeError(last) from exc
+                if exc.code in (400, 404):
+                    skip.add(model)
+            except (urllib.error.URLError, TimeoutError, KeyError, IndexError, json.JSONDecodeError) as exc:
+                last = f"{model}: {type(exc).__name__}: {exc}"
+            print(f"Gemini attempt failed - {last}", file=sys.stderr)
+    raise RuntimeError(f"Gemini failed: {last}")
+
+
+def need(condition: bool, message: str) -> None:
+    if not condition:
+        raise ValueError(message)
+
+
+def text_ok(value, limit: int, where: str) -> None:
+    need(isinstance(value, str) and value.strip() != "", f"{where} must be non-empty text")
+    need(len(value) <= limit, f"{where} is {len(value)} chars, max {limit}")
+
+
+def validate(spec: dict) -> None:
+    text_ok(spec.get("title"), 60, "title")
+    text_ok(spec.get("badge"), 24, "badge")
+    scenes = spec.get("scenes")
+    need(isinstance(scenes, list) and len(scenes) == 5, "exactly 5 scenes required")
+
+    for idx, (scene, expected_type) in enumerate(zip(scenes, SCENE_ORDER)):
+        where = f"scene[{idx}] ({expected_type})"
+        need(scene.get("type") == expected_type, f"{where}: expected type {expected_type}")
+        text_ok(scene.get("headline"), 22, f"{where}.headline")
+        text_ok(scene.get("accent_headline"), 22, f"{where}.accent_headline")
+        text_ok(scene.get("narration"), 200, f"{where}.narration")
+        text_ok(scene.get("subtitle"), 48, f"{where}.subtitle")
+
+        if expected_type == "hub_flow":
+            text_ok(scene.get("center_label"), 14, f"{where}.center_label")
+            text_ok(scene.get("center_sub"), 14, f"{where}.center_sub")
+            nodes = scene.get("nodes")
+            need(isinstance(nodes, list) and 4 <= len(nodes) <= 6, f"{where}: 4-6 nodes required")
+            for n in nodes:
+                text_ok(n.get("label"), 14, f"{where}.node.label")
+                text_ok(n.get("tag"), 8, f"{where}.node.tag")
+        elif expected_type == "pipeline_flow":
+            steps = scene.get("steps")
+            need(isinstance(steps, list) and 4 <= len(steps) <= 5, f"{where}: 4-5 steps required")
+            for s in steps:
+                text_ok(s.get("title"), 24, f"{where}.step.title")
+                text_ok(s.get("detail"), 40, f"{where}.step.detail")
+        elif expected_type == "code_terminal":
+            text_ok(scene.get("filename"), 26, f"{where}.filename")
+            code = scene.get("code")
+            need(isinstance(code, list) and 4 <= len(code) <= 12, f"{where}: 4-12 code lines required")
+            for line in code:
+                need(isinstance(line, str) and len(line) <= 52, f"{where}: code line exceeds 52 chars")
+            if str(scene.get("lang", "")).lower() == "python":
+                try:
+                    ast.parse("\n".join(code))
+                except SyntaxError as exc:
+                    raise ValueError(f"{where}: invalid Python syntax: {exc.msg}") from exc
+            text_ok(scene.get("status"), 44, f"{where}.status")
+        elif expected_type == "clock_cycle":
+            text_ok(scene.get("center_label"), 10, f"{where}.center_label")
+            items = scene.get("ring_items")
+            need(isinstance(items, list) and len(items) == 6, f"{where}: exactly 6 ring_items required")
+            for it in items:
+                text_ok(it, 10, f"{where}.ring_item")
+        elif expected_type == "cta_card":
+            takeaways = scene.get("takeaways")
+            need(isinstance(takeaways, list) and len(takeaways) == 3, f"{where}: 3 takeaways required")
+            for tk in takeaways:
+                text_ok(tk, 56, f"{where}.takeaway")
+            text_ok(scene.get("cta_title"), 36, f"{where}.cta_title")
+            text_ok(scene.get("cta_button"), 28, f"{where}.cta_button")
+
+
+def build_prompt(topic: dict) -> str:
+    return f"""You are writing a fast-paced, punchy 25-second vertical Instagram Reel script & visual storyboard for @dataaimentor.
+Topic: "{topic['title']}"
+Pillar: {topic['pillar']}
+Scope: {topic['scope']}
+
+Style rules:
+- Focus strictly on Data Engineering, AI Engineering, MCP, APIs, Gen AI, or AI Agents.
+- Technical accuracy first: real APIs/patterns, clear plain-English narration, zero buzzword fluff.
+- Short, punchy ALL-CAPS visual headlines (max 22 chars per line), clean ASCII punctuation only (no emojis in scene JSON).
+- Spoken `narration` per scene: 1-2 crisp natural sentences (under 180 chars) that sound great read aloud by a narrator.
+- Respect EVERY character limit strictly. Return ONLY valid JSON.
+
+Schema (exactly 5 scenes in this exact order):
+{{
+  "badge": "max 24 chars, e.g. MCP • AI AGENTS",
+  "hook_summary": "1 engaging sentence for the Instagram caption (max 180 chars)",
+  "scenes": [
+    {{
+      "type": "hub_flow",
+      "headline": "max 22 chars",
+      "accent_headline": "max 22 chars",
+      "narration": "spoken sentence(s), max 180 chars",
+      "subtitle": "SHORT ALL-CAPS SUMMARY, max 46 chars",
+      "center_label": "max 14 chars",
+      "center_sub": "max 14 chars",
+      "nodes": [6 items of {{"label": "max 14 chars", "tag": "max 8", "status": "LIVE"}}],
+      "footer": "max 40 chars"
+    }},
+    {{
+      "type": "pipeline_flow",
+      "headline": "max 22 chars",
+      "accent_headline": "max 22 chars",
+      "narration": "max 180 chars",
+      "subtitle": "max 46 chars",
+      "steps": [5 items of {{"step": "01", "title": "max 24 chars", "detail": "max 38 chars"}}],
+      "footer": "max 40 chars"
+    }},
+    {{
+      "type": "code_terminal",
+      "headline": "max 22 chars",
+      "accent_headline": "max 22 chars",
+      "narration": "max 180 chars",
+      "subtitle": "max 46 chars",
+      "filename": "max 26 chars",
+      "lang": "python",
+      "code": [6 to 10 short runnable Python lines, max 50 chars per line],
+      "status": "max 42 chars, e.g. CONNECTED · 14MS"
+    }},
+    {{
+      "type": "clock_cycle",
+      "headline": "max 22 chars",
+      "accent_headline": "max 22 chars",
+      "narration": "max 180 chars",
+      "subtitle": "max 46 chars",
+      "center_label": "max 10 chars",
+      "ring_items": [exactly 6 short uppercase labels, max 10 chars each],
+      "footer": "max 40 chars"
+    }},
+    {{
+      "type": "cta_card",
+      "headline": "max 22 chars",
+      "accent_headline": "max 22 chars",
+      "narration": "max 180 chars",
+      "subtitle": "max 46 chars",
+      "takeaways": [exactly 3 crisp rules, max 54 chars each],
+      "cta_title": "max 34 chars",
+      "cta_button": "FOLLOW @DATAAIMENTOR ->"
+    }}
+  ]
+}}"""
+
+
+def generate_spec(topic: dict) -> dict:
+    prompt = build_prompt(topic)
+    feedback = ""
+    for attempt in range(1, ATTEMPTS + 1):
+        spec = call_gemini(prompt + feedback)
+        spec["slug"] = topic["slug"]
+        spec["pillar"] = topic["pillar"]
+        spec["title"] = topic["title"]
+        try:
+            validate(spec)
+            return spec
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            print(f"Rejected answer {attempt}/{ATTEMPTS}: {exc}", file=sys.stderr)
+            feedback = f"\n\nPrevious JSON failed validation: {exc}. Return a corrected full JSON."
+    raise RuntimeError("Gemini could not produce a valid Reel storyboard")
+
+
+def caption_for(spec: dict, topic: dict) -> str:
+    takeaways = spec["scenes"][-1]["takeaways"]
+    bullets = "\n".join(f"• {t}" for t in takeaways)
+    hook = spec.get("hook_summary") or spec["scenes"][0]["narration"]
+    tags = [re.sub(r"[^A-Za-z0-9]", "", t) for t in topic.get("hashtags", [])]
+    tags = [f"#{t}" for t in tags if t][:MAX_HASHTAGS]
+    caption = (
+        f"{spec['title']} ⚡\n\n"
+        f"{hook}\n\n"
+        f"Key takeaways:\n{bullets}\n\n"
+        f"Save this Reel and follow @dataaimentor for daily Data & AI breakdowns!\n\n"
+        f"{' '.join(tags)}"
+    )
+    need(len(caption) <= 2200, "caption exceeds 2200 chars")
+    return caption
+
+
+def read_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json(path: Path, data) -> None:
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
+def next_topic() -> dict:
+    topics = read_json(TOPICS)["topics"]
+    index = read_json(HISTORY)["next_topic_index"]
+    if index >= len(topics):
+        index = 0
+    return topics[index]
+
+
+def mark_posted() -> None:
+    meta = read_json(OUT / "post.json")
+    topics = read_json(TOPICS)["topics"]
+    history = read_json(HISTORY)
+    history["next_topic_index"] = (history["next_topic_index"] + 1) % len(topics)
+    history["posted"].append({"date": meta["date"], "slug": meta["slug"], "tag": meta["tag"]})
+    write_json(HISTORY, history)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--spec", type=Path, help="render this spec JSON without calling Gemini")
+    parser.add_argument("--no-tts", action="store_true", help="skip edge-tts and use procedural audio only")
+    parser.add_argument("--mark-posted", action="store_true")
+    args = parser.parse_args()
+
+    if args.mark_posted:
+        mark_posted()
+        return 0
+
+    if args.spec:
+        spec = read_json(args.spec)
+        topic = next((t for t in read_json(TOPICS)["topics"] if t["slug"] == spec.get("slug")), spec)
+    else:
+        topic = next_topic()
+        spec = generate_spec(topic)
+    validate(spec)
+
+    today = datetime.now(IST).strftime("%Y-%m-%d")
+    tag = f"reel-{today}-{spec['slug']}"
+    mp4_path, cover_path, info = render.render_reel(spec, OUT, use_tts=not args.no_tts)
+    caption = caption_for(spec, topic)
+    write_json(OUT / "spec.json", spec)
+    (OUT / "caption.txt").write_text(caption, encoding="utf-8")
+    write_json(OUT / "post.json", {
+        "date": today,
+        "slug": spec["slug"],
+        "tag": tag,
+        "title": spec["title"],
+        "video": str(mp4_path.relative_to(ROOT)),
+        "cover": str(cover_path.relative_to(ROOT)),
+        "duration_sec": info["duration_sec"],
+    })
+    print(f"Rendered {info['duration_sec']}s Reel ({info['frames']} frames) for '{spec['title']}' into {OUT}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,92 @@
+name: Daily Data & AI Animated Reels
+
+on:
+  schedule:
+    # 13:30 UTC = 7:00 PM IST daily
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Create Release & publish Reel (leave off to preview only)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-reels
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    # Scheduled runs stay off until repository variable AUTO_PUBLISH is "true".
+    if: github.event_name == 'workflow_dispatch' || vars.AUTO_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install -r requirements.txt
+
+      - name: Install headless Chromium for motion rendering
+        run: python -m playwright install chromium --with-deps
+
+      - name: Run pipeline tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Generate storyboard & render 9:16 animated Reel
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python src/generate.py
+
+      - name: Save Reel preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-preview
+          path: |
+            output/reel.mp4
+            output/cover.jpg
+            output/caption.txt
+            output/post.json
+            output/spec.json
+
+      - name: Create GitHub Release (triggers Zapier Publish Reel)
+        if: env.PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG=$(python -c "import json; print(json.load(open('output/post.json'))['tag'])")
+          TITLE=$(python -c "import json; print(json.load(open('output/post.json'))['title'])")
+          if [ "$(gh release view "$TAG" --json isDraft -q .isDraft 2>/dev/null || true)" = "true" ]; then
+            gh release delete "$TAG" --yes
+          fi
+          gh release create "$TAG" output/reel.mp4 output/cover.jpg --title "$TITLE" --notes-file output/caption.txt
+
+      - name: Direct Instagram Graph API publish (optional zero-Zapier mode)
+        if: env.PUBLISH == 'true' && vars.DIRECT_IG_PUBLISH == 'true'
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python src/publish_instagram.py
+
+      - name: Archive spec and advance topic history
+        if: env.PUBLISH == 'true'
+        run: |
+          python src/generate.py --mark-posted
+          TAG=$(python -c "import json; print(json.load(open('output/post.json'))['tag'])")
+          mkdir -p archive
+          cp output/spec.json "archive/${TAG}.json"
+          git config user.name "dataaimentor-bot"
+          git config user.email "dataaimentor-bot@users.noreply.github.com"
+          git add history.json archive/
+          git commit -m "chore: record published reel"
+          git pull --rebase
+          git push

@@ -1,0 +1,87 @@
+{
+  "slug": "how-mcp-works",
+  "pillar": "MCP & AI Agents",
+  "title": "How MCP Connects AI to Everything",
+  "badge": "MCP • AI AGENTS",
+  "scenes": [
+    {
+      "type": "hub_flow",
+      "headline": "ONE PROTOCOL.",
+      "accent_headline": "EVERY TOOL.",
+      "narration": "Before MCP, every AI app needed custom API glue for every database and tool. Now one open protocol connects them all.",
+      "subtitle": "ONE PROTOCOL CONNECTS EVERY AI TOOL",
+      "center_label": "AI AGENT",
+      "center_sub": "MCP HOST",
+      "nodes": [
+        {"label": "POSTGRES", "tag": "SQL", "status": "LIVE"},
+        {"label": "GITHUB", "tag": "REPO", "status": "LIVE"},
+        {"label": "SLACK", "tag": "CHAT", "status": "LIVE"},
+        {"label": "S3 LAKE", "tag": "DATA", "status": "LIVE"},
+        {"label": "VECTOR DB", "tag": "RAG", "status": "LIVE"},
+        {"label": "CLOUD API", "tag": "REST", "status": "LIVE"}
+      ],
+      "footer": "6 INTEGRATIONS · 0 CUSTOM GLUE"
+    },
+    {
+      "type": "pipeline_flow",
+      "headline": "HOW A TOOL CALL",
+      "accent_headline": "ACTUALLY FLOWS.",
+      "narration": "First the user asks a question. The MCP client discovers tools, calls the server, queries your live data, and grounds the answer.",
+      "subtitle": "DISCOVER, CALL, QUERY, RESPOND",
+      "steps": [
+        {"step": "01", "title": "USER PROMPT", "detail": "Ask about failed jobs"},
+        {"step": "02", "title": "MCP CLIENT", "detail": "Discovers tool schemas"},
+        {"step": "03", "title": "MCP SERVER", "detail": "Validates auth & params"},
+        {"step": "04", "title": "LIVE DATA", "detail": "Runs safe read query"},
+        {"step": "05", "title": "GROUNDED AI", "detail": "Answers with real facts"}
+      ],
+      "footer": "WRITE SERVER ONCE · REUSE IN ANY AGENT"
+    },
+    {
+      "type": "code_terminal",
+      "headline": "TINY SERVER.",
+      "accent_headline": "REAL POWER.",
+      "narration": "In Python, one decorated function exposes a typed tool with automatic schema validation over standard input or HTTP.",
+      "subtitle": "ONE PYTHON TOOL, ANY AI CLIENT",
+      "filename": "mcp_server.py",
+      "lang": "python",
+      "code": [
+        "from mcp.server.fastmcp import FastMCP",
+        "",
+        "mcp = FastMCP(\"data-pipeline\")",
+        "",
+        "@mcp.tool()",
+        "def failed_jobs(hours: int = 24) -> list[str]:",
+        "    \"\"\"Return failed ETL runs safely.\"\"\"",
+        "    return db.query_failures(hours)",
+        "",
+        "mcp.run(transport=\"stdio\")"
+      ],
+      "status": "CONNECTED · 1 TOOL REGISTERED · 12MS"
+    },
+    {
+      "type": "clock_cycle",
+      "headline": "BUILT FOR",
+      "accent_headline": "24/7 AGENTS.",
+      "narration": "Every scheduled run, alert check, and pipeline audit shares the exact same audited MCP tools around the clock.",
+      "subtitle": "ONE AUDITED LAYER FOR EVERY WORKFLOW",
+      "center_label": "AUTO",
+      "ring_items": ["INGEST", "VALIDATE", "QUERY", "ALERT", "EMBED", "EVAL"],
+      "footer": "SCOPED PERMISSIONS · FULL TRACEABILITY"
+    },
+    {
+      "type": "cta_card",
+      "headline": "SAVE THIS",
+      "accent_headline": "MCP BLUEPRINT.",
+      "narration": "Save this breakdown for your next AI build, and follow Data AI Mentor for daily Data and AI engineering.",
+      "subtitle": "FOLLOW @DATAAIMENTOR FOR DAILY AI",
+      "takeaways": [
+        "MCP replaces N×M custom API wrappers",
+        "Servers expose Tools, Resources & Prompts",
+        "Always enforce read-only & scoped tokens"
+      ],
+      "cta_title": "Daily Data & AI Engineering",
+      "cta_button": "FOLLOW @DATAAIMENTOR ->"
+    }
+  ]
+}

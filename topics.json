@@ -1,0 +1,130 @@
+{
+  "topics": [
+    {
+      "slug": "how-mcp-works",
+      "pillar": "MCP & AI Agents",
+      "title": "How MCP Connects AI to Everything",
+      "scope": "Model Context Protocol hosts, clients, servers, tools, resources, and why one standard protocol replaces brittle custom glue code",
+      "hashtags": ["MCP", "AIAgents", "AIEngineering", "GenAI", "DataAIMentor"]
+    },
+    {
+      "slug": "ai-agent-react-loop",
+      "pillar": "AI Agents",
+      "title": "Inside an AI Agent Loop",
+      "scope": "How autonomous AI agents think, pick tools, observe outputs, handle failures, and stop safely with guardrails",
+      "hashtags": ["AIAgents", "AgenticAI", "LLM", "AIEngineering", "DataAIMentor"]
+    },
+    {
+      "slug": "rag-hybrid-search",
+      "pillar": "Gen AI & RAG",
+      "title": "Why Vector-Only RAG Fails",
+      "scope": "Combining dense embeddings, BM25 keyword search, reciprocal rank fusion, and rerankers for accurate enterprise Gen AI",
+      "hashtags": ["RAG", "GenAI", "VectorDatabase", "AIEngineering", "DataAIMentor"]
+    },
+    {
+      "slug": "rest-vs-webhooks-ai",
+      "pillar": "APIs & Integration",
+      "title": "Polling APIs vs Webhooks for AI",
+      "scope": "Why long-running AI agent jobs and data pipelines use webhooks, callbacks, and event-driven APIs instead of wasteful polling",
+      "hashtags": ["APIs", "SoftwareEngineering", "AIAgents", "DataEngineering", "DataAIMentor"]
+    },
+    {
+      "slug": "structured-outputs-llm",
+      "pillar": "Gen AI & APIs",
+      "title": "How LLMs Output Clean JSON",
+      "scope": "Constrained decoding, JSON schemas, Pydantic validation, and retry loops that turn messy LLM text into reliable API payloads",
+      "hashtags": ["GenAI", "LLM", "APIs", "Python", "DataAIMentor"]
+    },
+    {
+      "slug": "etl-vs-elt-modern",
+      "pillar": "Data Engineering",
+      "title": "ETL vs ELT in the AI Era",
+      "scope": "Why modern teams land raw events in cloud lakehouses first and transform with SQL, dbt, and Spark for both BI and AI",
+      "hashtags": ["DataEngineering", "ETL", "ELT", "CloudData", "DataAIMentor"]
+    },
+    {
+      "slug": "batch-vs-streaming-kafka",
+      "pillar": "Data Engineering",
+      "title": "Batch vs Real-Time Streaming",
+      "scope": "How Kafka partitions, consumer offsets, and micro-batches power fraud detection and live AI feature pipelines",
+      "hashtags": ["ApacheKafka", "DataEngineering", "Streaming", "BigData", "DataAIMentor"]
+    },
+    {
+      "slug": "multi-agent-orchestration",
+      "pillar": "AI Agents",
+      "title": "Multi-Agent Systems Explained",
+      "scope": "Supervisor, handoff, and parallel worker patterns for splitting complex research, coding, and verification across specialized agents",
+      "hashtags": ["AgenticAI", "AIAgents", "GenAI", "AIEngineering", "DataAIMentor"]
+    },
+    {
+      "slug": "mcp-security-auth",
+      "pillar": "MCP & Security",
+      "title": "Securing MCP Tools in Production",
+      "scope": "Least-privilege scopes, OAuth tokens, human-in-the-loop approvals, and prompt-injection defense for agent tool calls",
+      "hashtags": ["MCP", "AISecurity", "AIAgents", "AIEngineering", "DataAIMentor"]
+    },
+    {
+      "slug": "prompt-caching-tokens",
+      "pillar": "Gen AI Optimization",
+      "title": "Cut LLM Costs 80% with Caching",
+      "scope": "KV prompt caching, semantic caching with vector stores, and model routing between fast flash models and reasoning models",
+      "hashtags": ["GenAI", "LLMOps", "AIEngineering", "LLM", "DataAIMentor"]
+    },
+    {
+      "slug": "medallion-lakehouse",
+      "pillar": "Data Engineering",
+      "title": "Bronze Silver Gold Lakehouse",
+      "scope": "How Delta Lake and Apache Iceberg combine cheap object storage with ACID transactions, time travel, and clean AI datasets",
+      "hashtags": ["Lakehouse", "DataEngineering", "Databricks", "ApacheIceberg", "DataAIMentor"]
+    },
+    {
+      "slug": "cdc-change-data-capture",
+      "pillar": "Data Engineering",
+      "title": "Zero-Lag Sync with CDC",
+      "scope": "Reading database write-ahead logs with Debezium so warehouse tables and vector indexes stay fresh without heavy SELECT queries",
+      "hashtags": ["DataEngineering", "CDC", "Databases", "Streaming", "DataAIMentor"]
+    },
+    {
+      "slug": "agent-memory-architecture",
+      "pillar": "AI Agents",
+      "title": "How AI Agents Remember Context",
+      "scope": "Short-term context windows, episodic summaries, and long-term vector + graph memory stores across sessions",
+      "hashtags": ["AIAgents", "GenAI", "Memory", "AIEngineering", "DataAIMentor"]
+    },
+    {
+      "slug": "llm-evals-ci-cd",
+      "pillar": "LLMOps & Evals",
+      "title": "Testing AI Apps Before Deploy",
+      "scope": "Golden datasets, LLM-as-a-judge rubrics, groundedness checks, and CI regression gates for reliable AI releases",
+      "hashtags": ["LLMOps", "AIEngineering", "GenAI", "Testing", "DataAIMentor"]
+    },
+    {
+      "slug": "vector-indexes-hnsw",
+      "pillar": "Data for AI",
+      "title": "How Vector Search Finds Meaning",
+      "scope": "Turning text into embeddings and navigating HNSW multi-layer graphs in milliseconds instead of brute-forcing millions of rows",
+      "hashtags": ["VectorDatabase", "AI", "Embeddings", "DataEngineering", "DataAIMentor"]
+    },
+    {
+      "slug": "feature-stores-ml",
+      "pillar": "Data & ML",
+      "title": "Why Models Need Feature Stores",
+      "scope": "Preventing training-serving skew with point-in-time historical joins offline and millisecond Redis lookups online",
+      "hashtags": ["MLOps", "DataEngineering", "MachineLearning", "AI", "DataAIMentor"]
+    },
+    {
+      "slug": "data-contracts-quality",
+      "pillar": "Data Engineering",
+      "title": "Stop Broken Pipelines with Contracts",
+      "scope": "Enforcing schema versions, SLAs, and automated quality checks between upstream app APIs and downstream AI teams",
+      "hashtags": ["DataQuality", "DataEngineering", "APIs", "Observability", "DataAIMentor"]
+    },
+    {
+      "slug": "context-engineering",
+      "pillar": "Gen AI & Agents",
+      "title": "Prompting vs Context Engineering",
+      "scope": "Why production AI reliability comes from dynamic retrieval, tool schemas, state compression, and structured system instructions",
+      "hashtags": ["ContextEngineering", "GenAI", "AIAgents", "AIEngineering", "DataAIMentor"]
+    }
+  ]
+}

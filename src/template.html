@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'JetBrainsMono'; src: url('../fonts/JetBrainsMono-Regular.ttf'); font-weight: 400; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background-color: #FAF6EE;
+    color: #11131D;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Subtle warm graph-paper grid matching editorial motion aesthetic */
+  .canvas {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    background-color: #FAF6EE;
+    background-image:
+      linear-gradient(to right, rgba(17, 19, 29, 0.048) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(17, 19, 29, 0.048) 1px, transparent 1px);
+    background-size: 54px 54px;
+    overflow: hidden;
+  }
+
+  /* Top chrome kept inside Reel safe zone */
+  .topbar {
+    position: absolute;
+    top: 118px;
+    left: 64px;
+    right: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 20;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand img {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 2.5px solid #11131D;
+  }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .brand-name {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #11131D;
+  }
+  .brand-sub {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 16px;
+    color: #6B7280;
+    letter-spacing: 0.06em;
+  }
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .topic-pill {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 16px;
+    font-weight: 500;
+    color: #4C1DBE;
+    background: #EFEAFE;
+    border: 1.5px solid rgba(76, 29, 190, 0.22);
+    padding: 8px 16px;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+  }
+  .slide-pill {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: #FAF6EE;
+    background: #E06D3B;
+    padding: 8px 18px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Headline area */
+  .headline-wrap {
+    position: absolute;
+    top: 240px;
+    left: 64px;
+    right: 64px;
+    text-align: center;
+    z-index: 15;
+  }
+  .headline-main {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: #11131D;
+    text-transform: uppercase;
+  }
+  .headline-accent {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: #E06D3B;
+    text-transform: uppercase;
+  }
+
+  /* Main stage card container */
+  .stage {
+    position: absolute;
+    top: 430px;
+    left: 60px;
+    right: 60px;
+    height: 980px;
+    z-index: 10;
+  }
+
+  /* Soft elevated editorial card */
+  .card {
+    background: #FFFFFF;
+    border: 2px solid #E5DDD0;
+    border-radius: 32px;
+    box-shadow: 0 24px 60px rgba(17, 19, 29, 0.08), 0 4px 12px rgba(17, 19, 29, 0.04);
+  }
+
+  /* Kinetic subtitle pill in Reel lower-safe band */
+  .subtitle-bar {
+    position: absolute;
+    top: 1475px;
+    left: 64px;
+    right: 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    z-index: 20;
+  }
+  .subtitle-pill {
+    background: #11131D;
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 16px 32px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 14px 30px rgba(17, 19, 29, 0.18);
+    border: 2px solid rgba(224, 109, 59, 0.45);
+    max-width: 940px;
+  }
+  .footer-meta {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    color: #6B655B;
+    text-transform: uppercase;
+  }
+
+  /* Progress dots at very top of content */
+  .progress-track {
+    position: absolute;
+    top: 86px;
+    left: 64px;
+    right: 64px;
+    height: 6px;
+    display: flex;
+    gap: 10px;
+    z-index: 25;
+  }
+  .progress-seg {
+    flex: 1;
+    height: 6px;
+    background: rgba(17, 19, 29, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #E06D3B;
+    border-radius: 999px;
+  }
+
+  /* Scene 1: Hub Flow */
+  .hub-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  .hub-svg {
+    position: absolute;
+    inset: 0;
+    width: 960px;
+    height: 980px;
+  }
+  .hub-center {
+    position: absolute;
+    left: 50%;
+    top: 490px;
+    transform: translate(-50%, -50%);
+    width: 248px;
+    height: 248px;
+    border-radius: 40px;
+    background: #11131D;
+    color: #FAF6EE;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 24px 50px rgba(17, 19, 29, 0.24);
+    border: 3px solid #E06D3B;
+    text-align: center;
+    padding: 18px;
+  }
+  .hub-center-star {
+    font-size: 46px;
+    color: #E06D3B;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .hub-center-title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .hub-center-sub {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 16px;
+    color: #A5B4FC;
+    margin-top: 6px;
+  }
+  .sat-node {
+    position: absolute;
+    width: 224px;
+    padding: 18px 20px;
+    background: #FFFFFF;
+    border: 2px solid #E5DDD0;
+    border-radius: 24px;
+    box-shadow: 0 16px 36px rgba(17, 19, 29, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sat-tag {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: #4C1DBE;
+    background: #EFEAFE;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .sat-live {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #15803D;
+  }
+  .sat-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #22C55E;
+  }
+  .sat-label {
+    font-size: 24px;
+    font-weight: 700;
+    color: #11131D;
+  }
+
+  /* Scene 2: Pipeline Flow */
+  .pipe-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 30px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .pipe-svg {
+    position: absolute;
+    inset: 0;
+    width: 960px;
+    height: 980px;
+    pointer-events: none;
+  }
+  .pipe-card {
+    position: relative;
+    z-index: 2;
+    width: 740px;
+    padding: 24px 30px;
+    background: #FFFFFF;
+    border: 2.5px solid #E5DDD0;
+    border-radius: 24px;
+    box-shadow: 0 14px 30px rgba(17, 19, 29, 0.07);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    transition: none;
+  }
+  .pipe-card.right { align-self: flex-end; }
+  .pipe-card.left { align-self: flex-start; }
+  .pipe-card.active {
+    border-color: #E06D3B;
+    box-shadow: 0 20px 44px rgba(224, 109, 59, 0.22);
+  }
+  .pipe-num {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    background: #11131D;
+    color: #FAF6EE;
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 26px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .pipe-card.active .pipe-num {
+    background: #E06D3B;
+    color: #FFFFFF;
+  }
+  .pipe-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #11131D;
+    line-height: 1.2;
+  }
+  .pipe-detail {
+    font-size: 22px;
+    color: #55596B;
+    margin-top: 4px;
+  }
+
+  /* Scene 3: Dark Code Terminal */
+  .term-wrap {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+  }
+  .terminal {
+    background: #131624;
+    border-radius: 30px;
+    border: 2.5px solid #2A304A;
+    box-shadow: 0 30px 70px rgba(17, 19, 29, 0.28);
+    overflow: hidden;
+  }
+  .term-bar {
+    background: #1B2034;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1.5px solid #2A304A;
+  }
+  .term-dots { display: flex; gap: 10px; }
+  .term-dots span { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+  .term-file {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 20px;
+    color: #CBD5E1;
+  }
+  .term-lang {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 16px;
+    color: #E06D3B;
+    text-transform: uppercase;
+  }
+  .term-body {
+    padding: 36px 34px;
+    font-family: 'JetBrainsMono', monospace;
+    font-variant-ligatures: none;
+    font-size: 25px;
+    line-height: 1.68;
+    color: #F8FAFC;
+    min-height: 540px;
+  }
+  .code-line {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .code-comment { color: #94A3B8; }
+  .code-kw { color: #F59E0B; }
+  .term-status {
+    background: #1B2034;
+    border-top: 1.5px solid #2A304A;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 20px;
+    color: #4ADE80;
+  }
+
+  /* Scene 4: Clock Cycle */
+  .clock-card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .clock-svg {
+    width: 900px;
+    height: 900px;
+  }
+
+  /* Scene 5: CTA Card */
+  .cta-wrap {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+  }
+  .takeaway-card {
+    padding: 38px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .takeaway-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    font-size: 29px;
+    font-weight: 500;
+    color: #11131D;
+    line-height: 1.35;
+  }
+  .takeaway-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #EFEAFE;
+    color: #4C1DBE;
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .cta-box {
+    padding: 44px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-box-title {
+    font-size: 34px;
+    font-weight: 700;
+    color: #11131D;
+    margin-bottom: 26px;
+  }
+  .cta-pill {
+    display: inline-block;
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 26px;
+    font-weight: 700;
+    padding: 22px 46px;
+    border-radius: 999px;
+    border: 3px solid #11131D;
+    color: #11131D;
+    background: #FAF6EE;
+    box-shadow: 0 10px 24px rgba(17, 19, 29, 0.08);
+  }
+  .cta-pill.hovered {
+    background: #E06D3B;
+    border-color: #E06D3B;
+    color: #FFFFFF;
+  }
+  .cursor-svg {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    pointer-events: none;
+    z-index: 30;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.22));
+  }
+</style>
+</head>
+<body>
+<div class="canvas" id="root">
+  <div class="progress-track" id="progressTrack"></div>
+
+  <div class="topbar">
+    <div class="brand">
+      <img src="../assets/logo.png" alt="logo" />
+      <div class="brand-text">
+        <span class="brand-name">Data AI Mentor</span>
+        <span class="brand-sub">@dataaimentor</span>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="topic-pill" id="topicBadge">MCP • AI AGENTS</span>
+      <span class="slide-pill" id="slideCounter">01 / 05</span>
+    </div>
+  </div>
+
+  <div class="headline-wrap">
+    <div class="headline-main" id="headlineMain"></div>
+    <div class="headline-accent" id="headlineAccent"></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="subtitle-bar">
+    <div class="subtitle-pill" id="subtitlePill"></div>
+    <div class="footer-meta" id="footerMeta"></div>
+  </div>
+</div>
+
+<script>
+  let REEL_SPEC = null;
+  let TIMINGS = [];
+  let LAST_SCENE_IDX = -1;
+
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+  function easeOutCubic(t) { return 1 - Math.pow(1 - clamp01(t), 3); }
+
+  window.initReel = function(spec, timings) {
+    REEL_SPEC = spec;
+    TIMINGS = timings;
+    LAST_SCENE_IDX = -1;
+    document.getElementById('topicBadge').textContent = spec.badge || spec.pillar || 'DATA & AI';
+    const track = document.getElementById('progressTrack');
+    track.innerHTML = spec.scenes.map((_, i) =>
+      `<div class="progress-seg"><div class="progress-fill" id="pfill-${i}"></div></div>`
+    ).join('');
+  };
+
+  function buildSceneMarkup(scene) {
+    const stage = document.getElementById('stage');
+
+    if (scene.type === 'hub_flow') {
+      const nodes = (scene.nodes || []).slice(0, 6);
+      const coords = [
+        { x: 30,  y: 70,  cx: 142, cy: 130 },
+        { x: 706, y: 70,  cx: 818, cy: 130 },
+        { x: 12,  y: 410, cx: 124, cy: 470 },
+        { x: 724, y: 410, cx: 836, cy: 470 },
+        { x: 30,  y: 750, cx: 142, cy: 810 },
+        { x: 706, y: 750, cx: 818, cy: 810 },
+      ];
+      let pathsHtml = '';
+      let nodesHtml = '';
+      nodes.forEach((n, i) => {
+        const c = coords[i];
+        const mx = (480 + c.cx) / 2;
+        const my = (490 + c.cy) / 2 + (i < 2 ? -65 : (i >= 4 ? 65 : 0));
+        const d = `M 480 490 Q ${mx} ${my} ${c.cx} ${c.cy}`;
+        pathsHtml += `
+          <path id="hub-path-${i}" d="${d}" fill="none" stroke="#E06D3B" stroke-width="4" stroke-dasharray="10 10" stroke-opacity="0.55" />
+          <circle id="hub-pulse-${i}" r="11" fill="#E06D3B" />
+          <circle id="hub-halo-${i}" r="20" fill="#E06D3B" fill-opacity="0.22" />
+        `;
+        nodesHtml += `
+          <div class="sat-node" id="sat-${i}" style="left:${c.x}px; top:${c.y}px;">
+            <div class="sat-top">
+              <span class="sat-tag">${esc(n.tag || 'NODE')}</span>
+              <span class="sat-live"><span class="sat-dot"></span>${esc(n.status || 'LIVE')}</span>
+            </div>
+            <div class="sat-label">${esc(n.label)}</div>
+          </div>
+        `;
+      });
+      stage.innerHTML = `
+        <div class="hub-container">
+          <svg class="hub-svg" viewBox="0 0 960 980">${pathsHtml}</svg>
+          ${nodesHtml}
+          <div class="hub-center" id="hubCenter">
+            <div class="hub-center-star">&#10035;</div>
+            <div class="hub-center-title">${esc(scene.center_label || 'AI HUB')}</div>
+            <div class="hub-center-sub">${esc(scene.center_sub || 'STANDARD')}</div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (scene.type === 'pipeline_flow') {
+      const steps = (scene.steps || []).slice(0, 5);
+      const cardsHtml = steps.map((s, i) => `
+        <div class="pipe-card ${i % 2 === 0 ? 'left' : 'right'}" id="pipe-card-${i}">
+          <div class="pipe-num">${esc(s.step || String(i + 1).padStart(2, '0'))}</div>
+          <div>
+            <div class="pipe-title">${esc(s.title)}</div>
+            <div class="pipe-detail">${esc(s.detail)}</div>
+          </div>
+        </div>
+      `).join('');
+      stage.innerHTML = `
+        <div class="pipe-container">
+          <svg class="pipe-svg" viewBox="0 0 960 980" id="pipeSvg"></svg>
+          ${cardsHtml}
+        </div>
+      `;
+      // Build serpentine dotted path connecting card centers
+      const pts = steps.map((_, i) => ({
+        x: i % 2 === 0 ? 370 : 590,
+        y: 85 + i * 200
+      }));
+      let d = `M ${pts[0].x} ${pts[0].y}`;
+      for (let i = 1; i < pts.length; i++) {
+        const prev = pts[i - 1], cur = pts[i];
+        const midY = (prev.y + cur.y) / 2;
+        d += ` C ${prev.x} ${midY}, ${cur.x} ${midY}, ${cur.x} ${cur.y}`;
+      }
+      document.getElementById('pipeSvg').innerHTML = `
+        <path id="pipePath" d="${d}" fill="none" stroke="#E06D3B" stroke-width="5" stroke-dasharray="12 12" stroke-opacity="0.5" />
+        <circle id="pipeHalo" r="24" fill="#E06D3B" fill-opacity="0.22" />
+        <circle id="pipePulse" r="12" fill="#E06D3B" />
+      `;
+      return;
+    }
+
+    if (scene.type === 'code_terminal') {
+      const lines = (scene.code || []).slice(0, 12);
+      const linesHtml = lines.map((line, i) => {
+        const cls = line.trim().startsWith('#') || line.trim().startsWith('--') ? 'code-comment' : '';
+        return `<div class="code-line ${cls}" id="code-line-${i}">${esc(line || ' ')}</div>`;
+      }).join('');
+      stage.innerHTML = `
+        <div class="term-wrap">
+          <div class="terminal" id="termBox">
+            <div class="term-bar">
+              <div class="term-dots">
+                <span style="background:#EF4444"></span>
+                <span style="background:#F59E0B"></span>
+                <span style="background:#22C55E"></span>
+              </div>
+              <div class="term-file">${esc(scene.filename || 'pipeline.py')}</div>
+              <div class="term-lang">${esc(scene.lang || 'python')}</div>
+            </div>
+            <div class="term-body">${linesHtml}</div>
+            <div class="term-status" id="termStatus">
+              <span>&#9679; ${esc(scene.status || '200 OK · VERIFIED')}</span>
+              <span id="termTimer">00ms</span>
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (scene.type === 'clock_cycle') {
+      const items = (scene.ring_items || ['INGEST', 'CLEAN', 'EMBED', 'QUERY', 'EVAL', 'DEPLOY']).slice(0, 6);
+      let ticks = '';
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2 - Math.PI / 2;
+        const r1 = i % 6 === 0 ? 176 : 188;
+        const r2 = 204;
+        ticks += `<line x1="${450 + Math.cos(a)*r1}" y1="${450 + Math.sin(a)*r1}" x2="${450 + Math.cos(a)*r2}" y2="${450 + Math.sin(a)*r2}" stroke="#11131D" stroke-width="${i % 6 === 0 ? 5 : 2.5}" stroke-linecap="round" />`;
+      }
+      let badges = '';
+      items.forEach((lbl, i) => {
+        const a = (i / items.length) * Math.PI * 2 - Math.PI / 2;
+        const bx = 450 + Math.cos(a) * 342;
+        const by = 450 + Math.sin(a) * 342;
+        badges += `
+          <g id="ring-item-${i}">
+            <rect x="${bx - 82}" y="${by - 28}" width="164" height="56" rx="16" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="3" />
+            <text x="${bx}" y="${by + 8}" text-anchor="middle" font-family="JetBrainsMono" font-size="20" font-weight="700" fill="#11131D">${esc(lbl)}</text>
+          </g>
+        `;
+      });
+      stage.innerHTML = `
+        <div class="card clock-card">
+          <svg class="clock-svg" viewBox="0 0 900 900">
+            <circle cx="450" cy="450" r="218" fill="#FAF6EE" stroke="#E06D3B" stroke-width="10" />
+            <path id="clockTrail" d="" fill="#E06D3B" fill-opacity="0.16" />
+            ${ticks}
+            <line id="clockHand" x1="450" y1="450" x2="450" y2="275" stroke="#E06D3B" stroke-width="11" stroke-linecap="round" />
+            <circle cx="450" cy="450" r="22" fill="#E06D3B" />
+            <text x="450" y="535" text-anchor="middle" font-family="JetBrainsMono" font-size="24" font-weight="700" fill="#6B7280">${esc(scene.center_label || 'AUTO')}</text>
+            ${badges}
+          </svg>
+        </div>
+      `;
+      return;
+    }
+
+    if (scene.type === 'cta_card') {
+      const items = (scene.takeaways || []).slice(0, 3);
+      const rowsHtml = items.map((t, i) => `
+        <div class="takeaway-row" id="takeaway-${i}">
+          <span class="takeaway-num">0${i + 1}</span>
+          <span>${esc(t)}</span>
+        </div>
+      `).join('');
+      stage.innerHTML = `
+        <div class="cta-wrap">
+          <div class="card takeaway-card">${rowsHtml}</div>
+          <div class="card cta-box" id="ctaBox">
+            <div class="cta-box-title">${esc(scene.cta_title || 'Daily Data & AI Engineering')}</div>
+            <div class="cta-pill" id="ctaPill">${esc(scene.cta_button || 'FOLLOW @DATAAIMENTOR ->')}</div>
+            <svg class="cursor-svg" id="ctaCursor" viewBox="0 0 24 24">
+              <path d="M4 2l15 10-6.5 1.8L16 20l-2.6 1.2-3.5-6.2L5 19V2z" fill="#11131D" stroke="#FFFFFF" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  window.renderAtTime = function(tSec) {
+    if (!REEL_SPEC || !TIMINGS.length) return;
+    let idx = TIMINGS.length - 1;
+    for (let i = 0; i < TIMINGS.length; i++) {
+      if (tSec < TIMINGS[i].end) { idx = i; break; }
+    }
+    const timing = TIMINGS[idx];
+    const scene = REEL_SPEC.scenes[idx];
+    const localT = Math.max(0, tSec - timing.start);
+    const p = clamp01(localT / Math.max(0.1, timing.duration));
+
+    // Update top progress track
+    TIMINGS.forEach((tm, i) => {
+      const fill = document.getElementById(`pfill-${i}`);
+      if (!fill) return;
+      if (i < idx) fill.style.width = '100%';
+      else if (i > idx) fill.style.width = '0%';
+      else fill.style.width = `${(p * 100).toFixed(1)}%`;
+    });
+
+    if (idx !== LAST_SCENE_IDX) {
+      LAST_SCENE_IDX = idx;
+      document.getElementById('slideCounter').textContent =
+        `${String(idx + 1).padStart(2, '0')} / ${String(REEL_SPEC.scenes.length).padStart(2, '0')}`;
+      document.getElementById('headlineMain').textContent = scene.headline || '';
+      document.getElementById('headlineAccent').textContent = scene.accent_headline || '';
+      document.getElementById('subtitlePill').textContent = scene.subtitle || '';
+      document.getElementById('footerMeta').textContent = scene.footer || 'DATA AI MENTOR · OPEN SOURCE AUTOMATION';
+      buildSceneMarkup(scene);
+    }
+
+    // Smooth entry on headline & subtitle
+    const enter = easeOutCubic(Math.min(1, localT / 0.35));
+    document.querySelector('.headline-wrap').style.opacity = enter;
+    document.querySelector('.headline-wrap').style.transform = `translateY(${(1 - enter) * 18}px)`;
+
+    // Scene-specific deterministic frame animations
+    if (scene.type === 'hub_flow') {
+      const nodes = (scene.nodes || []).slice(0, 6);
+      const centerScale = 0.92 + 0.08 * easeOutCubic(localT / 0.4) + 0.02 * Math.sin(localT * 3.5);
+      document.getElementById('hubCenter').style.transform = `translate(-50%, -50%) scale(${centerScale.toFixed(4)})`;
+      nodes.forEach((_, i) => {
+        const path = document.getElementById(`hub-path-${i}`);
+        const pulse = document.getElementById(`hub-pulse-${i}`);
+        const halo = document.getElementById(`hub-halo-${i}`);
+        const nodeEl = document.getElementById(`sat-${i}`);
+        const ne = easeOutCubic((localT - i * 0.09) / 0.35);
+        nodeEl.style.opacity = ne;
+        nodeEl.style.transform = `translateY(${(1 - ne) * 20}px)`;
+        if (path && pulse && halo) {
+          const len = path.getTotalLength();
+          const u = ((localT * 0.55) + i * 0.16) % 1;
+          const pt = path.getPointAtLength(u * len);
+          pulse.setAttribute('cx', pt.x); pulse.setAttribute('cy', pt.y);
+          halo.setAttribute('cx', pt.x); halo.setAttribute('cy', pt.y);
+        }
+      });
+    } else if (scene.type === 'pipeline_flow') {
+      const steps = (scene.steps || []).slice(0, 5);
+      const activeIdx = Math.min(steps.length - 1, Math.floor(p * steps.length));
+      steps.forEach((_, i) => {
+        const el = document.getElementById(`pipe-card-${i}`);
+        const ne = easeOutCubic((localT - i * 0.12) / 0.35);
+        el.style.opacity = ne;
+        el.style.transform = `translateX(${(1 - ne) * (i % 2 === 0 ? -24 : 24)}px)`;
+        el.classList.toggle('active', i === activeIdx);
+      });
+      const path = document.getElementById('pipePath');
+      const pulse = document.getElementById('pipePulse');
+      const halo = document.getElementById('pipeHalo');
+      if (path && pulse && halo) {
+        const pt = path.getPointAtLength(clamp01(p * 1.05) * path.getTotalLength());
+        pulse.setAttribute('cx', pt.x); pulse.setAttribute('cy', pt.y);
+        halo.setAttribute('cx', pt.x); halo.setAttribute('cy', pt.y);
+      }
+    } else if (scene.type === 'code_terminal') {
+      const lines = (scene.code || []).slice(0, 12);
+      const shown = Math.floor(easeOutCubic(Math.min(1, p * 1.35)) * lines.length);
+      lines.forEach((_, i) => {
+        const el = document.getElementById(`code-line-${i}`);
+        el.style.opacity = i <= shown ? '1' : '0.08';
+      });
+      const ms = Math.round(12 + 4 * Math.sin(localT * 4));
+      document.getElementById('termTimer').textContent = `${ms}ms`;
+      const term = document.getElementById('termBox');
+      term.style.transform = `translateY(${(1 - enter) * 20}px)`;
+    } else if (scene.type === 'clock_cycle') {
+      const angle = -Math.PI / 2 + p * Math.PI * 2;
+      const hx = 450 + Math.cos(angle) * 175;
+      const hy = 450 + Math.sin(angle) * 175;
+      const hand = document.getElementById('clockHand');
+      hand.setAttribute('x2', hx); hand.setAttribute('y2', hy);
+      // Trail wedge covering last 42 degrees
+      const a0 = angle - 0.72;
+      const x1 = 450 + Math.cos(a0) * 213, y1 = 450 + Math.sin(a0) * 213;
+      const x2 = 450 + Math.cos(angle) * 213, y2 = 450 + Math.sin(angle) * 213;
+      document.getElementById('clockTrail').setAttribute(
+        'd', `M 450 450 L ${x1} ${y1} A 213 213 0 0 1 ${x2} ${y2} Z`
+      );
+      const items = (scene.ring_items || []).slice(0, 6);
+      const activeIdx = Math.floor(p * items.length) % items.length;
+      items.forEach((_, i) => {
+        const g = document.getElementById(`ring-item-${i}`);
+        if (!g) return;
+        const rect = g.querySelector('rect');
+        const txt = g.querySelector('text');
+        const active = i === activeIdx;
+        rect.setAttribute('fill', active ? '#E06D3B' : '#FFFFFF');
+        rect.setAttribute('stroke', active ? '#E06D3B' : '#E5DDD0');
+        txt.setAttribute('fill', active ? '#FFFFFF' : '#11131D');
+      });
+    } else if (scene.type === 'cta_card') {
+      const items = (scene.takeaways || []).slice(0, 3);
+      items.forEach((_, i) => {
+        const row = document.getElementById(`takeaway-${i}`);
+        const re = easeOutCubic((localT - i * 0.18) / 0.35);
+        row.style.opacity = re;
+        row.style.transform = `translateY(${(1 - re) * 16}px)`;
+      });
+      const box = document.getElementById('ctaBox');
+      const pill = document.getElementById('ctaPill');
+      const cursor = document.getElementById('ctaCursor');
+      const bw = box.clientWidth || 960;
+      const bh = box.clientHeight || 280;
+      const cp = easeOutCubic(clamp01((p - 0.25) / 0.45));
+      const cx = bw * 0.78 - cp * (bw * 0.26);
+      const cy = bh * 0.85 - cp * (bh * 0.22);
+      const scale = (p > 0.72 && p < 0.85) ? 0.86 : 1.0;
+      cursor.style.left = `${cx}px`;
+      cursor.style.top = `${cy}px`;
+      cursor.style.transform = `scale(${scale})`;
+      pill.classList.toggle('hovered', p >= 0.68);
+    }
+  };
+</script>
+</body>
+</html>

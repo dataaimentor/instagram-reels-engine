@@ -1,0 +1,183 @@
+"""Free, open-source voiceover (edge-tts) and procedural ambient audio mixer."""
+
+from __future__ import annotations
+
+import asyncio
+import math
+import os
+import struct
+import subprocess
+import wave
+from pathlib import Path
+
+import imageio_ffmpeg
+
+VOICE = os.environ.get("REEL_VOICE", "en-US-AndrewNeural")
+VOICE_RATE = os.environ.get("REEL_VOICE_RATE", "+6%")
+SAMPLE_RATE = 44100
+
+
+def ffmpeg_exe() -> str:
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def probe_duration(audio_path: Path) -> float:
+    """Measure audio duration in seconds using ffmpeg stderr output."""
+    proc = subprocess.run(
+        [ffmpeg_exe(), "-i", str(audio_path)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    for line in proc.stderr.splitlines():
+        if "Duration:" in line:
+            part = line.split("Duration:")[1].split(",")[0].strip()
+            h, m, s = part.split(":")
+            return int(h) * 3600 + int(m) * 60 + float(s)
+    return 0.0
+
+
+async def _synthesize_edge_tts(text: str, out_mp3: Path) -> None:
+    import edge_tts
+
+    communicate = edge_tts.Communicate(text, voice=VOICE, rate=VOICE_RATE)
+    await communicate.save(str(out_mp3))
+
+
+def generate_ambient_bed(duration_sec: float, out_wav: Path) -> Path:
+    """Generate a soft, copyright-free warm ambient chord bed in pure Python."""
+    total_samples = max(1, int(duration_sec * SAMPLE_RATE))
+    # Gentle warm Dm9 / Am7 progression frequencies (Hz)
+    chords = [
+        (146.83, 220.00, 261.63, 329.63),
+        (130.81, 196.00, 246.94, 293.66),
+        (110.00, 164.81, 220.00, 261.63),
+        (116.54, 174.61, 220.00, 293.66),
+    ]
+    out_wav.parent.mkdir(parents=True, exist_ok=True)
+    frames = bytearray()
+    fade_samples = int(0.4 * SAMPLE_RATE)
+
+    for i in range(total_samples):
+        t = i / SAMPLE_RATE
+        chord_idx = int(t // 5.5) % len(chords)
+        freqs = chords[chord_idx]
+        # Subtle slow breathing LFO
+        lfo = 0.72 + 0.28 * math.sin(2 * math.pi * 0.35 * t)
+        val = sum(math.sin(2 * math.pi * f * t) for f in freqs) / len(freqs)
+        # Soft sub-pulse every 0.5s
+        beat_phase = (t % 0.5) / 0.5
+        pulse = math.exp(-beat_phase * 7.0) * 0.22 * math.sin(2 * math.pi * 73.42 * t)
+        env = 1.0
+        if i < fade_samples:
+            env = i / fade_samples
+        elif i > total_samples - fade_samples:
+            env = max(0.0, (total_samples - i) / fade_samples)
+        sample = max(-1.0, min(1.0, (val * lfo * 0.14 + pulse) * env))
+        frames.extend(struct.pack("<h", int(sample * 32767)))
+
+    with wave.open(str(out_wav), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(SAMPLE_RATE)
+        wf.writeframes(bytes(frames))
+    return out_wav
+
+
+def build_audio_track(
+    scenes: list[dict],
+    work_dir: Path,
+    use_tts: bool = True,
+) -> tuple[Path, list[dict]]:
+    """Create per-scene voiceovers (or fallback timings) + mixed master WAV.
+
+    Returns (master_audio_path, scene_timings) where each timing has:
+      {"index": i, "start": float, "duration": float, "end": float}
+    """
+    work_dir.mkdir(parents=True, exist_ok=True)
+    ffmpeg = ffmpeg_exe()
+    clip_paths: list[Path] = []
+    timings: list[dict] = []
+    cursor = 0.0
+    pad_between = 0.38
+
+    for idx, scene in enumerate(scenes):
+        narration = str(scene.get("narration", "")).strip()
+        tts_mp3 = work_dir / f"voice_{idx}.mp3"
+        padded_wav = work_dir / f"voice_{idx}.wav"
+
+        dur = 0.0
+        if use_tts and narration:
+            try:
+                asyncio.run(_synthesize_edge_tts(narration, tts_mp3))
+                raw_dur = probe_duration(tts_mp3)
+                if raw_dur > 0.3:
+                    dur = max(3.6, raw_dur + pad_between)
+                    subprocess.run(
+                        [
+                            ffmpeg, "-y", "-i", str(tts_mp3),
+                            "-af", f"aresample={SAMPLE_RATE},apad=whole_dur={dur:.3f}",
+                            "-ac", "1", "-ar", str(SAMPLE_RATE),
+                            str(padded_wav),
+                        ],
+                        check=True,
+                        capture_output=True,
+                    )
+                    clip_paths.append(padded_wav)
+            except Exception as exc:
+                print(f"TTS fallback for scene {idx} ({exc})")
+                dur = 0.0
+
+        if dur <= 0.0:
+            words = max(8, len(narration.split()))
+            dur = max(3.8, min(6.2, words * 0.34 + 0.8))
+            subprocess.run(
+                [
+                    ffmpeg, "-y", "-f", "lavfi",
+                    "-i", f"anullsrc=r={SAMPLE_RATE}:cl=mono",
+                    "-t", f"{dur:.3f}",
+                    str(padded_wav),
+                ],
+                check=True,
+                capture_output=True,
+            )
+            clip_paths.append(padded_wav)
+
+        timings.append({"index": idx, "start": cursor, "duration": dur, "end": cursor + dur})
+        cursor += dur
+
+    total_duration = max(1.0, cursor + 0.4)
+    concat_list = work_dir / "concat.txt"
+    concat_list.write_text(
+        "\n".join(f"file '{p.as_posix()}'" for p in clip_paths),
+        encoding="utf-8",
+    )
+    voice_master = work_dir / "voice_master.wav"
+    subprocess.run(
+        [
+            ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list),
+            "-af", f"apad=whole_dur={total_duration:.3f}",
+            "-ac", "1", "-ar", str(SAMPLE_RATE),
+            str(voice_master),
+        ],
+        check=True,
+        capture_output=True,
+    )
+
+    bed_wav = generate_ambient_bed(total_duration, work_dir / "ambient_bed.wav")
+    master_wav = work_dir / "master_audio.wav"
+    subprocess.run(
+        [
+            ffmpeg, "-y",
+            "-i", str(voice_master),
+            "-i", str(bed_wav),
+            "-filter_complex",
+            "[0:a]volume=1.0[v];[1:a]volume=0.35[b];[v][b]amix=inputs=2:duration=first:dropout_transition=0,dynaudnorm[aout]",
+            "-map", "[aout]",
+            "-ac", "2", "-ar", str(SAMPLE_RATE),
+            str(master_wav),
+        ],
+        check=True,
+        capture_output=True,
+    )
+    return master_wav, timings
