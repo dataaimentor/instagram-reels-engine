@@ -1,11 +1,11 @@
 {
   "date": "2026-11-29",
-  "slug": "rest-vs-webhooks-ai",
-  "tag": "reel-2026-11-29-rest-vs-webhooks-ai",
-  "title": "Polling APIs vs Webhooks for AI",
-  "archive_dir": "archive/2026-11-29-rest-vs-webhooks-ai",
+  "slug": "structured-outputs-llm",
+  "tag": "reel-2026-11-29-structured-outputs-llm",
+  "title": "How LLMs Output Clean JSON",
+  "archive_dir": "archive/2026-11-29-structured-outputs-llm",
   "video": "output/reel.mp4",
   "cover": "output/cover.jpg",
-  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-11-29-rest-vs-webhooks-ai/reel.mp4",
-  "duration_sec": 40.52
+  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-11-29-structured-outputs-llm/reel.mp4",
+  "duration_sec": 28.94
 }

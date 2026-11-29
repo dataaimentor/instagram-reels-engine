@@ -1,0 +1,159 @@
+{
+  "slug": "structured-outputs-llm",
+  "pillar": "Gen AI & APIs",
+  "title": "How LLMs Output Clean JSON",
+  "badge": "LLMs \u2022 JSON SCHEMAS",
+  "hook_summary": "Stop hoping your LLM outputs valid JSON. Constrained decoding guarantees 100% schema compliance.",
+  "scenes": [
+    {
+      "type": "concept_cards",
+      "headline": "HOW LLMS",
+      "accent_headline": "OUTPUT CLEAN",
+      "narration": "Understanding How LLMs Output Clean JSON comes down to three fundamental rules.",
+      "subtitle": "CORE ENGINEERING PILLARS",
+      "cards": [
+        {
+          "symbol": "\ud83d\udeab",
+          "title": "NAIVE PROMPTING",
+          "detail": "Asking 'return JSON only' still fails randomly on quotes"
+        },
+        {
+          "symbol": "\ud83d\udd12",
+          "title": "CONSTRAINED TOKENS",
+          "detail": "Forces model sampler to only pick valid JSON grammar tokens"
+        },
+        {
+          "symbol": "\ud83d\udee1\ufe0f",
+          "title": "PYDANTIC VALIDATION",
+          "detail": "Validates types, boundaries, and fields before execution"
+        }
+      ],
+      "footer": "FOUNDATIONAL PRINCIPLES"
+    },
+    {
+      "type": "pipeline_flow",
+      "headline": "HOW IT RUNS",
+      "accent_headline": "IN PRODUCTION.",
+      "narration": "From raw events to enriched downstream consumers, every stage is fully observable.",
+      "subtitle": "PRODUCTION STAGE FLOW",
+      "steps": [
+        {
+          "step": "01",
+          "title": "RAW EVENT INGEST",
+          "detail": "Streams events to decoupled lake"
+        },
+        {
+          "step": "02",
+          "title": "SCHEMA VALIDATION",
+          "detail": "Rejects malformed payload types"
+        },
+        {
+          "step": "03",
+          "title": "FEATURE ENRICHMENT",
+          "detail": "Computes real-time vector embeddings"
+        },
+        {
+          "step": "04",
+          "title": "AGENT REASONING",
+          "detail": "Executes grounded tool actions"
+        },
+        {
+          "step": "05",
+          "title": "VERIFIED OUTPUT",
+          "detail": "Dispatches alerts & records facts"
+        }
+      ],
+      "footer": "ZERO DOWNTIME PIPELINE"
+    },
+    {
+      "type": "grid_matrix",
+      "headline": "COMPLETE",
+      "accent_headline": "TOOLING MATRIX.",
+      "narration": "Here are the modular building blocks that power the modern architecture.",
+      "subtitle": "SYSTEM TOOLING MATRIX",
+      "matrix_title": "HOW LLMS STACK",
+      "toggle_label": "PRODUCTION \u00b7 ACTIVE",
+      "cells": [
+        {
+          "tag": "INGEST",
+          "title": "KAFKA / CDC",
+          "detail": "Sub-millisecond write log stream"
+        },
+        {
+          "tag": "STORAGE",
+          "title": "ICEBERG / DELTA",
+          "detail": "ACID transactions & time travel"
+        },
+        {
+          "tag": "COMPUTE",
+          "title": "RAY / SPARK",
+          "detail": "Distributed vector transformations"
+        },
+        {
+          "tag": "VECTORS",
+          "title": "QDRANT / PINECONE",
+          "detail": "Fast HNSW semantic index lookup"
+        },
+        {
+          "tag": "AGENTS",
+          "title": "MCP SERVERS",
+          "detail": "Standardized tool integrations"
+        },
+        {
+          "tag": "EVALS",
+          "title": "CONTINUOUS CI",
+          "detail": "Automated regression testing"
+        }
+      ],
+      "footer": "PRODUCTION TESTED"
+    },
+    {
+      "type": "comparison_table",
+      "headline": "BENCHMARKED",
+      "accent_headline": "PERFORMANCE.",
+      "narration": "Replacing outdated legacy patterns unlocks massive speed, reliability, and cost savings.",
+      "subtitle": "FEATURE COMPARISON TABLE",
+      "col_feature": "RELIABILITY",
+      "col_old": "PROMPT ONLY",
+      "col_new": "STRUCTURED SAMPLING",
+      "rows": [
+        {
+          "feature": "JSON SYNTAX",
+          "old_val": "\u2717 85% RELIABLE",
+          "new_val": "\u2713 100% VALID"
+        },
+        {
+          "feature": "PARSING ERROR",
+          "old_val": "\u2717 COMMON JSONDecode",
+          "new_val": "\u2713 0 ERRORS"
+        },
+        {
+          "feature": "RETRY OVERHEAD",
+          "old_val": "\u2717 3X RETRIES",
+          "new_val": "\u2713 ZERO RETRY"
+        },
+        {
+          "feature": "SCHEMA DRIFT",
+          "old_val": "\u2717 UNPREDICTABLE",
+          "new_val": "\u2713 STRICT ENFORCED"
+        }
+      ],
+      "footer": "SUPERIOR IN EVERY METRIC"
+    },
+    {
+      "type": "cta_card",
+      "headline": "MASTER DATA & AI.",
+      "accent_headline": "DAILY BREAKDOWNS.",
+      "narration": "Follow @dataaimentor for daily deep-dives into modern data and AI engineering.",
+      "subtitle": "DAILY DATA & AI ANIMATIONS",
+      "takeaways": [
+        "Never rely on system prompts alone for strict JSON",
+        "Use provider response_format and JSON Schema",
+        "Validate with Pydantic for end-to-end type safety"
+      ],
+      "cta_title": "Follow @dataaimentor",
+      "cta_button": "FOLLOW @DATAAIMENTOR ->"
+    }
+  ],
+  "theme": "emerald_paper"
+}

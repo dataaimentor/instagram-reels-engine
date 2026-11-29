@@ -1,5 +1,5 @@
 {
-  "next_topic_index": 4,
+  "next_topic_index": 5,
   "posted": [
     {
       "date": "2026-11-29",
@@ -28,6 +28,13 @@
       "tag": "reel-2026-11-29-rest-vs-webhooks-ai",
       "archive_dir": "archive/2026-11-29-rest-vs-webhooks-ai",
       "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-11-29-rest-vs-webhooks-ai/reel.mp4"
+    },
+    {
+      "date": "2026-11-29",
+      "slug": "structured-outputs-llm",
+      "tag": "reel-2026-11-29-structured-outputs-llm",
+      "archive_dir": "archive/2026-11-29-structured-outputs-llm",
+      "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-11-29-structured-outputs-llm/reel.mp4"
     }
   ]
 }
