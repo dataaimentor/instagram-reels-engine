@@ -1,0 +1,162 @@
+{
+  "badge": "APIS \u00b7 AI INTEGRATION",
+  "hook_summary": "Stop wasting rate limits polling long-running AI models when event-driven webhooks deliver instant results with zero compute waste.",
+  "scenes": [
+    {
+      "type": "hub_flow",
+      "headline": "STOP POLLING FOR AI",
+      "accent_headline": "EVENT DRIVEN IS KING",
+      "narration": "Constantly polling slow AI inference jobs burns your rate limits and wastes massive compute while waiting for responses.",
+      "subtitle": "POLLING WASTES 98 PERCENT OF API REQUESTS",
+      "center_label": "AGENT RUNNER",
+      "center_sub": "EVENT BROKER",
+      "nodes": [
+        {
+          "label": "LLM Inference",
+          "tag": "ASYNC",
+          "status": "LIVE"
+        },
+        {
+          "label": "Audio Whisper",
+          "tag": "BATCH",
+          "status": "LIVE"
+        },
+        {
+          "label": "Video Render",
+          "tag": "MEDIA",
+          "status": "LIVE"
+        },
+        {
+          "label": "Web Scraping",
+          "tag": "WORKER",
+          "status": "LIVE"
+        },
+        {
+          "label": "RAG Indexing",
+          "tag": "VECTOR",
+          "status": "LIVE"
+        },
+        {
+          "label": "Fine-Tuning",
+          "tag": "GPU",
+          "status": "LIVE"
+        }
+      ],
+      "footer": "SWITCH FROM ACTIVE POLL TO ASYNC EVENTS"
+    },
+    {
+      "type": "pipeline_flow",
+      "headline": "WEBHOOK ARCHITECTURE",
+      "accent_headline": "ZERO COMPUTE WASTE",
+      "narration": "Instead of looping requests, trigger the job with a callback URL and let the upstream provider alert your server on completion.",
+      "subtitle": "HOW ASYNCHRONOUS WEBHOOK HANDLERS OPERATE",
+      "steps": [
+        {
+          "step": "01",
+          "title": "Submit Job Request",
+          "detail": "POST task with target callback URL"
+        },
+        {
+          "step": "02",
+          "title": "Return 202 Accepted",
+          "detail": "API responds immediately with job ID"
+        },
+        {
+          "step": "03",
+          "title": "Process Async",
+          "detail": "GPU worker runs inference offline"
+        },
+        {
+          "step": "04",
+          "title": "Trigger Webhook",
+          "detail": "Provider calls your secure endpoint"
+        },
+        {
+          "step": "05",
+          "title": "Resume Workflow",
+          "detail": "Agent parses payload and executes"
+        }
+      ],
+      "footer": "ELIMINATE UNNECESSARY HTTP ROUND TRIPS"
+    },
+    {
+      "type": "code_terminal",
+      "headline": "WEBHOOK LISTENER",
+      "accent_headline": "CLEAN ASYNC RECEIVER",
+      "narration": "Building a secure webhook handler requires signing verification and fast ingestion to prevent dropped event payloads.",
+      "subtitle": "FASTAPI ASYNC EVENT RECEIVER ENDPOINT",
+      "filename": "webhook_receiver.py",
+      "lang": "python",
+      "code": [
+        "from fastapi import FastAPI, HTTPException",
+        "app = FastAPI()",
+        "@app.post(\"/webhooks/ai-agent\")",
+        "async def on_job_done(payload: dict, sig: str):",
+        "    verify_hmac_signature(payload, sig, SECRET)",
+        "    await event_queue.put(payload[\"result\"])",
+        "    return {\"status\": \"accepted\", \"code\": 200}"
+      ],
+      "status": "200 OK \u00b7 PAYLOAD INGESTED \u00b7 4MS"
+    },
+    {
+      "type": "grid_matrix",
+      "headline": "POLL VS WEBHOOK",
+      "accent_headline": "CHOOSE THE RIGHT FIT",
+      "narration": "Webhooks excel for heavy GPU batch runs, while short tasks under two seconds can still safely use standard REST responses.",
+      "subtitle": "ARCHITECTURAL TRADE-OFFS IN AI PIPELINES",
+      "matrix_title": "INTEGRATION MATRIX",
+      "toggle_label": "EVENT ARCHITECTURE",
+      "cells": [
+        {
+          "tag": "LATENCY",
+          "title": "Zero Overhead",
+          "detail": "Instant push on GPU completion"
+        },
+        {
+          "tag": "API COST",
+          "title": "Save Quota",
+          "detail": "Stops burning rate limits empty"
+        },
+        {
+          "tag": "COMPLEX",
+          "title": "Listener Infra",
+          "detail": "Requires public SSL endpoints"
+        },
+        {
+          "tag": "RETRY",
+          "title": "Idempotent Logic",
+          "detail": "Needs deduplication via job ID"
+        },
+        {
+          "tag": "SECURITY",
+          "title": "HMAC Signature",
+          "detail": "Payload signing prevents spoofing"
+        },
+        {
+          "tag": "SCALE",
+          "title": "High Throughput",
+          "detail": "Decouples server from GPU time"
+        }
+      ],
+      "footer": "EVENT-DRIVEN ARCHITECTURE WINS AT SCALE"
+    },
+    {
+      "type": "cta_card",
+      "headline": "BUILD SMARTER APIS",
+      "accent_headline": "SCALE AI SYSTEMS",
+      "narration": "Follow data AI mentor for daily engineering breakdowns on building production-grade agent architectures and event systems.",
+      "subtitle": "MODERNIZE YOUR AI INTEGRATION STACK",
+      "takeaways": [
+        "Never poll jobs taking longer than three seconds",
+        "Always verify HMAC signatures on incoming hooks",
+        "Use message queues to ingest webhook events async"
+      ],
+      "cta_title": "Follow @dataaimentor",
+      "cta_button": "FOLLOW @DATAAIMENTOR ->"
+    }
+  ],
+  "slug": "rest-vs-webhooks-ai",
+  "pillar": "APIs & Integration",
+  "title": "Polling APIs vs Webhooks for AI",
+  "theme": "obsidian_lime"
+}

@@ -1,11 +1,11 @@
 {
   "date": "2026-11-29",
-  "slug": "rag-hybrid-search",
-  "tag": "reel-2026-11-29-rag-hybrid-search",
-  "title": "Why Vector-Only RAG Fails",
-  "archive_dir": "archive/2026-11-29-rag-hybrid-search",
+  "slug": "rest-vs-webhooks-ai",
+  "tag": "reel-2026-11-29-rest-vs-webhooks-ai",
+  "title": "Polling APIs vs Webhooks for AI",
+  "archive_dir": "archive/2026-11-29-rest-vs-webhooks-ai",
   "video": "output/reel.mp4",
   "cover": "output/cover.jpg",
-  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-11-29-rag-hybrid-search/reel.mp4",
-  "duration_sec": 35.41
+  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-11-29-rest-vs-webhooks-ai/reel.mp4",
+  "duration_sec": 40.52
 }
