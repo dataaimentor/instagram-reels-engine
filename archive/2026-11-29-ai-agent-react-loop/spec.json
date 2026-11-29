@@ -1,0 +1,163 @@
+{
+  "badge": "AI AGENTS \u2022 REACT LOOP",
+  "hook_summary": "Ever wondered what actually happens inside an autonomous AI agent loop? Here is the exact execution engine dissected step by step.",
+  "scenes": [
+    {
+      "type": "hub_flow",
+      "headline": "THE AGENT RUNTIME",
+      "accent_headline": "AUTONOMOUS CORE",
+      "narration": "An AI agent is not just an LLM, it is a stateful runtime running continuous perceive, plan, and act cycles.",
+      "subtitle": "CONTINUOUS THOUGHT REASONING LOOP",
+      "center_label": "AGENT RUNTIME",
+      "center_sub": "STATE ENGINE",
+      "nodes": [
+        {
+          "label": "Context Memory",
+          "tag": "STATE",
+          "status": "LIVE"
+        },
+        {
+          "label": "Tool Registry",
+          "tag": "TOOLS",
+          "status": "LIVE"
+        },
+        {
+          "label": "LLM Planner",
+          "tag": "REASON",
+          "status": "LIVE"
+        },
+        {
+          "label": "Action Execute",
+          "tag": "EXEC",
+          "status": "LIVE"
+        },
+        {
+          "label": "Output Monitor",
+          "tag": "FEED",
+          "status": "LIVE"
+        },
+        {
+          "label": "Guardrails",
+          "tag": "SAFETY",
+          "status": "LIVE"
+        }
+      ],
+      "footer": "REASON -> TOOL CALL -> OBSERVE CYCLE"
+    },
+    {
+      "type": "pipeline_flow",
+      "headline": "THE REACT PIPELINE",
+      "accent_headline": "STEP BY STEP FLOW",
+      "narration": "At each iteration, the agent plans an action, executes an external tool, inspects the result, and checks termination.",
+      "subtitle": "FIVE CRITICAL PHASES OF EXECUTION",
+      "steps": [
+        {
+          "step": "01",
+          "title": "THINK & PLAN",
+          "detail": "LLM inspects task and history"
+        },
+        {
+          "step": "02",
+          "title": "SELECT TOOL",
+          "detail": "Emits structured tool arguments"
+        },
+        {
+          "step": "03",
+          "title": "EXECUTE ACTION",
+          "detail": "Calls API, database, or sandbox"
+        },
+        {
+          "step": "04",
+          "title": "OBSERVE RESULT",
+          "detail": "Appends response into scratchpad"
+        },
+        {
+          "step": "05",
+          "title": "EVALUATE EXIT",
+          "detail": "Verifies goal or hits max steps"
+        }
+      ],
+      "footer": "RECURSIVE EXECUTION UNTIL GOAL MET"
+    },
+    {
+      "type": "code_terminal",
+      "headline": "THE LOOP IN CODE",
+      "accent_headline": "PYTHON EXECUTION",
+      "narration": "A clean while loop binds reasoning and tool invocation together until an explicit stop condition breaks the cycle.",
+      "subtitle": "MINIMAL DETERMINISTIC AGENT PATTERN",
+      "filename": "agent_runner.py",
+      "lang": "python",
+      "code": [
+        "while steps < max_steps:",
+        "    action = llm.plan(history, tools)",
+        "    if action.is_final:",
+        "        return action.result",
+        "    obs = tools.run(action.name, action.args)",
+        "    history.append({\"tool\": obs})",
+        "    steps += 1",
+        "raise MaxStepsExceededError()"
+      ],
+      "status": "EXIT CODE 0 \u00b7 AGENT COMPLETED"
+    },
+    {
+      "type": "grid_matrix",
+      "headline": "GUARDRAIL MATRIX",
+      "accent_headline": "PREVENT RUNAWAYS",
+      "narration": "Production agents require strict guardrails to prevent infinite loops, tool timeouts, and catastrophic API hallucinations.",
+      "subtitle": "SAFETY CONTROLS AND FAULT TOLERANCE",
+      "matrix_title": "LOOP SAFEGUARDS",
+      "toggle_label": "ENFORCED \u00b7 ACTIVE",
+      "cells": [
+        {
+          "tag": "TIMEOUT",
+          "title": "STEP BUDGET",
+          "detail": "Hard stop on recursion limit"
+        },
+        {
+          "tag": "VALIDATE",
+          "title": "SCHEMA PARSING",
+          "detail": "Strict Pydantic tool arguments"
+        },
+        {
+          "tag": "RETRY",
+          "title": "ERROR RECOVERY",
+          "detail": "Feeds stack trace back to LLM"
+        },
+        {
+          "tag": "AUTH",
+          "title": "SCOPE CONTROL",
+          "detail": "Read-only tokens by default"
+        },
+        {
+          "tag": "COST",
+          "title": "TOKEN CAPS",
+          "detail": "Monitors context window spend"
+        },
+        {
+          "tag": "EXIT",
+          "title": "CONFIRMATION",
+          "detail": "Human in the loop on mutations"
+        }
+      ],
+      "footer": "ZERO RUNAWAY CALLS IN PRODUCTION"
+    },
+    {
+      "type": "cta_card",
+      "headline": "BUILD BETTER AGENTS",
+      "accent_headline": "ENGINEERING PLAYBOOK",
+      "narration": "Follow @dataaimentor for deep architectural breakdowns and production-ready AI engineering blueprints every single week.",
+      "subtitle": "MASTER AUTONOMOUS SYSTEM DESIGN",
+      "takeaways": [
+        "Always enforce strict max step counters and budgets",
+        "Validate tool call arguments with strict schemas",
+        "Feed tool execution errors directly back to context"
+      ],
+      "cta_title": "Follow @dataaimentor",
+      "cta_button": "FOLLOW @DATAAIMENTOR ->"
+    }
+  ],
+  "slug": "ai-agent-react-loop",
+  "pillar": "AI Agents",
+  "title": "Inside an AI Agent Loop",
+  "theme": "midnight_cyan"
+}
