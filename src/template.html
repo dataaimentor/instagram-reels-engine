@@ -482,6 +482,200 @@
     filter: drop-shadow(0 6px 10px rgba(0,0,0,0.28));
   }
 
+  /* Comparison Table Scene */
+  .comp-wrap {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .comp-card {
+    padding: 34px 38px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .comp-head {
+    display: grid;
+    grid-template-columns: 2fr 2.5fr 2.7fr;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--card-border);
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .comp-row {
+    display: grid;
+    grid-template-columns: 2fr 2.5fr 2.7fr;
+    align-items: center;
+    padding: 22px 24px;
+    border-radius: 20px;
+    background: var(--bg);
+    border: 2px solid transparent;
+  }
+  .comp-row.active {
+    border-color: var(--accent);
+    background: var(--card-bg);
+    box-shadow: 0 12px 28px var(--accent-soft);
+  }
+  .comp-feature {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .comp-old-val {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 19px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .comp-new-val {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .comp-badge {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .comp-badge.old {
+    background: rgba(17, 19, 29, 0.08);
+    color: var(--muted);
+  }
+  .comp-badge.new {
+    background: var(--accent);
+    color: var(--accent-text);
+  }
+
+  /* Concept Cards Scene */
+  .concept-wrap {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+  }
+  .concept-card {
+    padding: 30px 34px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    border: 2px solid var(--card-border);
+    border-radius: 28px;
+    background: var(--card-bg);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.07);
+  }
+  .concept-card.active {
+    border-color: var(--accent);
+    box-shadow: 0 16px 36px var(--accent-soft);
+  }
+  .concept-icon {
+    width: 78px;
+    height: 78px;
+    border-radius: 20px;
+    background: var(--secondary-bg);
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    flex-shrink: 0;
+    border: 2px solid var(--accent-soft);
+  }
+  .concept-card.active .concept-icon {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+  .concept-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .concept-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .concept-detail {
+    font-size: 21px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  /* Metric Callout Scene */
+  .metric-wrap {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+  }
+  .metric-card {
+    padding: 32px 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 2px solid var(--card-border);
+    border-radius: 28px;
+    background: var(--card-bg);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.07);
+  }
+  .metric-card.active {
+    border-color: var(--accent);
+    box-shadow: 0 16px 36px var(--accent-soft);
+  }
+  .metric-stat {
+    font-size: 58px;
+    font-weight: 700;
+    font-family: 'JetBrainsMono', monospace;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .metric-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    gap: 6px;
+  }
+  .metric-tag {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: var(--secondary-bg);
+    color: var(--secondary);
+    letter-spacing: 0.05em;
+  }
+  .metric-desc {
+    font-size: 23px;
+    font-weight: 600;
+    color: var(--ink);
+    max-width: 520px;
+  }
+
   /* Minimal Cover Intro */
   .intro-cover {
     position: absolute;
@@ -865,6 +1059,61 @@
           <div class="card takeaway-card">${rowsHtml}</div>
         </div>
       `;
+      return;
+    }
+
+    if (scene.type === 'comparison_table') {
+      const rows = (scene.rows || []).slice(0, 4);
+      const rowsHtml = rows.map((r, i) => `
+        <div class="comp-row" id="comp-row-${i}">
+          <div class="comp-feature">${esc(r.feature)}</div>
+          <div class="comp-old-val"><span class="comp-badge old">${esc(r.old_val)}</span></div>
+          <div class="comp-new-val"><span class="comp-badge new">${esc(r.new_val)}</span></div>
+        </div>
+      `).join('');
+      stage.innerHTML = `
+        <div class="comp-wrap">
+          <div class="card comp-card">
+            <div class="comp-head">
+              <span>${esc(scene.col_feature || 'FEATURE')}</span>
+              <span>${esc(scene.col_old || 'TRADITIONAL')}</span>
+              <span style="color:var(--accent);">${esc(scene.col_new || 'MODERN AI')}</span>
+            </div>
+            ${rowsHtml}
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (scene.type === 'concept_cards') {
+      const cards = (scene.cards || []).slice(0, 3);
+      const cardsHtml = cards.map((c, i) => `
+        <div class="concept-card" id="concept-card-${i}">
+          <div class="concept-icon">${esc(c.symbol || '✦')}</div>
+          <div class="concept-body">
+            <div class="concept-title">${esc(c.title)}</div>
+            <div class="concept-detail">${esc(c.detail)}</div>
+          </div>
+        </div>
+      `).join('');
+      stage.innerHTML = `<div class="concept-wrap">${cardsHtml}</div>`;
+      return;
+    }
+
+    if (scene.type === 'metric_callout') {
+      const metrics = (scene.metrics || []).slice(0, 3);
+      const metricsHtml = metrics.map((m, i) => `
+        <div class="metric-card" id="metric-card-${i}">
+          <div class="metric-stat">${esc(m.stat)}</div>
+          <div class="metric-info">
+            <span class="metric-tag">${esc(m.tag || 'BENCHMARK')}</span>
+            <div class="metric-desc">${esc(m.label)}</div>
+          </div>
+        </div>
+      `).join('');
+      stage.innerHTML = `<div class="metric-wrap">${metricsHtml}</div>`;
+      return;
     }
   }
 
@@ -1021,6 +1270,38 @@
       cursor.style.top = `${cy}px`;
       cursor.style.transform = `scale(${scale})`;
       pill.classList.toggle('hovered', p >= 0.64);
+    } else if (scene.type === 'comparison_table') {
+      const rows = (scene.rows || []).slice(0, 4);
+      const activeIdx = Math.min(rows.length - 1, Math.floor(p * rows.length));
+      rows.forEach((_, i) => {
+        const el = document.getElementById(`comp-row-${i}`);
+        if (!el) return;
+        const re = easeOutCubic((localT - i * 0.08) / 0.25);
+        el.style.opacity = 0.3 + 0.7 * re;
+        el.classList.toggle('active', i === activeIdx);
+      });
+    } else if (scene.type === 'concept_cards') {
+      const cards = (scene.cards || []).slice(0, 3);
+      const activeIdx = Math.min(cards.length - 1, Math.floor(p * cards.length));
+      cards.forEach((_, i) => {
+        const el = document.getElementById(`concept-card-${i}`);
+        if (!el) return;
+        const ce = easeOutCubic((localT - i * 0.10) / 0.28);
+        el.style.opacity = 0.25 + 0.75 * ce;
+        el.style.transform = `translateX(${(1 - ce) * (i % 2 === 0 ? -16 : 16)}px)`;
+        el.classList.toggle('active', i === activeIdx);
+      });
+    } else if (scene.type === 'metric_callout') {
+      const metrics = (scene.metrics || []).slice(0, 3);
+      const activeIdx = Math.min(metrics.length - 1, Math.floor(p * metrics.length));
+      metrics.forEach((_, i) => {
+        const el = document.getElementById(`metric-card-${i}`);
+        if (!el) return;
+        const me = easeOutCubic((localT - i * 0.10) / 0.28);
+        el.style.opacity = 0.25 + 0.75 * me;
+        el.style.transform = `translateY(${(1 - me) * 14}px)`;
+        el.classList.toggle('active', i === activeIdx);
+      });
     }
   };
 </script>

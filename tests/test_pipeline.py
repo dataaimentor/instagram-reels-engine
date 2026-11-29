@@ -98,6 +98,61 @@ class ReelsPipelineTest(unittest.TestCase):
         }
         generate.validate(spec)
 
+    def test_free_synthesizer_all_archetypes(self):
+        for idx in range(5):
+            spec = generate.synthesize_spec(TOPICS[idx], topic_index=idx)
+            spec["theme"] = generate.theme_for_index(idx)
+            generate.validate(spec)
+            caption = generate.caption_for(spec, TOPICS[idx])
+            self.assertLessEqual(len(caption), 2200)
+            self.assertLessEqual(caption.count("#"), 5)
+
+    def test_new_scene_types_validation(self):
+        spec = copy.deepcopy(SAMPLE)
+        spec["scenes"][0] = {
+            "type": "concept_cards",
+            "headline": "THREE PILLARS.",
+            "accent_headline": "CORE RULES.",
+            "narration": "Here are three rules that define the new standard.",
+            "subtitle": "KEY ARCHITECTURAL PILLARS",
+            "cards": [
+                {"symbol": "⚡", "title": "SPEED", "detail": "Sub-millisecond query execution"},
+                {"symbol": "🧠", "title": "REASONING", "detail": "Grounded model tool decisions"},
+                {"symbol": "🛡️", "title": "SECURITY", "detail": "Zero-trust policy enforcement"},
+            ],
+            "footer": "3 CORE PRINCIPLES",
+        }
+        spec["scenes"][1] = {
+            "type": "comparison_table",
+            "headline": "OLD VS NEW.",
+            "accent_headline": "BENCHMARKS.",
+            "narration": "Notice the massive jump in speed and recall.",
+            "subtitle": "HEAD-TO-HEAD COMPARISON",
+            "col_feature": "METRIC",
+            "col_old": "TRADITIONAL",
+            "col_new": "AI-NATIVE",
+            "rows": [
+                {"feature": "LATENCY", "old_val": "✗ 500MS", "new_val": "✓ 12MS"},
+                {"feature": "RECALL", "old_val": "✗ 60%", "new_val": "✓ 98%"},
+                {"feature": "COST", "old_val": "✗ HIGH", "new_val": "✓ 80% LESS"},
+            ],
+            "footer": "MEASURABLE SUPERIORITY",
+        }
+        spec["scenes"][3] = {
+            "type": "metric_callout",
+            "headline": "PRODUCTION",
+            "accent_headline": "BENCHMARKS.",
+            "narration": "Real world telemetry confirms huge throughput gains.",
+            "subtitle": "BENCHMARK METRICS",
+            "metrics": [
+                {"stat": "+42%", "tag": "ACCURACY", "label": "Recall jump in enterprise search"},
+                {"stat": "14ms", "tag": "LATENCY", "label": "Sub-second fused query execution"},
+                {"stat": "10x", "tag": "SCALE", "label": "Horizontal worker scaling"},
+            ],
+            "footer": "MEASURED IN PRODUCTION",
+        }
+        generate.validate(spec)
+
 
 if __name__ == "__main__":
     unittest.main()
