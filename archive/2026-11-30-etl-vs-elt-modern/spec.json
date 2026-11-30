@@ -1,0 +1,145 @@
+{
+  "slug": "etl-vs-elt-modern",
+  "pillar": "Data Engineering",
+  "title": "ETL vs ELT in the AI Era",
+  "layout_style": "grid_blueprint",
+  "badge": "DATA ENG \u2022 ETL VS ELT",
+  "hook_summary": "Why modern data teams load raw events into cloud lakehouses first, then transform with SQL and dbt.",
+  "scenes": [
+    {
+      "type": "hub_flow",
+      "headline": "ETL VS",
+      "accent_headline": "ELT IN",
+      "narration": "One clean standard connects all data sources and client applications.",
+      "subtitle": "MODULAR ECOSYSTEM",
+      "center_label": "LAKEHOUSE",
+      "center_sub": "RAW + GOLD",
+      "nodes": [
+        {
+          "label": "APP EVENTS",
+          "tag": "JSON",
+          "status": "LIVE"
+        },
+        {
+          "label": "POSTGRES CDC",
+          "tag": "WAL",
+          "status": "LIVE"
+        },
+        {
+          "label": "STRIPE API",
+          "tag": "SAAS",
+          "status": "LIVE"
+        },
+        {
+          "label": "DBT SQL",
+          "tag": "TRANS",
+          "status": "LIVE"
+        },
+        {
+          "label": "BI DASHBOARD",
+          "tag": "SQL",
+          "status": "LIVE"
+        },
+        {
+          "label": "AI FEATURES",
+          "tag": "RAG",
+          "status": "LIVE"
+        }
+      ],
+      "footer": "RAW LANDING \u00b7 UNLIMITED REPLAY"
+    },
+    {
+      "type": "comparison_table",
+      "headline": "UNIFIED VS",
+      "accent_headline": "CUSTOM GLUE.",
+      "narration": "Standard protocols completely eliminate hundreds of brittle custom adapters.",
+      "subtitle": "STANDARDS VS GLUE CODE",
+      "col_feature": "PIPELINE",
+      "col_old": "CLASSIC ETL",
+      "col_new": "MODERN ELT",
+      "rows": [
+        {
+          "feature": "TRANSFORM",
+          "old_val": "\u2717 BEFORE LOAD",
+          "new_val": "\u2713 INSIDE LAKE"
+        },
+        {
+          "feature": "RAW HISTORY",
+          "old_val": "\u2717 DROPPED",
+          "new_val": "\u2713 FULL REPLAY"
+        },
+        {
+          "feature": "SCHEMA CHANGE",
+          "old_val": "\u2717 BREAKS JOBS",
+          "new_val": "\u2713 FLEXIBLE"
+        },
+        {
+          "feature": "AI READINESS",
+          "old_val": "\u2717 BI ONLY",
+          "new_val": "\u2713 BI + GEN AI"
+        }
+      ],
+      "footer": "ZERO MAINTENANCE OVERHEAD"
+    },
+    {
+      "type": "code_terminal",
+      "headline": "ONE SERVER.",
+      "accent_headline": "ANY CLIENT.",
+      "narration": "Write your typed server once and any autonomous AI agent can query it.",
+      "subtitle": "UNIFIED SERVER CODE",
+      "filename": "gold_orders.sql",
+      "lang": "sql",
+      "code": [
+        "-- Transform raw lakehouse events in SQL",
+        "SELECT",
+        "  user_id,",
+        "  COUNT(*) AS total_orders,",
+        "  SUM(amount_usd) AS lifetime_value",
+        "FROM {{ source('raw', 'orders') }}",
+        "WHERE status = 'COMPLETED'",
+        "GROUP BY 1;"
+      ],
+      "status": "DBT MODEL \u00b7 1.2M ROWS"
+    },
+    {
+      "type": "metric_callout",
+      "headline": "IMPACT BY",
+      "accent_headline": "THE NUMBERS.",
+      "narration": "Engineers ship faster, reduce incident rates, and cut operating costs dramatically.",
+      "subtitle": "PRODUCTION IMPACT",
+      "metrics": [
+        {
+          "stat": "10x",
+          "tag": "ITERATION SPEED",
+          "label": "Analysts write SQL models without waiting on ETL jobs"
+        },
+        {
+          "stat": "100%",
+          "tag": "DATA REPLAY",
+          "label": "Reprocess historical raw events anytime schemas evolve"
+        },
+        {
+          "stat": "-65%",
+          "tag": "PIPELINE COST",
+          "label": "Cheap object storage + elastic serverless compute"
+        }
+      ],
+      "footer": "MEASURABLE ROI"
+    },
+    {
+      "type": "cta_card",
+      "headline": "MASTER DATA & AI.",
+      "accent_headline": "DAILY BREAKDOWNS.",
+      "narration": "Follow Data A.I. Mentor for daily deep-dives into modern data and AI engineering.",
+      "subtitle": "DAILY DATA & AI ANIMATIONS",
+      "takeaways": [
+        "Land raw immutable data in cloud object storage first",
+        "Transform inside the warehouse/lakehouse with dbt & SQL",
+        "Keep raw history so both BI and AI can replay anytime"
+      ],
+      "cta_title": "Follow @dataaimentor",
+      "cta_button": "FOLLOW @DATAAIMENTOR ->"
+    }
+  ],
+  "theme": "cobalt_blueprint"
+}

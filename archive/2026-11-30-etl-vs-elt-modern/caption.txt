@@ -1,0 +1,12 @@
+ETL vs ELT in the AI Era ⚡
+
+Why modern data teams load raw events into cloud lakehouses first, then transform with SQL and dbt.
+
+Key takeaways:
+• Land raw immutable data in cloud object storage first
+• Transform inside the warehouse/lakehouse with dbt & SQL
+• Keep raw history so both BI and AI can replay anytime
+
+Save this Reel and follow @dataaimentor for daily Data & AI breakdowns!
+
+#DataEngineering #ETL #ELT #CloudData #DataAIMentor
