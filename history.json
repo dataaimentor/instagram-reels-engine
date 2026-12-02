@@ -1,5 +1,5 @@
 {
-  "next_topic_index": 7,
+  "next_topic_index": 8,
   "posted": [
     {
       "date": "2026-11-29",
@@ -49,6 +49,13 @@
       "tag": "reel-2026-12-01-batch-vs-streaming-kafka",
       "archive_dir": "archive/2026-12-01-batch-vs-streaming-kafka",
       "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-01-batch-vs-streaming-kafka/reel.mp4"
+    },
+    {
+      "date": "2026-12-02",
+      "slug": "multi-agent-orchestration",
+      "tag": "reel-2026-12-02-multi-agent-orchestration",
+      "archive_dir": "archive/2026-12-02-multi-agent-orchestration",
+      "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-02-multi-agent-orchestration/reel.mp4"
     }
   ]
 }
