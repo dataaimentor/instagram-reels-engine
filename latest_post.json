@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-02",
-  "slug": "multi-agent-orchestration",
-  "tag": "reel-2026-12-02-multi-agent-orchestration",
-  "title": "Multi-Agent Systems Explained",
-  "archive_dir": "archive/2026-12-02-multi-agent-orchestration",
+  "date": "2026-12-03",
+  "slug": "mcp-security-auth",
+  "tag": "reel-2026-12-03-mcp-security-auth",
+  "title": "Securing MCP Tools in Production",
+  "archive_dir": "archive/2026-12-03-mcp-security-auth",
   "video": "output/reel.mp4",
   "cover": "output/cover.jpg",
-  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-02-multi-agent-orchestration/reel.mp4",
-  "duration_sec": 25.86
+  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-03-mcp-security-auth/reel.mp4",
+  "duration_sec": 27.7
 }

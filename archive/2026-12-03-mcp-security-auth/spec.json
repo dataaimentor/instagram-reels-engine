@@ -1,0 +1,138 @@
+{
+  "slug": "mcp-security-auth",
+  "pillar": "MCP & Security",
+  "title": "Securing MCP Tools in Production",
+  "layout_style": "diagonal_stripe",
+  "badge": "MCP & SECURITY \u2022 ARCHITE",
+  "hook_summary": "Master Securing MCP Tools in Production: the foundational patterns, trade-offs, and production engineering practices.",
+  "scenes": [
+    {
+      "type": "code_terminal",
+      "headline": "CLEAN CODE.",
+      "accent_headline": "REAL PATTERNS.",
+      "narration": "Here is how you implement Securing MCP Tools in Production in just a few lines.",
+      "subtitle": "CODE FIRST WALKTHROUGH",
+      "filename": "mcp-security-a.py",
+      "lang": "python",
+      "code": [
+        "# Production: Securing MCP Tools in Produc",
+        "def run_pipeline(spec: dict) -> dict:",
+        "    '''Execute verifiable Data & AI workflow.'''",
+        "    validated = validate_contract(spec)",
+        "    results = execute_engine(validated)",
+        "    return {'status': 'OK', 'rows': len(results)}",
+        "",
+        "run_pipeline({'mode': 'PROD'})"
+      ],
+      "status": "ENGINE ONLINE \u00b7 VERIFIED"
+    },
+    {
+      "type": "comparison_table",
+      "headline": "WHY THIS",
+      "accent_headline": "BEATS OLD WAYS.",
+      "narration": "Notice the direct contrast between brittle legacy glue and modern protocols.",
+      "subtitle": "ARCHITECTURE BENCHMARKS",
+      "col_feature": "CAPABILITY",
+      "col_old": "LEGACY APPROACH",
+      "col_new": "MODERN AI ENGINE",
+      "rows": [
+        {
+          "feature": "SYNC LATENCY",
+          "old_val": "\u2717 HOURS / BATCH",
+          "new_val": "\u2713 SUB-SECOND"
+        },
+        {
+          "feature": "FAULT RECOVERY",
+          "old_val": "\u2717 MANUAL AUDIT",
+          "new_val": "\u2713 AUTO RETRY"
+        },
+        {
+          "feature": "DATA CONTRACTS",
+          "old_val": "\u2717 UNCHECKED",
+          "new_val": "\u2713 ENFORCED"
+        },
+        {
+          "feature": "SCALE FACTOR",
+          "old_val": "\u2717 10K RECORDS",
+          "new_val": "\u2713 10M+ SCALABLE"
+        }
+      ],
+      "footer": "CLEANER & 10X FASTER"
+    },
+    {
+      "type": "pipeline_flow",
+      "headline": "EXECUTION",
+      "accent_headline": "LIFECYCLE.",
+      "narration": "Under the hood, requests flow cleanly from input to verified completion.",
+      "subtitle": "STEP-BY-STEP FLOW",
+      "steps": [
+        {
+          "step": "01",
+          "title": "RAW EVENT INGEST",
+          "detail": "Streams events to decoupled lake"
+        },
+        {
+          "step": "02",
+          "title": "SCHEMA VALIDATION",
+          "detail": "Rejects malformed payload types"
+        },
+        {
+          "step": "03",
+          "title": "FEATURE ENRICHMENT",
+          "detail": "Computes real-time vector embeddings"
+        },
+        {
+          "step": "04",
+          "title": "AGENT REASONING",
+          "detail": "Executes grounded tool actions"
+        },
+        {
+          "step": "05",
+          "title": "VERIFIED OUTPUT",
+          "detail": "Dispatches alerts & records facts"
+        }
+      ],
+      "footer": "DETERMINISTIC STAGES"
+    },
+    {
+      "type": "metric_callout",
+      "headline": "MEASURED",
+      "accent_headline": "PRODUCTION GAINS.",
+      "narration": "Sub-millisecond latency and zero downtime across high-traffic workloads.",
+      "subtitle": "BENCHMARK RESULTS",
+      "metrics": [
+        {
+          "stat": "10x",
+          "tag": "THROUGHPUT",
+          "label": "Horizontal scalability across distributed cloud workers"
+        },
+        {
+          "stat": "12ms",
+          "tag": "END-TO-END LATENCY",
+          "label": "Sub-second event transformation and storage"
+        },
+        {
+          "stat": "99.99%",
+          "tag": "DATA RELIABILITY",
+          "label": "Zero data loss with write-ahead replication"
+        }
+      ],
+      "footer": "FIELD TESTED"
+    },
+    {
+      "type": "cta_card",
+      "headline": "MASTER DATA & AI.",
+      "accent_headline": "DAILY BREAKDOWNS.",
+      "narration": "Follow Data A.I. Mentor for daily deep-dives into modern data and AI engineering.",
+      "subtitle": "DAILY DATA & AI ANIMATIONS",
+      "takeaways": [
+        "Build with decoupled stateless components",
+        "Enforce strict schema contracts at boundaries",
+        "Continuous monitoring catches regressions early"
+      ],
+      "cta_title": "Follow @dataaimentor",
+      "cta_button": "FOLLOW @DATAAIMENTOR ->"
+    }
+  ],
+  "theme": "royal_indigo"
+}
