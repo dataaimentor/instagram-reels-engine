@@ -1,0 +1,129 @@
+{
+  "slug": "prompt-caching-tokens",
+  "pillar": "Gen AI Optimization",
+  "title": "Cut LLM Costs 80% with Caching",
+  "layout_style": "split_minimal",
+  "badge": "GEN AI OPTIMIZATION \u2022 AR",
+  "hook_summary": "Master Cut LLM Costs 80% with Caching: the foundational patterns, trade-offs, and production engineering practices.",
+  "scenes": [
+    {
+      "type": "clock_cycle",
+      "headline": "CLOSED LOOP",
+      "accent_headline": "INTELLIGENCE.",
+      "narration": "Modern systems operate in a continuous loop of reasoning and action.",
+      "subtitle": "AUTONOMOUS CLOSED-LOOP",
+      "center_label": "CUT",
+      "ring_items": [
+        "INGEST",
+        "VALIDATE",
+        "PROCESS",
+        "REASON",
+        "STORE",
+        "OBSERVE"
+      ],
+      "footer": "CONTINUOUS CLOSED-LOOP CYCLE"
+    },
+    {
+      "type": "concept_cards",
+      "headline": "KEY SYSTEM",
+      "accent_headline": "SUPERPOWERS.",
+      "narration": "Every autonomous system requires reasoning, dynamic tools, and guardrails.",
+      "subtitle": "CORE CAPABILITIES",
+      "cards": [
+        {
+          "symbol": "\u26a1",
+          "title": "CUT FOUNDATION",
+          "detail": "High-throughput core processing with real-time sync"
+        },
+        {
+          "symbol": "\ud83e\udde0",
+          "title": "LLM AUTOMATION",
+          "detail": "Autonomous orchestration and intelligent state flow"
+        },
+        {
+          "symbol": "\ud83d\udee1\ufe0f",
+          "title": "COSTS GOVERNANCE",
+          "detail": "Strict schema validation and automated guards"
+        }
+      ],
+      "footer": "INTELLIGENT SYSTEMS"
+    },
+    {
+      "type": "code_terminal",
+      "headline": "AUTONOMOUS",
+      "accent_headline": "REACT LOOP.",
+      "narration": "Here is how simple it is to implement a robust agent loop with guardrails in Python.",
+      "subtitle": "AGENT IMPLEMENTATION",
+      "filename": "prompt-caching.py",
+      "lang": "python",
+      "code": [
+        "# Production: Cut LLM Costs 80% with Cachi",
+        "def run_pipeline(spec: dict) -> dict:",
+        "    '''Execute verifiable Data & AI workflow.'''",
+        "    validated = validate_contract(spec)",
+        "    results = execute_engine(validated)",
+        "    return {'status': 'OK', 'rows': len(results)}",
+        "",
+        "run_pipeline({'mode': 'PROD'})"
+      ],
+      "status": "ENGINE ONLINE \u00b7 VERIFIED"
+    },
+    {
+      "type": "grid_matrix",
+      "headline": "PRODUCTION",
+      "accent_headline": "GUARDRAILS.",
+      "narration": "Each stage is protected with automated timeout budgets, schema checks, and audit logs.",
+      "subtitle": "ENTERPRISE GUARDRAILS",
+      "matrix_title": "CUT LLM STACK",
+      "toggle_label": "PRODUCTION \u00b7 ACTIVE",
+      "cells": [
+        {
+          "tag": "INGEST",
+          "title": "KAFKA / CDC",
+          "detail": "Sub-millisecond write log stream"
+        },
+        {
+          "tag": "STORAGE",
+          "title": "ICEBERG / DELTA",
+          "detail": "ACID transactions & time travel"
+        },
+        {
+          "tag": "COMPUTE",
+          "title": "RAY / SPARK",
+          "detail": "Distributed vector transformations"
+        },
+        {
+          "tag": "VECTORS",
+          "title": "QDRANT / PINECONE",
+          "detail": "Fast HNSW semantic index lookup"
+        },
+        {
+          "tag": "AGENTS",
+          "title": "MCP SERVERS",
+          "detail": "Standardized tool integrations"
+        },
+        {
+          "tag": "EVALS",
+          "title": "CONTINUOUS CI",
+          "detail": "Automated regression testing"
+        }
+      ],
+      "footer": "ENTERPRISE GRADE SECURITY"
+    },
+    {
+      "type": "cta_card",
+      "headline": "MASTER DATA & AI.",
+      "accent_headline": "DAILY BREAKDOWNS.",
+      "narration": "Follow Data A.I. Mentor for daily deep-dives into modern data and AI engineering.",
+      "subtitle": "DAILY DATA & AI ANIMATIONS",
+      "takeaways": [
+        "Build with decoupled stateless components",
+        "Enforce strict schema contracts at boundaries",
+        "Continuous monitoring catches regressions early"
+      ],
+      "cta_title": "Follow @dataaimentor",
+      "cta_button": "FOLLOW @DATAAIMENTOR ->"
+    }
+  ],
+  "theme": "obsidian_lime"
+}

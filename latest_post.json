@@ -1,11 +1,11 @@
 {
   "date": "2026-12-03",
-  "slug": "mcp-security-auth",
-  "tag": "reel-2026-12-03-mcp-security-auth",
-  "title": "Securing MCP Tools in Production",
-  "archive_dir": "archive/2026-12-03-mcp-security-auth",
+  "slug": "prompt-caching-tokens",
+  "tag": "reel-2026-12-03-prompt-caching-tokens",
+  "title": "Cut LLM Costs 80% with Caching",
+  "archive_dir": "archive/2026-12-03-prompt-caching-tokens",
   "video": "output/reel.mp4",
   "cover": "output/cover.jpg",
-  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-03-mcp-security-auth/reel.mp4",
-  "duration_sec": 27.7
+  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-03-prompt-caching-tokens/reel.mp4",
+  "duration_sec": 28.25
 }

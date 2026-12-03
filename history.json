@@ -1,5 +1,5 @@
 {
-  "next_topic_index": 9,
+  "next_topic_index": 10,
   "posted": [
     {
       "date": "2026-11-29",
@@ -63,6 +63,13 @@
       "tag": "reel-2026-12-03-mcp-security-auth",
       "archive_dir": "archive/2026-12-03-mcp-security-auth",
       "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-03-mcp-security-auth/reel.mp4"
+    },
+    {
+      "date": "2026-12-03",
+      "slug": "prompt-caching-tokens",
+      "tag": "reel-2026-12-03-prompt-caching-tokens",
+      "archive_dir": "archive/2026-12-03-prompt-caching-tokens",
+      "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-03-prompt-caching-tokens/reel.mp4"
     }
   ]
 }
