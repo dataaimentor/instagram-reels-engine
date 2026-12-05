@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-04",
-  "slug": "medallion-lakehouse",
-  "tag": "reel-2026-12-04-medallion-lakehouse",
-  "title": "Bronze Silver Gold Lakehouse",
-  "archive_dir": "archive/2026-12-04-medallion-lakehouse",
+  "date": "2026-12-05",
+  "slug": "cdc-change-data-capture",
+  "tag": "reel-2026-12-05-cdc-change-data-capture",
+  "title": "Zero-Lag Sync with CDC",
+  "archive_dir": "archive/2026-12-05-cdc-change-data-capture",
   "video": "output/reel.mp4",
   "cover": "output/cover.jpg",
-  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-04-medallion-lakehouse/reel.mp4",
-  "duration_sec": 28.58
+  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-05-cdc-change-data-capture/reel.mp4",
+  "duration_sec": 27.62
 }

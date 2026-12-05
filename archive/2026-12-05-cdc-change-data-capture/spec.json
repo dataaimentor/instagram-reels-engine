@@ -1,0 +1,145 @@
+{
+  "slug": "cdc-change-data-capture",
+  "pillar": "Data Engineering",
+  "title": "Zero-Lag Sync with CDC",
+  "layout_style": "dot_matrix",
+  "badge": "DATA ENGINEERING \u2022 ARCHI",
+  "hook_summary": "Master Zero-Lag Sync with CDC: the foundational patterns, trade-offs, and production engineering practices.",
+  "scenes": [
+    {
+      "type": "hub_flow",
+      "headline": "ZERO-LAG SYNC",
+      "accent_headline": "WITH CDC",
+      "narration": "One clean standard connects all data sources and client applications.",
+      "subtitle": "MODULAR ECOSYSTEM",
+      "center_label": "ZEROLAG",
+      "center_sub": "ENGINE",
+      "nodes": [
+        {
+          "label": "INGEST",
+          "tag": "DATA",
+          "status": "LIVE"
+        },
+        {
+          "label": "PROCESS",
+          "tag": "EXEC",
+          "status": "LIVE"
+        },
+        {
+          "label": "STORAGE",
+          "tag": "LAKE",
+          "status": "LIVE"
+        },
+        {
+          "label": "AGENT",
+          "tag": "REASON",
+          "status": "LIVE"
+        },
+        {
+          "label": "SECURITY",
+          "tag": "GUARD",
+          "status": "LIVE"
+        },
+        {
+          "label": "OBSERVE",
+          "tag": "METRIC",
+          "status": "LIVE"
+        }
+      ],
+      "footer": "FULLY DECOUPLED ARCHITECTURE"
+    },
+    {
+      "type": "comparison_table",
+      "headline": "UNIFIED VS",
+      "accent_headline": "CUSTOM GLUE.",
+      "narration": "Standard protocols completely eliminate hundreds of brittle custom adapters.",
+      "subtitle": "STANDARDS VS GLUE CODE",
+      "col_feature": "CAPABILITY",
+      "col_old": "LEGACY APPROACH",
+      "col_new": "MODERN AI ENGINE",
+      "rows": [
+        {
+          "feature": "SYNC LATENCY",
+          "old_val": "\u2717 HOURS / BATCH",
+          "new_val": "\u2713 SUB-SECOND"
+        },
+        {
+          "feature": "FAULT RECOVERY",
+          "old_val": "\u2717 MANUAL AUDIT",
+          "new_val": "\u2713 AUTO RETRY"
+        },
+        {
+          "feature": "DATA CONTRACTS",
+          "old_val": "\u2717 UNCHECKED",
+          "new_val": "\u2713 ENFORCED"
+        },
+        {
+          "feature": "SCALE FACTOR",
+          "old_val": "\u2717 10K RECORDS",
+          "new_val": "\u2713 10M+ SCALABLE"
+        }
+      ],
+      "footer": "ZERO MAINTENANCE OVERHEAD"
+    },
+    {
+      "type": "code_terminal",
+      "headline": "ONE SERVER.",
+      "accent_headline": "ANY CLIENT.",
+      "narration": "Write your typed server once and any autonomous AI agent can query it.",
+      "subtitle": "UNIFIED SERVER CODE",
+      "filename": "cdc-change-dat.py",
+      "lang": "python",
+      "code": [
+        "# Production: Zero-Lag Sync with CDC",
+        "def run_pipeline(spec: dict) -> dict:",
+        "    '''Execute verifiable Data & AI workflow.'''",
+        "    validated = validate_contract(spec)",
+        "    results = execute_engine(validated)",
+        "    return {'status': 'OK', 'rows': len(results)}",
+        "",
+        "run_pipeline({'mode': 'PROD'})"
+      ],
+      "status": "ENGINE ONLINE \u00b7 VERIFIED"
+    },
+    {
+      "type": "metric_callout",
+      "headline": "IMPACT BY",
+      "accent_headline": "THE NUMBERS.",
+      "narration": "Engineers ship faster, reduce incident rates, and cut operating costs dramatically.",
+      "subtitle": "PRODUCTION IMPACT",
+      "metrics": [
+        {
+          "stat": "10x",
+          "tag": "THROUGHPUT",
+          "label": "Horizontal scalability across distributed cloud workers"
+        },
+        {
+          "stat": "12ms",
+          "tag": "END-TO-END LATENCY",
+          "label": "Sub-second event transformation and storage"
+        },
+        {
+          "stat": "99.99%",
+          "tag": "DATA RELIABILITY",
+          "label": "Zero data loss with write-ahead replication"
+        }
+      ],
+      "footer": "MEASURABLE ROI"
+    },
+    {
+      "type": "cta_card",
+      "headline": "MASTER DATA & AI.",
+      "accent_headline": "DAILY BREAKDOWNS.",
+      "narration": "Follow Data A.I. Mentor for daily deep-dives into modern data and AI engineering.",
+      "subtitle": "DAILY DATA & AI ANIMATIONS",
+      "takeaways": [
+        "Build with decoupled stateless components",
+        "Enforce strict schema contracts at boundaries",
+        "Continuous monitoring catches regressions early"
+      ],
+      "cta_title": "Follow @dataaimentor",
+      "cta_button": "FOLLOW @DATAAIMENTOR ->"
+    }
+  ],
+  "theme": "cobalt_blueprint"
+}
