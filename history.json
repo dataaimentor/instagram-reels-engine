@@ -1,5 +1,5 @@
 {
-  "next_topic_index": 12,
+  "next_topic_index": 13,
   "posted": [
     {
       "date": "2026-11-29",
@@ -84,6 +84,13 @@
       "tag": "reel-2026-12-05-cdc-change-data-capture",
       "archive_dir": "archive/2026-12-05-cdc-change-data-capture",
       "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-05-cdc-change-data-capture/reel.mp4"
+    },
+    {
+      "date": "2026-12-06",
+      "slug": "agent-memory-architecture",
+      "tag": "reel-2026-12-06-agent-memory-architecture",
+      "archive_dir": "archive/2026-12-06-agent-memory-architecture",
+      "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-06-agent-memory-architecture/reel.mp4"
     }
   ]
 }

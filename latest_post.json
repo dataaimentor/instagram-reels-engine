@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-05",
-  "slug": "cdc-change-data-capture",
-  "tag": "reel-2026-12-05-cdc-change-data-capture",
-  "title": "Zero-Lag Sync with CDC",
-  "archive_dir": "archive/2026-12-05-cdc-change-data-capture",
+  "date": "2026-12-06",
+  "slug": "agent-memory-architecture",
+  "tag": "reel-2026-12-06-agent-memory-architecture",
+  "title": "How AI Agents Remember Context",
+  "archive_dir": "archive/2026-12-06-agent-memory-architecture",
   "video": "output/reel.mp4",
   "cover": "output/cover.jpg",
-  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-05-cdc-change-data-capture/reel.mp4",
-  "duration_sec": 27.62
+  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-06-agent-memory-architecture/reel.mp4",
+  "duration_sec": 29.26
 }
