@@ -1,5 +1,5 @@
 {
-  "next_topic_index": 13,
+  "next_topic_index": 14,
   "posted": [
     {
       "date": "2026-11-29",
@@ -91,6 +91,13 @@
       "tag": "reel-2026-12-06-agent-memory-architecture",
       "archive_dir": "archive/2026-12-06-agent-memory-architecture",
       "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-06-agent-memory-architecture/reel.mp4"
+    },
+    {
+      "date": "2026-12-07",
+      "slug": "llm-evals-ci-cd",
+      "tag": "reel-2026-12-07-llm-evals-ci-cd",
+      "archive_dir": "archive/2026-12-07-llm-evals-ci-cd",
+      "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-07-llm-evals-ci-cd/reel.mp4"
     }
   ]
 }

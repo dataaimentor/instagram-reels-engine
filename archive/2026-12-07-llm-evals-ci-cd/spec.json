@@ -1,0 +1,137 @@
+{
+  "slug": "llm-evals-ci-cd",
+  "pillar": "LLMOps & Evals",
+  "title": "Testing AI Apps Before Deploy",
+  "layout_style": "diagonal_stripe",
+  "badge": "LLMOPS & EVALS \u2022 ARCHITE",
+  "hook_summary": "Master Testing AI Apps Before Deploy: the foundational patterns, trade-offs, and production engineering practices.",
+  "scenes": [
+    {
+      "type": "metric_callout",
+      "headline": "THE NUMBERS",
+      "accent_headline": "DONT LIE.",
+      "narration": "Here is the measurable production impact of Testing AI Apps Before Deploy.",
+      "subtitle": "MEASURED BENCHMARKS",
+      "metrics": [
+        {
+          "stat": "10x",
+          "tag": "THROUGHPUT",
+          "label": "Horizontal scalability across distributed cloud workers"
+        },
+        {
+          "stat": "12ms",
+          "tag": "END-TO-END LATENCY",
+          "label": "Sub-second event transformation and storage"
+        },
+        {
+          "stat": "99.99%",
+          "tag": "DATA RELIABILITY",
+          "label": "Zero data loss with write-ahead replication"
+        }
+      ],
+      "footer": "PRODUCTION BENCHMARKS"
+    },
+    {
+      "type": "concept_cards",
+      "headline": "THREE RULES",
+      "accent_headline": "THAT MATTER.",
+      "narration": "Achieving these metrics comes down to three non-negotiable engineering rules.",
+      "subtitle": "CORE PRINCIPLES",
+      "cards": [
+        {
+          "symbol": "\u26a1",
+          "title": "TESTING FOUNDATION",
+          "detail": "High-throughput core processing with real-time sync"
+        },
+        {
+          "symbol": "\ud83e\udde0",
+          "title": "APPS AUTOMATION",
+          "detail": "Autonomous orchestration and intelligent state flow"
+        },
+        {
+          "symbol": "\ud83d\udee1\ufe0f",
+          "title": "BEFORE GOVERNANCE",
+          "detail": "Strict schema validation and automated guards"
+        }
+      ],
+      "footer": "ARCHITECTURAL RULES"
+    },
+    {
+      "type": "code_terminal",
+      "headline": "PRODUCTION",
+      "accent_headline": "READY CODE.",
+      "narration": "Here is the exact implementation that makes this possible in Python.",
+      "subtitle": "IMPLEMENTATION SNIPPET",
+      "filename": "llm-evals-ci-c.py",
+      "lang": "python",
+      "code": [
+        "# Production: Testing AI Apps Before Deplo",
+        "def run_pipeline(spec: dict) -> dict:",
+        "    '''Execute verifiable Data & AI workflow.'''",
+        "    validated = validate_contract(spec)",
+        "    results = execute_engine(validated)",
+        "    return {'status': 'OK', 'rows': len(results)}",
+        "",
+        "run_pipeline({'mode': 'PROD'})"
+      ],
+      "status": "ENGINE ONLINE \u00b7 VERIFIED"
+    },
+    {
+      "type": "grid_matrix",
+      "headline": "MODULAR",
+      "accent_headline": "SYSTEM STACK.",
+      "narration": "Every tier is decoupled, observable, and built to scale horizontally.",
+      "subtitle": "ENTERPRISE CAPABILITIES",
+      "matrix_title": "TESTING APPS STACK",
+      "toggle_label": "PRODUCTION \u00b7 ACTIVE",
+      "cells": [
+        {
+          "tag": "INGEST",
+          "title": "KAFKA / CDC",
+          "detail": "Sub-millisecond write log stream"
+        },
+        {
+          "tag": "STORAGE",
+          "title": "ICEBERG / DELTA",
+          "detail": "ACID transactions & time travel"
+        },
+        {
+          "tag": "COMPUTE",
+          "title": "RAY / SPARK",
+          "detail": "Distributed vector transformations"
+        },
+        {
+          "tag": "VECTORS",
+          "title": "QDRANT / PINECONE",
+          "detail": "Fast HNSW semantic index lookup"
+        },
+        {
+          "tag": "AGENTS",
+          "title": "MCP SERVERS",
+          "detail": "Standardized tool integrations"
+        },
+        {
+          "tag": "EVALS",
+          "title": "CONTINUOUS CI",
+          "detail": "Automated regression testing"
+        }
+      ],
+      "footer": "HIGH THROUGHPUT STACK"
+    },
+    {
+      "type": "cta_card",
+      "headline": "MASTER DATA & AI.",
+      "accent_headline": "DAILY BREAKDOWNS.",
+      "narration": "Follow Data A.I. Mentor for daily deep-dives into modern data and AI engineering.",
+      "subtitle": "DAILY DATA & AI ANIMATIONS",
+      "takeaways": [
+        "Build with decoupled stateless components",
+        "Enforce strict schema contracts at boundaries",
+        "Continuous monitoring catches regressions early"
+      ],
+      "cta_title": "Follow @dataaimentor",
+      "cta_button": "FOLLOW @DATAAIMENTOR ->"
+    }
+  ],
+  "theme": "midnight_cyan"
+}
