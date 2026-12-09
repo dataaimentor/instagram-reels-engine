@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-08",
-  "slug": "vector-indexes-hnsw",
-  "tag": "reel-2026-12-08-vector-indexes-hnsw",
-  "title": "How Vector Search Finds Meaning",
-  "archive_dir": "archive/2026-12-08-vector-indexes-hnsw",
+  "date": "2026-12-09",
+  "slug": "feature-stores-ml",
+  "tag": "reel-2026-12-09-feature-stores-ml",
+  "title": "Why Models Need Feature Stores",
+  "archive_dir": "archive/2026-12-09-feature-stores-ml",
   "video": "output/reel.mp4",
   "cover": "output/cover.jpg",
-  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-08-vector-indexes-hnsw/reel.mp4",
-  "duration_sec": 27.12
+  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-09-feature-stores-ml/reel.mp4",
+  "duration_sec": 28.25
 }

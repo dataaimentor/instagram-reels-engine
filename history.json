@@ -1,5 +1,5 @@
 {
-  "next_topic_index": 15,
+  "next_topic_index": 16,
   "posted": [
     {
       "date": "2026-11-29",
@@ -105,6 +105,13 @@
       "tag": "reel-2026-12-08-vector-indexes-hnsw",
       "archive_dir": "archive/2026-12-08-vector-indexes-hnsw",
       "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-08-vector-indexes-hnsw/reel.mp4"
+    },
+    {
+      "date": "2026-12-09",
+      "slug": "feature-stores-ml",
+      "tag": "reel-2026-12-09-feature-stores-ml",
+      "archive_dir": "archive/2026-12-09-feature-stores-ml",
+      "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-09-feature-stores-ml/reel.mp4"
     }
   ]
 }
