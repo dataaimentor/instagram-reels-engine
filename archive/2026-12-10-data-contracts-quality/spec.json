@@ -1,0 +1,160 @@
+{
+  "slug": "data-contracts-quality",
+  "pillar": "Data Engineering",
+  "title": "Stop Broken Pipelines with Contracts",
+  "layout_style": "dot_matrix",
+  "badge": "DATA ENGINEERING \u2022 ARCHI",
+  "hook_summary": "Master Stop Broken Pipelines with Contracts: the foundational patterns, trade-offs, and production engineering practices.",
+  "scenes": [
+    {
+      "type": "concept_cards",
+      "headline": "STOP BROKEN",
+      "accent_headline": "PIPELINES WITH",
+      "narration": "Understanding Stop Broken Pipelines with Contracts comes down to three fundamental rules.",
+      "subtitle": "CORE ENGINEERING PILLARS",
+      "cards": [
+        {
+          "symbol": "\u26a1",
+          "title": "STOP FOUNDATION",
+          "detail": "High-throughput core processing with real-time sync"
+        },
+        {
+          "symbol": "\ud83e\udde0",
+          "title": "BROKEN AUTOMATION",
+          "detail": "Autonomous orchestration and intelligent state flow"
+        },
+        {
+          "symbol": "\ud83d\udee1\ufe0f",
+          "title": "PIPELINES GOVERNANCE",
+          "detail": "Strict schema validation and automated guards"
+        }
+      ],
+      "footer": "FOUNDATIONAL PRINCIPLES"
+    },
+    {
+      "type": "pipeline_flow",
+      "headline": "HOW IT RUNS",
+      "accent_headline": "IN PRODUCTION.",
+      "narration": "From raw events to enriched downstream consumers, every stage is fully observable.",
+      "subtitle": "PRODUCTION STAGE FLOW",
+      "steps": [
+        {
+          "step": "01",
+          "title": "RAW EVENT INGEST",
+          "detail": "Streams events to decoupled lake"
+        },
+        {
+          "step": "02",
+          "title": "SCHEMA VALIDATION",
+          "detail": "Rejects malformed payload types"
+        },
+        {
+          "step": "03",
+          "title": "FEATURE ENRICHMENT",
+          "detail": "Computes real-time vector embeddings"
+        },
+        {
+          "step": "04",
+          "title": "AGENT REASONING",
+          "detail": "Executes grounded tool actions"
+        },
+        {
+          "step": "05",
+          "title": "VERIFIED OUTPUT",
+          "detail": "Dispatches alerts & records facts"
+        }
+      ],
+      "footer": "ZERO DOWNTIME PIPELINE"
+    },
+    {
+      "type": "grid_matrix",
+      "headline": "COMPLETE",
+      "accent_headline": "TOOLING MATRIX.",
+      "narration": "Here are the modular building blocks that power the modern architecture.",
+      "subtitle": "SYSTEM TOOLING MATRIX",
+      "matrix_title": "STOP BROKEN STACK",
+      "toggle_label": "PRODUCTION \u00b7 ACTIVE",
+      "cells": [
+        {
+          "tag": "INGEST",
+          "title": "KAFKA / CDC",
+          "detail": "Sub-millisecond write log stream"
+        },
+        {
+          "tag": "STORAGE",
+          "title": "ICEBERG / DELTA",
+          "detail": "ACID transactions & time travel"
+        },
+        {
+          "tag": "COMPUTE",
+          "title": "RAY / SPARK",
+          "detail": "Distributed vector transformations"
+        },
+        {
+          "tag": "VECTORS",
+          "title": "QDRANT / PINECONE",
+          "detail": "Fast HNSW semantic index lookup"
+        },
+        {
+          "tag": "AGENTS",
+          "title": "MCP SERVERS",
+          "detail": "Standardized tool integrations"
+        },
+        {
+          "tag": "EVALS",
+          "title": "CONTINUOUS CI",
+          "detail": "Automated regression testing"
+        }
+      ],
+      "footer": "PRODUCTION TESTED"
+    },
+    {
+      "type": "comparison_table",
+      "headline": "BENCHMARKED",
+      "accent_headline": "PERFORMANCE.",
+      "narration": "Replacing outdated legacy patterns unlocks massive speed, reliability, and cost savings.",
+      "subtitle": "FEATURE COMPARISON TABLE",
+      "col_feature": "CAPABILITY",
+      "col_old": "LEGACY APPROACH",
+      "col_new": "MODERN AI ENGINE",
+      "rows": [
+        {
+          "feature": "SYNC LATENCY",
+          "old_val": "\u2717 HOURS / BATCH",
+          "new_val": "\u2713 SUB-SECOND"
+        },
+        {
+          "feature": "FAULT RECOVERY",
+          "old_val": "\u2717 MANUAL AUDIT",
+          "new_val": "\u2713 AUTO RETRY"
+        },
+        {
+          "feature": "DATA CONTRACTS",
+          "old_val": "\u2717 UNCHECKED",
+          "new_val": "\u2713 ENFORCED"
+        },
+        {
+          "feature": "SCALE FACTOR",
+          "old_val": "\u2717 10K RECORDS",
+          "new_val": "\u2713 10M+ SCALABLE"
+        }
+      ],
+      "footer": "SUPERIOR IN EVERY METRIC"
+    },
+    {
+      "type": "cta_card",
+      "headline": "MASTER DATA & AI.",
+      "accent_headline": "DAILY BREAKDOWNS.",
+      "narration": "Follow Data A.I. Mentor for daily deep-dives into modern data and AI engineering.",
+      "subtitle": "DAILY DATA & AI ANIMATIONS",
+      "takeaways": [
+        "Build with decoupled stateless components",
+        "Enforce strict schema contracts at boundaries",
+        "Continuous monitoring catches regressions early"
+      ],
+      "cta_title": "Follow @dataaimentor",
+      "cta_button": "FOLLOW @DATAAIMENTOR ->"
+    }
+  ],
+  "theme": "emerald_paper"
+}

@@ -1,5 +1,5 @@
 {
-  "next_topic_index": 16,
+  "next_topic_index": 17,
   "posted": [
     {
       "date": "2026-11-29",
@@ -112,6 +112,13 @@
       "tag": "reel-2026-12-09-feature-stores-ml",
       "archive_dir": "archive/2026-12-09-feature-stores-ml",
       "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-09-feature-stores-ml/reel.mp4"
+    },
+    {
+      "date": "2026-12-10",
+      "slug": "data-contracts-quality",
+      "tag": "reel-2026-12-10-data-contracts-quality",
+      "archive_dir": "archive/2026-12-10-data-contracts-quality",
+      "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-10-data-contracts-quality/reel.mp4"
     }
   ]
 }

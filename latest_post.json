@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-09",
-  "slug": "feature-stores-ml",
-  "tag": "reel-2026-12-09-feature-stores-ml",
-  "title": "Why Models Need Feature Stores",
-  "archive_dir": "archive/2026-12-09-feature-stores-ml",
+  "date": "2026-12-10",
+  "slug": "data-contracts-quality",
+  "tag": "reel-2026-12-10-data-contracts-quality",
+  "title": "Stop Broken Pipelines with Contracts",
+  "archive_dir": "archive/2026-12-10-data-contracts-quality",
   "video": "output/reel.mp4",
   "cover": "output/cover.jpg",
-  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-09-feature-stores-ml/reel.mp4",
-  "duration_sec": 28.25
+  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-10-data-contracts-quality/reel.mp4",
+  "duration_sec": 29.18
 }
