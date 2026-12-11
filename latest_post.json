@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-10",
-  "slug": "data-contracts-quality",
-  "tag": "reel-2026-12-10-data-contracts-quality",
-  "title": "Stop Broken Pipelines with Contracts",
-  "archive_dir": "archive/2026-12-10-data-contracts-quality",
+  "date": "2026-12-11",
+  "slug": "context-engineering",
+  "tag": "reel-2026-12-11-context-engineering",
+  "title": "Prompting vs Context Engineering",
+  "archive_dir": "archive/2026-12-11-context-engineering",
   "video": "output/reel.mp4",
   "cover": "output/cover.jpg",
-  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-10-data-contracts-quality/reel.mp4",
-  "duration_sec": 29.18
+  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-11-context-engineering/reel.mp4",
+  "duration_sec": 27.62
 }
