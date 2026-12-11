@@ -26,7 +26,7 @@ def _launch_browser(pw):
         return pw.chromium.launch(channel="msedge", headless=True, args=args)
 
 
-INTRO_SEC = float(os.environ.get("REEL_INTRO_SEC", "1.6"))
+INTRO_SEC = float(os.environ.get("REEL_INTRO_SEC", "0"))
 
 
 def render_reel(
