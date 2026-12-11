@@ -726,6 +726,14 @@ def synthesize_spec(topic: dict, topic_index: int = 0) -> dict[str, Any]:
             cta_scene,
         ]
 
+    # Put the topic's actual problem/insight in the very first spoken beat.
+    # Keep within the renderer's strict narration limit and avoid a generic intro.
+    hook_text = (data.get("hook") or f"{topic.get('title', 'This pattern')} solves a real engineering problem.").strip()
+    first_sentence = re.split(r"(?<=[.!?])\\s+", hook_text)[0].strip()
+    if len(first_sentence) > 130:
+        first_sentence = first_sentence[:127].rsplit(" ", 1)[0].rstrip(" ,;:") + "..."
+    scenes[0]["narration"] = first_sentence
+
     spec = {
         "slug": topic["slug"],
         "pillar": topic["pillar"],

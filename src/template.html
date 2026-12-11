@@ -775,6 +775,45 @@
     color: var(--muted);
     text-transform: uppercase;
   }
+
+  /* Editorial v2: one recognizable dark technical identity across every scene. */
+  html, body, .canvas { background-color: #080D18; color: #F3F7FC; }
+  .canvas {
+    background-image:
+      radial-gradient(ellipse at 50% 20%, rgba(69,214,255,.13), transparent 48%),
+      linear-gradient(rgba(69,214,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(69,214,255,.045) 1px, transparent 1px);
+    background-size: 100% 100%, 54px 54px, 54px 54px;
+  }
+  .canvas.style-dot_matrix, .canvas.style-glow_mesh, .canvas.style-diagonal_stripe,
+  .canvas.style-split_minimal { background-color:#080D18; }
+  .topbar { top: 112px; }
+  .brand img { border: 2px solid #45D6FF; box-shadow: 0 0 28px rgba(69,214,255,.22); }
+  .brand-name { color:#F3F7FC; letter-spacing:-.04em; }
+  .brand-sub, .footer-meta { color:#9AAAC0; }
+  .topic-pill { color:#45D6FF; background:rgba(69,214,255,.10); border:1px solid rgba(69,214,255,.34); }
+  .headline-wrap { top: 252px; text-align:left; }
+  .headline-main { color:#F3F7FC; font-size:68px; letter-spacing:-.045em; }
+  .headline-accent { color:#45D6FF; font-size:68px; letter-spacing:-.045em; }
+  .stage { top: 438px; }
+  .card, .pipe-card, .sat-node, .concept-card, .metric-card, .comp-card, .matrix-card {
+    background:#111C2E; border-color:#263952;
+    box-shadow:0 24px 64px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.035);
+  }
+  .subtitle-bar { top: 1450px; }
+  .subtitle-pill { background:#101B2B; color:#F3F7FC; border:1px solid rgba(69,214,255,.55); box-shadow:0 12px 36px rgba(0,0,0,.35); }
+  .footer-meta { letter-spacing:.12em; }
+  .pipe-title, .sat-label, .matrix-title, .matrix-name, .concept-title,
+  .metric-desc, .comp-feature, .takeaway-row, .cta-box-title { color:#F3F7FC; }
+  .pipe-detail, .concept-detail, .matrix-sub, .cta-box-sub { color:#9AAAC0; }
+  .pipe-num, .hub-center { background:#0B1423; border-color:#45D6FF; }
+  .sat-tag, .matrix-tag, .metric-tag, .takeaway-num { color:#45D6FF; background:rgba(69,214,255,.12); }
+  .comp-row, .matrix-cell { background:#0B1423; }
+  .comp-row.active, .matrix-cell.active, .concept-card.active, .metric-card.active { border-color:#45D6FF; }
+  .cta-pill { color:#F3F7FC; background:#0B1423; border-color:#45D6FF; }
+  .cta-pill.hovered { color:#06111D; background:#45D6FF; border-color:#45D6FF; }
+  .intro-cover { display:none !important; }
+
 </style>
 </head>
 <body>
@@ -807,66 +846,12 @@
 
 <script>
   const THEMES = {
-    terracotta_cream: {
-      '--bg': '#FAF6EE', '--grid': 'rgba(17, 19, 29, 0.048)', '--ink': '#11131D', '--muted': '#5C6274',
-      '--accent': '#E06D3B', '--accent-text': '#FFFFFF', '--accent-soft': 'rgba(224, 109, 59, 0.22)',
-      '--secondary': '#4C1DBE', '--secondary-bg': '#EFEAFE',
-      '--card-bg': '#FFFFFF', '--card-border': '#E5DDD0',
-      '--center-bg': '#11131D', '--center-ink': '#FAF6EE',
-      '--sub-bg': '#11131D', '--sub-text': '#FFFFFF',
-      '--track-bg': 'rgba(17, 19, 29, 0.12)', '--dial-bg': '#FAF6EE',
-      '--live': '#15803D', '--live-dot': '#22C55E'
-    },
-    royal_indigo: {
-      '--bg': '#F4F5FC', '--grid': 'rgba(76, 29, 190, 0.055)', '--ink': '#0B1026', '--muted': '#525A75',
-      '--accent': '#5B32D6', '--accent-text': '#FFFFFF', '--accent-soft': 'rgba(91, 50, 214, 0.22)',
-      '--secondary': '#C2410C', '--secondary-bg': '#FFEDD5',
-      '--card-bg': '#FFFFFF', '--card-border': '#DCE0F2',
-      '--center-bg': '#0B1026', '--center-ink': '#F8FAFC',
-      '--sub-bg': '#0B1026', '--sub-text': '#FFFFFF',
-      '--track-bg': 'rgba(11, 16, 38, 0.12)', '--dial-bg': '#F4F5FC',
-      '--live': '#15803D', '--live-dot': '#22C55E'
-    },
-    midnight_cyan: {
-      '--bg': '#0B101D', '--grid': 'rgba(56, 189, 248, 0.075)', '--ink': '#F8FAFC', '--muted': '#94A3B8',
-      '--accent': '#38BDF8', '--accent-text': '#081221', '--accent-soft': 'rgba(56, 189, 248, 0.24)',
-      '--secondary': '#FBBF24', '--secondary-bg': 'rgba(251, 191, 36, 0.16)',
-      '--card-bg': '#141B2D', '--card-border': '#28354F',
-      '--center-bg': '#0F172A', '--center-ink': '#F8FAFC',
-      '--sub-bg': '#141B2D', '--sub-text': '#F8FAFC',
-      '--track-bg': 'rgba(248, 250, 252, 0.14)', '--dial-bg': '#0F172A',
-      '--live': '#4ADE80', '--live-dot': '#22C55E'
-    },
-    emerald_paper: {
-      '--bg': '#F2F7F4', '--grid': 'rgba(15, 118, 110, 0.055)', '--ink': '#0D1B18', '--muted': '#4B635D',
-      '--accent': '#0F766E', '--accent-text': '#FFFFFF', '--accent-soft': 'rgba(15, 118, 110, 0.22)',
-      '--secondary': '#B45309', '--secondary-bg': '#FEF3C7',
-      '--card-bg': '#FFFFFF', '--card-border': '#D4E4DC',
-      '--center-bg': '#0D1B18', '--center-ink': '#F2F7F4',
-      '--sub-bg': '#0D1B18', '--sub-text': '#FFFFFF',
-      '--track-bg': 'rgba(13, 27, 24, 0.12)', '--dial-bg': '#F2F7F4',
-      '--live': '#15803D', '--live-dot': '#22C55E'
-    },
-    obsidian_lime: {
-      '--bg': '#101118', '--grid': 'rgba(163, 230, 53, 0.065)', '--ink': '#F8FAFC', '--muted': '#A1A1AA',
-      '--accent': '#A3E635', '--accent-text': '#101118', '--accent-soft': 'rgba(163, 230, 53, 0.24)',
-      '--secondary': '#FB7185', '--secondary-bg': 'rgba(251, 113, 133, 0.16)',
-      '--card-bg': '#1A1C28', '--card-border': '#2D3145',
-      '--center-bg': '#151722', '--center-ink': '#F8FAFC',
-      '--sub-bg': '#1A1C28', '--sub-text': '#F8FAFC',
-      '--track-bg': 'rgba(248, 250, 252, 0.14)', '--dial-bg': '#141620',
-      '--live': '#4ADE80', '--live-dot': '#22C55E'
-    },
-    cobalt_blueprint: {
-      '--bg': '#F4F7FC', '--grid': 'rgba(37, 99, 235, 0.06)', '--ink': '#0F172A', '--muted': '#475569',
-      '--accent': '#2563EB', '--accent-text': '#FFFFFF', '--accent-soft': 'rgba(37, 99, 235, 0.22)',
-      '--secondary': '#EA580C', '--secondary-bg': '#FFEDD5',
-      '--card-bg': '#FFFFFF', '--card-border': '#D7E2F3',
-      '--center-bg': '#0F172A', '--center-ink': '#F8FAFC',
-      '--sub-bg': '#0F172A', '--sub-text': '#FFFFFF',
-      '--track-bg': 'rgba(15, 23, 42, 0.12)', '--dial-bg': '#F4F7FC',
-      '--live': '#15803D', '--live-dot': '#22C55E'
-    }
+    terracotta_cream: {"--bg":"#080D18","--grid":"rgba(69,214,255,0.075)","--ink":"#F3F7FC","--muted":"#9AAAC0","--accent":"#45D6FF","--accent-text":"#06111D","--accent-soft":"rgba(69,214,255,0.20)","--secondary":"#FFB454","--secondary-bg":"rgba(255,180,84,0.14)","--card-bg":"#111C2E","--card-border":"#263952","--center-bg":"#0B1423","--center-ink":"#F3F7FC","--sub-bg":"#101B2B","--sub-text":"#F3F7FC","--track-bg":"rgba(243,247,252,0.16)","--dial-bg":"#0B1423","--live":"#5BE0A2","--live-dot":"#5BE0A2"},
+    midnight_cyan: {"--bg":"#080D18","--grid":"rgba(69,214,255,0.075)","--ink":"#F3F7FC","--muted":"#9AAAC0","--accent":"#45D6FF","--accent-text":"#06111D","--accent-soft":"rgba(69,214,255,0.20)","--secondary":"#FFB454","--secondary-bg":"rgba(255,180,84,0.14)","--card-bg":"#111C2E","--card-border":"#263952","--center-bg":"#0B1423","--center-ink":"#F3F7FC","--sub-bg":"#101B2B","--sub-text":"#F3F7FC","--track-bg":"rgba(243,247,252,0.16)","--dial-bg":"#0B1423","--live":"#5BE0A2","--live-dot":"#5BE0A2"},
+    royal_indigo: {"--bg":"#080D18","--grid":"rgba(69,214,255,0.075)","--ink":"#F3F7FC","--muted":"#9AAAC0","--accent":"#45D6FF","--accent-text":"#06111D","--accent-soft":"rgba(69,214,255,0.20)","--secondary":"#FFB454","--secondary-bg":"rgba(255,180,84,0.14)","--card-bg":"#111C2E","--card-border":"#263952","--center-bg":"#0B1423","--center-ink":"#F3F7FC","--sub-bg":"#101B2B","--sub-text":"#F3F7FC","--track-bg":"rgba(243,247,252,0.16)","--dial-bg":"#0B1423","--live":"#5BE0A2","--live-dot":"#5BE0A2"},
+    obsidian_lime: {"--bg":"#080D18","--grid":"rgba(69,214,255,0.075)","--ink":"#F3F7FC","--muted":"#9AAAC0","--accent":"#45D6FF","--accent-text":"#06111D","--accent-soft":"rgba(69,214,255,0.20)","--secondary":"#FFB454","--secondary-bg":"rgba(255,180,84,0.14)","--card-bg":"#111C2E","--card-border":"#263952","--center-bg":"#0B1423","--center-ink":"#F3F7FC","--sub-bg":"#101B2B","--sub-text":"#F3F7FC","--track-bg":"rgba(243,247,252,0.16)","--dial-bg":"#0B1423","--live":"#5BE0A2","--live-dot":"#5BE0A2"},
+    emerald_paper: {"--bg":"#080D18","--grid":"rgba(69,214,255,0.075)","--ink":"#F3F7FC","--muted":"#9AAAC0","--accent":"#45D6FF","--accent-text":"#06111D","--accent-soft":"rgba(69,214,255,0.20)","--secondary":"#FFB454","--secondary-bg":"rgba(255,180,84,0.14)","--card-bg":"#111C2E","--card-border":"#263952","--center-bg":"#0B1423","--center-ink":"#F3F7FC","--sub-bg":"#101B2B","--sub-text":"#F3F7FC","--track-bg":"rgba(243,247,252,0.16)","--dial-bg":"#0B1423","--live":"#5BE0A2","--live-dot":"#5BE0A2"},
+    cobalt_blueprint: {"--bg":"#080D18","--grid":"rgba(69,214,255,0.075)","--ink":"#F3F7FC","--muted":"#9AAAC0","--accent":"#45D6FF","--accent-text":"#06111D","--accent-soft":"rgba(69,214,255,0.20)","--secondary":"#FFB454","--secondary-bg":"rgba(255,180,84,0.14)","--card-bg":"#111C2E","--card-border":"#263952","--center-bg":"#0B1423","--center-ink":"#F3F7FC","--sub-bg":"#101B2B","--sub-text":"#F3F7FC","--track-bg":"rgba(243,247,252,0.16)","--dial-bg":"#0B1423","--live":"#5BE0A2","--live-dot":"#5BE0A2"}
   };
 
   let REEL_SPEC = null;

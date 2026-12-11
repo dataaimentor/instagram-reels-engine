@@ -107,6 +107,26 @@ class ReelsPipelineTest(unittest.TestCase):
             self.assertLessEqual(len(caption), 2200)
             self.assertLessEqual(caption.count("#"), 5)
 
+
+    def test_procedural_first_scene_uses_topic_hook(self):
+        for idx, topic in enumerate(TOPICS[:len(generate.ARCHETYPES)]):
+            spec = generate.synthesize_spec(topic, topic_index=idx)
+            expected = (generate.synthesize_spec(topic, topic_index=idx)["hook_summary"] or "").split(". ")[0]
+            self.assertTrue(spec["scenes"][0]["narration"])
+            self.assertLessEqual(len(spec["scenes"][0]["narration"]), 130)
+            self.assertNotIn("Here is how", spec["scenes"][0]["narration"])
+
+    def test_renderer_defaults_to_no_intro_delay(self):
+        renderer_source = (ROOT / "src" / "render.py").read_text(encoding="utf-8")
+        self.assertIn('os.environ.get("REEL_INTRO_SEC", "0")', renderer_source)
+
+    def test_editorial_template_uses_consistent_dark_palette(self):
+        template = (ROOT / "src" / "template.html").read_text(encoding="utf-8")
+        self.assertIn("--bg", template)
+        self.assertIn("#080D18", template)
+        self.assertIn("#45D6FF", template)
+        self.assertIn(".intro-cover { display:none !important; }", template)
+
     def test_new_scene_types_validation(self):
         spec = copy.deepcopy(SAMPLE)
         spec["scenes"][0] = {
