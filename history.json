@@ -1,5 +1,5 @@
 {
-  "next_topic_index": 0,
+  "next_topic_index": 1,
   "posted": [
     {
       "date": "2026-11-29",
@@ -126,6 +126,13 @@
       "tag": "reel-2026-12-11-context-engineering",
       "archive_dir": "archive/2026-12-11-context-engineering",
       "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-11-context-engineering/reel.mp4"
+    },
+    {
+      "date": "2026-12-12",
+      "slug": "how-mcp-works",
+      "tag": "reel-2026-12-12-how-mcp-works",
+      "archive_dir": "archive/2026-12-12-how-mcp-works",
+      "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-12-how-mcp-works/reel.mp4"
     }
   ]
 }

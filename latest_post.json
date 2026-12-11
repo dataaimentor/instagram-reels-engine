@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-11",
-  "slug": "context-engineering",
-  "tag": "reel-2026-12-11-context-engineering",
-  "title": "Prompting vs Context Engineering",
-  "archive_dir": "archive/2026-12-11-context-engineering",
+  "date": "2026-12-12",
+  "slug": "how-mcp-works",
+  "tag": "reel-2026-12-12-how-mcp-works",
+  "title": "How MCP Connects AI to Everything",
+  "archive_dir": "archive/2026-12-12-how-mcp-works",
   "video": "output/reel.mp4",
   "cover": "output/cover.jpg",
-  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-11-context-engineering/reel.mp4",
-  "duration_sec": 27.62
+  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/main/archive/2026-12-12-how-mcp-works/reel.mp4",
+  "duration_sec": 27.06
 }

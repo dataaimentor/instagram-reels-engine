@@ -1,0 +1,130 @@
+{
+  "slug": "how-mcp-works",
+  "pillar": "MCP & AI Agents",
+  "title": "How MCP Connects AI to Everything",
+  "layout_style": "grid_blueprint",
+  "badge": "MCP \u2022 AI PROTOCOL",
+  "hook_summary": "Stop writing custom glue code for every AI database integration. MCP creates one standard protocol.",
+  "scenes": [
+    {
+      "type": "comparison_table",
+      "headline": "OLD WAY VS",
+      "accent_headline": "MODERN STACK.",
+      "narration": "Stop writing custom glue code for every AI database integration.",
+      "subtitle": "HEAD-TO-HEAD COMPARISON",
+      "col_feature": "STANDARD",
+      "col_old": "CUSTOM ADAPTERS",
+      "col_new": "MCP PROTOCOL",
+      "rows": [
+        {
+          "feature": "GLUE CODE",
+          "old_val": "\u2717 100+ CLIENTS",
+          "new_val": "\u2713 1 STANDARD"
+        },
+        {
+          "feature": "TOOL DISCOVERY",
+          "old_val": "\u2717 HARDCODED JSON",
+          "new_val": "\u2713 DYNAMIC SCHEMA"
+        },
+        {
+          "feature": "MAINTENANCE",
+          "old_val": "\u2717 HIGH OVERHEAD",
+          "new_val": "\u2713 ZERO PER AGENT"
+        },
+        {
+          "feature": "PORTABILITY",
+          "old_val": "\u2717 VENDOR LOCKED",
+          "new_val": "\u2713 ANY AI CLIENT"
+        }
+      ],
+      "footer": "MODERN ARCHITECTURE WINS"
+    },
+    {
+      "type": "concept_cards",
+      "headline": "WHY THIS",
+      "accent_headline": "WORKS BETTER.",
+      "narration": "Three foundational pillars deliver massive speed, precision, and reliability.",
+      "subtitle": "CORE ENGINEERING PILLARS",
+      "cards": [
+        {
+          "symbol": "\u26a1",
+          "title": "HOW FOUNDATION",
+          "detail": "High-throughput core processing with real-time sync"
+        },
+        {
+          "symbol": "\ud83e\udde0",
+          "title": "MCP AUTOMATION",
+          "detail": "Autonomous orchestration and intelligent state flow"
+        },
+        {
+          "symbol": "\ud83d\udee1\ufe0f",
+          "title": "CONNECTS GOVERNANCE",
+          "detail": "Strict schema validation and automated guards"
+        }
+      ],
+      "footer": "3 CORE PRINCIPLES"
+    },
+    {
+      "type": "code_terminal",
+      "headline": "MINIMAL CODE.",
+      "accent_headline": "MAXIMUM IMPACT.",
+      "narration": "With clean APIs and typed schemas, production implementation takes only a few lines.",
+      "subtitle": "PRODUCTION CODE PATTERN",
+      "filename": "mcp_server.py",
+      "lang": "python",
+      "code": [
+        "from mcp.server.fastmcp import FastMCP",
+        "",
+        "mcp = FastMCP('analytics-server')",
+        "",
+        "@mcp.tool()",
+        "def get_status(job_id: str) -> dict:",
+        "    '''Telemetry for a pipeline.'''",
+        "    return {'job': job_id, 'status': 'OK'}",
+        "",
+        "mcp.run()"
+      ],
+      "status": "STDIO PROTOCOL \u00b7 READY"
+    },
+    {
+      "type": "metric_callout",
+      "headline": "PROVEN RESULTS.",
+      "accent_headline": "MEASURED AT SCALE.",
+      "narration": "The performance improvements in latency, recall, and reliability speak for themselves.",
+      "subtitle": "PRODUCTION BENCHMARKS",
+      "metrics": [
+        {
+          "stat": "100%",
+          "tag": "STANDARDIZED",
+          "label": "Unified protocol across databases, files, and APIs"
+        },
+        {
+          "stat": "0",
+          "tag": "CUSTOM ADAPTERS",
+          "label": "Write tool server once and reuse across any agent"
+        },
+        {
+          "stat": "< 5ms",
+          "tag": "TOOL DISCOVERY",
+          "label": "Instant JSON schema reflection over standard transports"
+        }
+      ],
+      "footer": "TESTED IN REAL PRODUCTION"
+    },
+    {
+      "type": "cta_card",
+      "headline": "MASTER DATA & AI.",
+      "accent_headline": "DAILY BREAKDOWNS.",
+      "narration": "Follow Data A.I. Mentor for daily deep-dives into modern data and AI engineering.",
+      "subtitle": "DAILY DATA & AI ANIMATIONS",
+      "takeaways": [
+        "MCP is the USB-C standard for AI applications",
+        "Write your server once and reuse across any agent",
+        "Decouples LLM clients from underlying infrastructure"
+      ],
+      "cta_title": "Follow @dataaimentor",
+      "cta_button": "FOLLOW @DATAAIMENTOR ->"
+    }
+  ],
+  "theme": "terracotta_cream"
+}
