@@ -2,6 +2,7 @@
 
 import copy
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -111,10 +112,10 @@ class ReelsPipelineTest(unittest.TestCase):
     def test_procedural_first_scene_uses_topic_hook(self):
         for idx, topic in enumerate(TOPICS[:len(generate.ARCHETYPES)]):
             spec = generate.synthesize_spec(topic, topic_index=idx)
-            expected = (generate.synthesize_spec(topic, topic_index=idx)["hook_summary"] or "").split(". ")[0]
+            expected = re.split(r"(?<=[.!?])\s+", spec["hook_summary"])[0].strip()
             self.assertTrue(spec["scenes"][0]["narration"])
             self.assertLessEqual(len(spec["scenes"][0]["narration"]), 130)
-            self.assertNotIn("Here is how", spec["scenes"][0]["narration"])
+            self.assertEqual(spec["scenes"][0]["narration"], expected[:130].rstrip())
 
     def test_renderer_defaults_to_no_intro_delay(self):
         renderer_source = (ROOT / "src" / "render.py").read_text(encoding="utf-8")
