@@ -275,7 +275,7 @@ def build_prompt(topic: dict, scene4_type: str = "clock_cycle") -> str:
       "footer": "max 40 chars"
     },"""
 
-    return f"""You are writing a fast-paced, punchy 28-second vertical Instagram Reel script & visual storyboard for @dataaimentor.
+    return f"""You are writing a fast-paced, punchy 22-second vertical Instagram Reel script & visual storyboard for @dataaimentor. The first frame and first spoken sentence must deliver the hook immediately; no title-card intro.
 Topic: "{topic['title']}"
 Pillar: {topic['pillar']}
 Scope: {topic['scope']}
@@ -284,7 +284,7 @@ Style rules:
 - Focus strictly on Data Engineering, AI Engineering, MCP, APIs, Gen AI, or AI Agents.
 - Technical accuracy first: real APIs/patterns, clear plain-English narration, zero buzzword fluff.
 - Short, punchy ALL-CAPS visual headlines (max 22 chars per line), clean ASCII punctuation only (no emojis in scene JSON).
-- Spoken `narration` per scene: 1 natural conversational sentence (90-130 chars) that sounds smooth read aloud.
+- Spoken `narration` per scene: 1 natural conversational sentence (70-120 chars). Scene 1 must state the specific pain, surprising insight, or outcome in its first words; never start with 'Here is how' or a generic introduction.
 - Respect EVERY character limit strictly. Return ONLY valid JSON.
 
 Schema (exactly 5 scenes in this exact order):
