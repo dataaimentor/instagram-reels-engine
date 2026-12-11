@@ -34,6 +34,8 @@ jobs:
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Render sample Reel without external API calls
+        env:
+          REEL_FPS: "8"
         run: python src/generate.py --spec sample/mcp-explained.json --no-tts
       - name: Upload visual review artifacts
         uses: actions/upload-artifact@v4
