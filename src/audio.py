@@ -1,10 +1,11 @@
-"""Free, open-source voiceover (edge-tts) and smooth procedural ambient audio mixer."""
+"""Fully local Kokoro ONNX voiceover and smooth procedural ambient audio mixer."""
 
 from __future__ import annotations
 
-import asyncio
 import math
 import os
+import urllib.request
+from functools import lru_cache
 import re
 import struct
 import subprocess
@@ -13,9 +14,10 @@ from pathlib import Path
 
 import imageio_ffmpeg
 
-VOICE = os.environ.get("REEL_VOICE", "en-US-BrianNeural")
-FALLBACK_VOICES = (VOICE, "en-US-AvaNeural", "en-US-AndrewNeural", "en-US-EmmaNeural")
-VOICE_RATE = os.environ.get("REEL_VOICE_RATE", "-2%")
+VOICE = os.environ.get("REEL_VOICE", "af_heart")
+KOKORO_DIR = Path(os.environ.get("KOKORO_DIR", Path.home() / ".cache" / "kokoro"))
+KOKORO_BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+KOKORO_FILES = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
 SAMPLE_RATE = 44100
 
 
@@ -44,22 +46,33 @@ def _normalize_tts_text(text: str) -> str:
     return re.sub(r"@?dataaimentor", "Data A.I. Mentor", text, flags=re.IGNORECASE)
 
 
-async def _synthesize_edge_tts(text: str, out_mp3: Path) -> None:
-    import edge_tts
+def _ensure_kokoro_models() -> Path:
+    KOKORO_DIR.mkdir(parents=True, exist_ok=True)
+    for name in KOKORO_FILES:
+        path = KOKORO_DIR / name
+        if not path.exists() or path.stat().st_size < 1_000_000:
+            tmp = path.with_suffix(path.suffix + ".part")
+            urllib.request.urlretrieve(KOKORO_BASE + name, tmp)
+            tmp.replace(path)
+    return KOKORO_DIR
 
+
+@lru_cache(maxsize=1)
+def _kokoro_engine():
+    from kokoro_onnx import Kokoro
+    folder = _ensure_kokoro_models()
+    return Kokoro(str(folder / KOKORO_FILES[0]), str(folder / KOKORO_FILES[1]))
+
+
+def _synthesize_local_tts(text: str, out_wav: Path) -> None:
+    import numpy as np
+    import soundfile as sf
     spoken_text = _normalize_tts_text(text)
-    candidates = [VOICE, VOICE] + [v for v in FALLBACK_VOICES if v != VOICE]
-    last_exc: Exception | None = None
-    for voice in candidates:
-        try:
-            communicate = edge_tts.Communicate(spoken_text, voice=voice, rate=VOICE_RATE)
-            await communicate.save(str(out_mp3))
-            if out_mp3.exists() and out_mp3.stat().st_size > 500:
-                return
-        except Exception as exc:
-            last_exc = exc
-            await asyncio.sleep(0.5)
-    raise RuntimeError(f"edge-tts failed across all fallback voices: {last_exc}")
+    samples, sample_rate = _kokoro_engine().create(spoken_text, voice=VOICE, speed=1.02, lang="en-us")
+    samples = np.asarray(samples, dtype=np.float32)
+    if samples.size < sample_rate * 0.5 or float(np.abs(samples).max()) < 0.01:
+        raise RuntimeError(f"Kokoro produced empty or silent audio for voice {VOICE}")
+    sf.write(out_wav, samples, sample_rate)
 
 
 def generate_ambient_bed(duration_sec: float, out_wav: Path) -> Path:
@@ -132,19 +145,19 @@ def build_audio_track(
 
     for idx, scene in enumerate(scenes):
         narration = str(scene.get("narration", "")).strip()
-        tts_mp3 = work_dir / f"voice_{idx}.mp3"
+        tts_wav = work_dir / f"voice_{idx}_raw.wav"
         padded_wav = work_dir / f"voice_{idx}.wav"
 
         dur = 0.0
         if use_tts and narration:
             try:
-                asyncio.run(_synthesize_edge_tts(narration, tts_mp3))
-                raw_dur = probe_duration(tts_mp3)
+                _synthesize_local_tts(narration, tts_wav)
+                raw_dur = probe_duration(tts_wav)
                 if raw_dur > 0.3:
                     dur = max(3.0, raw_dur + pad_between)
                     subprocess.run(
                         [
-                            ffmpeg, "-y", "-i", str(tts_mp3),
+                            ffmpeg, "-y", "-i", str(tts_wav),
                             "-af",
                             f"aresample={SAMPLE_RATE},afade=t=in:st=0:d=0.04,apad=whole_dur={dur:.3f}",
                             "-ac", "1", "-ar", str(SAMPLE_RATE),
@@ -155,8 +168,7 @@ def build_audio_track(
                     )
                     clip_paths.append(padded_wav)
             except Exception as exc:
-                print(f"TTS fallback for scene {idx} ({exc})")
-                dur = 0.0
+                raise RuntimeError(f"Local Kokoro TTS failed for scene {idx}: {exc}") from exc
 
         if dur <= 0.0:
             words = max(8, len(narration.split()))
