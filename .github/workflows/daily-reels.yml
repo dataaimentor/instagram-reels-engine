@@ -23,7 +23,7 @@ jobs:
     # Scheduled runs stay off until repository variable AUTO_PUBLISH is "true".
     if: github.event_name == 'workflow_dispatch' || vars.AUTO_PUBLISH == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     env:
       PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
     steps:
