@@ -42,19 +42,10 @@ class ReelsPipelineTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             generate.validate(bad)
 
-    def test_generation_with_retry_mocked(self):
-        calls = {"n": 0}
-
-        def fake_gemini(prompt, temperature=0.5):
-            calls["n"] += 1
-            if calls["n"] == 1:
-                return {"scenes": []}
-            return copy.deepcopy(SAMPLE)
-
-        with mock.patch.object(generate, "call_gemini", fake_gemini):
-            spec = generate.generate_spec(TOPICS[0])
+    def test_generation_uses_local_procedural_synthesizer(self):
+        spec = generate.generate_spec(TOPICS[0])
         generate.validate(spec)
-        self.assertEqual(calls["n"], 2)
+        self.assertEqual(spec["slug"], TOPICS[0]["slug"])
 
     def test_procedural_audio_builds_master_wav(self):
         with tempfile.TemporaryDirectory() as tmp:
