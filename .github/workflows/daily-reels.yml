@@ -1,9 +1,11 @@
 name: Daily Data & AI Animated Reels
 
 on:
-  schedule:
-    # 01:30 UTC = 7:00 AM IST daily
-    - cron: "30 1 * * *"
+  # Schedule paused on 12 Dec 2026: @dataaimentor now gets 3 posts a day from dataaimentor-content-platform (08:00 IST reel) and the guides lessons; this 07:00 IST reel landed an hour before the 08:00 reel.
+  # To post on a schedule again, uncomment the schedule lines below (or revert this PR).
+  # schedule:
+  #  # 01:30 UTC = 7:00 AM IST daily
+  #  - cron: "30 1 * * *"
   workflow_dispatch:
     inputs:
       publish:
