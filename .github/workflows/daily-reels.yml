@@ -41,9 +41,14 @@ jobs:
       - name: Run pipeline tests
         run: python -m unittest discover -s tests -v
 
-      - name: Generate storyboard & render 9:16 animated Reel
+      - name: Cache local Kokoro model weights
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-onnx-v1.0
+      - name: Generate storyboard & render 9:16 animated Reel (local-only)
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          KOKORO_DIR: ~/.cache/kokoro
         run: python src/generate.py
 
       - name: Save Reel preview artifact
