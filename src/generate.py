@@ -13,9 +13,6 @@ import json
 import os
 import re
 import sys
-import time
-import urllib.error
-import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -28,8 +25,6 @@ TOPICS = ROOT / "topics.json"
 HISTORY = ROOT / "history.json"
 OUT = ROOT / "output"
 IST = timezone(timedelta(hours=5, minutes=30))
-MODELS = [m.strip() for m in os.environ.get(
-    "GEMINI_MODEL", "gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash").split(",") if m.strip()]
 MAX_HASHTAGS = 5
 ATTEMPTS = 3
 THEMES = (
@@ -40,102 +35,6 @@ THEMES = (
     "emerald_paper",
     "cobalt_blueprint",
 )
-
-
-def discover_models(key: str) -> list[str]:
-    """Discover available generateContent Gemini models for this API key, prioritized."""
-    candidates: list[str] = []
-    req = urllib.request.Request(
-        "https://generativelanguage.googleapis.com/v1beta/models",
-        headers={"x-goog-api-key": key},
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            data = json.load(resp)
-        for m in data.get("models", []):
-            if "generateContent" not in m.get("supportedGenerationMethods", []):
-                continue
-            name = m.get("name", "").removeprefix("models/")
-            lower = name.lower()
-            if any(s in lower for s in ("embedding", "tts", "image", "live", "cyber", "aqa", "robotics", "computer-use")):
-                continue
-            if "gemini" in lower:
-                candidates.append(name)
-    except Exception as exc:
-        print(f"Model discovery warning: {exc}", file=sys.stderr)
-
-    def rank(name: str) -> tuple[int, str]:
-        lower = name.lower()
-        if lower == "gemini-3.8-flash":
-            return (0, lower)
-        if "3." in lower and "flash" in lower:
-            return (1, lower)
-        if "flash" in lower:
-            return (2, lower)
-        if "3." in lower and "pro" in lower:
-            return (3, lower)
-        if "pro" in lower:
-            return (4, lower)
-        return (5, lower)
-
-    ordered = list(MODELS)
-    for c in sorted(set(candidates), key=rank):
-        if c not in ordered:
-            ordered.append(c)
-    return ordered[:10]
-
-
-def _parse_json_response(raw: str) -> dict:
-    text = raw.strip()
-    if text.startswith("```"):
-        text = re.sub(r"^```(?:json)?\s*", "", text)
-        text = re.sub(r"\s*```$", "", text)
-    return json.loads(text)
-
-
-def call_gemini(prompt: str, temperature: float = 0.5) -> dict:
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key:
-        raise RuntimeError("GEMINI_API_KEY is not set")
-    payload = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": temperature,
-            "responseMimeType": "application/json",
-            "maxOutputTokens": 16384,
-        },
-    }).encode()
-    models = discover_models(key)
-    skip: set[str] = set()
-    last = "no model tried"
-    for wait in (0, 20, 60):
-        time.sleep(wait)
-        for model in models:
-            if model in skip:
-                continue
-            req = urllib.request.Request(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                data=payload,
-                headers={"Content-Type": "application/json", "x-goog-api-key": key},
-            )
-            try:
-                with urllib.request.urlopen(req, timeout=180) as resp:
-                    data = json.load(resp)
-                parts = data["candidates"][0]["content"]["parts"]
-                return _parse_json_response("".join(p.get("text", "") for p in parts if not p.get("thought")))
-            except urllib.error.HTTPError as exc:
-                last = f"{model}: HTTP {exc.code} {exc.read().decode(errors='replace')[:300]}"
-                if exc.code in (401, 403):
-                    raise RuntimeError(last) from exc
-                if exc.code in (400, 404):
-                    skip.add(model)
-            except (urllib.error.URLError, TimeoutError, KeyError, IndexError, json.JSONDecodeError) as exc:
-                last = f"{model}: {type(exc).__name__}: {exc}"
-            print(f"Gemini attempt failed - {last}", file=sys.stderr)
-    raise RuntimeError(f"Gemini failed: {last}")
-
-
-_ORIGINAL_CALL_GEMINI = call_gemini
 
 
 def need(condition: bool, message: str) -> None:
@@ -343,34 +242,10 @@ def theme_for_index(index: int) -> str:
 
 
 def generate_spec(topic: dict, topic_index: int = 0) -> dict:
+    """Build a deterministic storyboard locally; no hosted model API is used."""
     theme = theme_for_index(topic_index)
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
-    use_gemini = os.environ.get("USE_GEMINI", "false").lower() in ("1", "true", "yes")
-    is_mocked = call_gemini is not _ORIGINAL_CALL_GEMINI
     arch = ARCHETYPES[topic_index % len(ARCHETYPES)]
-
-    # Only call Gemini if explicitly requested via USE_GEMINI=true or when mocked in unit tests
-    if is_mocked or (use_gemini and key):
-        scene4_type = "grid_matrix" if topic_index % 2 == 1 else "clock_cycle"
-        prompt = build_prompt(topic, scene4_type=scene4_type)
-        feedback = ""
-        for attempt in range(1, ATTEMPTS + 1):
-            try:
-                spec = call_gemini(prompt + feedback)
-                spec["slug"] = topic["slug"]
-                spec["pillar"] = topic["pillar"]
-                spec["title"] = topic["title"]
-                spec["theme"] = theme
-                validate(spec)
-                return spec
-            except Exception as exc:
-                print(f"Gemini attempt {attempt}/{ATTEMPTS} warning: {exc}", file=sys.stderr)
-                feedback = f"\n\nPrevious JSON failed validation: {exc}. Return a corrected full JSON."
-        if is_mocked:
-            raise RuntimeError("Gemini could not produce a valid Reel storyboard")
-
-    # 100% Free Open-Source Procedural AI Engine (zero cost, 0 quota limits, dynamic 6 archetypes)
-    print(f"[FREE OSS ENGINE] Generating Reel for '{topic['title']}' using Archetype '{arch}'")
+    print(f"[LOCAL OSS ENGINE] Generating Reel for '{topic['title']}' using Archetype '{arch}'")
     spec = synthesize_spec(topic, topic_index=topic_index)
     spec["theme"] = theme
     validate(spec)
