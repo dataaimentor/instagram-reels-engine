@@ -1,0 +1,115 @@
+{
+  "slug": "sql-left-join-where-trap",
+  "pillar": "SQL Interview Traps",
+  "title": "Your WHERE clause killed your LEFT JOIN",
+  "layout_style": "diagonal_stripe",
+  "badge": "SQL • JOIN TRAP",
+  "theme": "midnight_cyan",
+  "hook_summary": "You wrote LEFT JOIN, but one filter in WHERE quietly turned it into an INNER JOIN. Rows with no match are gone.",
+  "scenes": [
+    {
+      "type": "code_terminal",
+      "headline": "YOU WROTE LEFT JOIN.",
+      "accent_headline": "SQL RAN INNER JOIN.",
+      "narration": "You wrote a LEFT JOIN to keep every customer. But customers with no orders vanished. The bug is one line in WHERE.",
+      "subtitle": "WHERE DID THE MISSING ROWS GO?",
+      "filename": "customer_orders.sql",
+      "lang": "sql",
+      "code": [
+        "SELECT c.name, o.amount",
+        "FROM customers c",
+        "LEFT JOIN orders o",
+        "  ON o.customer_id = c.id",
+        "WHERE o.status = 'PAID';",
+        "-- customers with no orders: GONE"
+      ],
+      "status": "LEFT JOIN NOW ACTS LIKE INNER JOIN"
+    },
+    {
+      "type": "pipeline_flow",
+      "headline": "WHAT SQL",
+      "accent_headline": "ACTUALLY DOES.",
+      "narration": "The join keeps unmatched customers with NULL order columns. Then WHERE checks status equals PAID. NULL is never PAID, so they drop.",
+      "subtitle": "JOIN FIRST, THEN WHERE",
+      "steps": [
+        {
+          "title": "1. LEFT JOIN RUNS",
+          "detail": "No orders? o.status becomes NULL"
+        },
+        {
+          "title": "2. WHERE FILTERS",
+          "detail": "Checks o.status = 'PAID' on every row"
+        },
+        {
+          "title": "3. NULL = 'PAID'?",
+          "detail": "Unknown, so the row is filtered out"
+        },
+        {
+          "title": "4. RESULT",
+          "detail": "Same rows as an INNER JOIN"
+        }
+      ],
+      "footer": "THE FILTER RUNS AFTER THE JOIN"
+    },
+    {
+      "type": "code_terminal",
+      "headline": "MOVE THE FILTER",
+      "accent_headline": "INTO THE ON CLAUSE.",
+      "narration": "Move the filter into the ON clause. Now it only decides which orders match, and every customer stays.",
+      "subtitle": "SAME QUERY, ONE LINE MOVED",
+      "filename": "customer_orders_fixed.sql",
+      "lang": "sql",
+      "code": [
+        "SELECT c.name, o.amount",
+        "FROM customers c",
+        "LEFT JOIN orders o",
+        "  ON o.customer_id = c.id",
+        " AND o.status = 'PAID';",
+        "-- every customer kept, NULL if unpaid"
+      ],
+      "status": "ALL CUSTOMERS KEPT"
+    },
+    {
+      "type": "comparison_table",
+      "headline": "WHERE VS ON",
+      "accent_headline": "IN A LEFT JOIN.",
+      "narration": "Rule of thumb: filters on the right table go in ON. Filters on the left table, and IS NULL checks, stay in WHERE.",
+      "subtitle": "THE RULE TO REMEMBER",
+      "col_feature": "FILTER ON",
+      "col_old": "IN WHERE",
+      "col_new": "IN ON",
+      "rows": [
+        {
+          "feature": "RIGHT TABLE COLUMN",
+          "old_val": "✗ DROPS ROWS",
+          "new_val": "✓ KEEPS ALL LEFT"
+        },
+        {
+          "feature": "LEFT TABLE COLUMN",
+          "old_val": "✓ FILTERS LEFT",
+          "new_val": "✗ FILTERS NOTHING"
+        },
+        {
+          "feature": "o.id IS NULL",
+          "old_val": "✓ FINDS NO-MATCH",
+          "new_val": "✗ WRONG PLACE"
+        }
+      ],
+      "footer": "RIGHT TABLE FILTERS GO IN ON"
+    },
+    {
+      "type": "cta_card",
+      "headline": "CHECK YOUR",
+      "accent_headline": "DASHBOARDS TODAY.",
+      "narration": "Check your dashboard queries for this today. Save this reel and follow Data A I Mentor for one data trap every day.",
+      "subtitle": "ONE DATA TRAP EVERY DAY",
+      "takeaways": [
+        "A WHERE filter on the right table drops NULL rows",
+        "Put right-table filters in the ON clause",
+        "Keep left-table filters and IS NULL in WHERE"
+      ],
+      "cta_title": "Follow @dataaimentor",
+      "cta_button": "FOLLOW @DATAAIMENTOR ->"
+    }
+  ]
+}

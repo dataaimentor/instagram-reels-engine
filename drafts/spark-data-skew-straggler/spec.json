@@ -1,0 +1,119 @@
+{
+  "slug": "spark-data-skew-straggler",
+  "pillar": "Spark Performance",
+  "title": "199 tasks done. 1 task stuck for 40 minutes.",
+  "layout_style": "glow_mesh",
+  "badge": "SPARK • DATA SKEW",
+  "theme": "royal_indigo",
+  "hook_summary": "Your Spark job is not slow. One key holds most of your data, so one task does all the work.",
+  "scenes": [
+    {
+      "type": "metric_callout",
+      "headline": "199 TASKS: 2 MIN.",
+      "accent_headline": "1 TASK: 40 MIN.",
+      "narration": "199 tasks finish in two minutes. One task runs for forty. Your cluster is not too small. Your data is skewed.",
+      "subtitle": "OPEN THE STAGE TAB IN THE SPARK UI",
+      "metrics": [
+        {
+          "stat": "199",
+          "tag": "FAST TASKS",
+          "label": "Finish in about 2 minutes each"
+        },
+        {
+          "stat": "1",
+          "tag": "STRAGGLER",
+          "label": "Runs for 40 minutes while the stage waits"
+        },
+        {
+          "stat": "1 KEY",
+          "tag": "ROOT CAUSE",
+          "label": "One join key holds most rows, often NULL or 'unknown'"
+        }
+      ],
+      "footer": "MORE NODES WON'T FIX THIS"
+    },
+    {
+      "type": "concept_cards",
+      "headline": "WHY ONE TASK",
+      "accent_headline": "DOES ALL THE WORK.",
+      "narration": "A join or groupBy sends every row with the same key to the same partition. If one key has millions of rows, one task gets them all.",
+      "subtitle": "HOW A SHUFFLE SPLITS WORK",
+      "cards": [
+        {
+          "symbol": "#",
+          "title": "SAME KEY, SAME TASK",
+          "detail": "The shuffle hashes each key to one partition"
+        },
+        {
+          "symbol": "⚖",
+          "title": "ONE HOT KEY",
+          "detail": "NULLs or a default value often hold most of the rows"
+        },
+        {
+          "symbol": "⏱",
+          "title": "THE STAGE WAITS",
+          "detail": "A stage ends only when its slowest task ends"
+        }
+      ],
+      "footer": "SKEW, NOT A SMALL CLUSTER"
+    },
+    {
+      "type": "code_terminal",
+      "headline": "FIX 1: LET SPARK",
+      "accent_headline": "SPLIT THE SKEW.",
+      "narration": "First, check adaptive query execution is on. Spark 3 can split a skewed join partition into smaller tasks for you.",
+      "subtitle": "SPARK 3 ADAPTIVE QUERY EXECUTION",
+      "filename": "skew_fix.py",
+      "lang": "python",
+      "code": [
+        "spark.conf.set(",
+        "    'spark.sql.adaptive.enabled', 'true')",
+        "spark.conf.set(",
+        "    'spark.sql.adaptive.skewJoin.enabled', 'true')",
+        "",
+        "df = orders.join(customers, 'customer_id')"
+      ],
+      "status": "AQE SPLITS SKEWED PARTITIONS"
+    },
+    {
+      "type": "pipeline_flow",
+      "headline": "FIX 2: SALT",
+      "accent_headline": "THE HOT KEY.",
+      "narration": "If that is not enough, salt the hot key. Add a random number to it on the big table, so its rows spread over many tasks.",
+      "subtitle": "WHEN AQE IS NOT ENOUGH",
+      "steps": [
+        {
+          "title": "1. FIND THE HOT KEY",
+          "detail": "groupBy the key, count, sort descending"
+        },
+        {
+          "title": "2. ADD A SALT",
+          "detail": "Big table: key plus a random 0 to 9"
+        },
+        {
+          "title": "3. COPY THE SMALL SIDE",
+          "detail": "Repeat each small row for salts 0 to 9"
+        },
+        {
+          "title": "4. JOIN ON KEY + SALT",
+          "detail": "The hot key now runs as 10 tasks, not 1"
+        }
+      ],
+      "footer": "OR FILTER NULL KEYS BEFORE THE JOIN"
+    },
+    {
+      "type": "cta_card",
+      "headline": "NEXT SLOW JOB?",
+      "accent_headline": "CHECK FOR SKEW.",
+      "narration": "Next time a job is slow, check task times before adding nodes. Save this and follow Data A I Mentor for more.",
+      "subtitle": "ONE DATA TRAP EVERY DAY",
+      "takeaways": [
+        "One very slow task means skew, not a small cluster",
+        "Turn on AQE skew join handling in Spark 3",
+        "Salt hot keys, or filter NULL join keys first"
+      ],
+      "cta_title": "Follow @dataaimentor",
+      "cta_button": "FOLLOW @DATAAIMENTOR ->"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "slug": "sql-not-in-null-trap",
+  "pillar": "SQL Interview Traps",
+  "title": "NOT IN + one NULL = zero rows",
+  "layout_style": "split_minimal",
+  "badge": "SQL • INTERVIEW TRAP",
+  "theme": "obsidian_lime",
+  "hook_summary": "One NULL in a NOT IN subquery wipes out your whole result. No error, no warning, just zero rows.",
+  "scenes": [
+    {
+      "type": "code_terminal",
+      "headline": "THIS QUERY RETURNS",
+      "accent_headline": "ZERO ROWS.",
+      "narration": "This query returns zero rows. No error, no warning. Just one NULL hiding in the subquery.",
+      "subtitle": "SPOT THE BUG BEFORE THE SLIDE ENDS",
+      "filename": "find_inactive.sql",
+      "lang": "sql",
+      "code": [
+        "-- customers who never ordered",
+        "SELECT c.id, c.name",
+        "FROM customers c",
+        "WHERE c.id NOT IN (",
+        "  SELECT o.customer_id",
+        "  FROM orders o",
+        ");",
+        "-- one order has customer_id = NULL"
+      ],
+      "status": "RESULT: 0 ROWS · NO ERROR"
+    },
+    {
+      "type": "concept_cards",
+      "headline": "WHY IT HAPPENS.",
+      "accent_headline": "THREE-VALUED LOGIC.",
+      "narration": "NOT IN means not equal to every value. Anything compared with NULL is unknown, and unknown is never true, so every row drops.",
+      "subtitle": "SQL HAS TRUE, FALSE AND UNKNOWN",
+      "cards": [
+        {
+          "symbol": "≠",
+          "title": "NOT IN = A CHAIN OF <>",
+          "detail": "id <> 1 AND id <> 2 AND id <> NULL"
+        },
+        {
+          "symbol": "?",
+          "title": "ID <> NULL IS UNKNOWN",
+          "detail": "Not true, not false. Unknown."
+        },
+        {
+          "symbol": "∅",
+          "title": "WHERE KEEPS ONLY TRUE",
+          "detail": "TRUE AND UNKNOWN is UNKNOWN, so every row is dropped"
+        }
+      ],
+      "footer": "ONE NULL POISONS THE WHOLE LIST"
+    },
+    {
+      "type": "code_terminal",
+      "headline": "THE SAFE FIX.",
+      "accent_headline": "NOT EXISTS.",
+      "narration": "Use NOT EXISTS instead. It checks row by row, NULLs never match, and you get every customer you expected.",
+      "subtitle": "WORKS IN POSTGRES, MYSQL AND SPARK SQL",
+      "filename": "find_inactive_fixed.sql",
+      "lang": "sql",
+      "code": [
+        "SELECT c.id, c.name",
+        "FROM customers c",
+        "WHERE NOT EXISTS (",
+        "  SELECT 1 FROM orders o",
+        "  WHERE o.customer_id = c.id",
+        ");"
+      ],
+      "status": "RESULT: EVERY INACTIVE CUSTOMER"
+    },
+    {
+      "type": "comparison_table",
+      "headline": "NOT IN VS",
+      "accent_headline": "NOT EXISTS.",
+      "narration": "Interview answer: NOT IN breaks when the subquery has a NULL. NOT EXISTS does not. A LEFT JOIN with IS NULL also works.",
+      "subtitle": "SAY THIS IN YOUR NEXT INTERVIEW",
+      "col_feature": "CHECK",
+      "col_old": "NOT IN",
+      "col_new": "NOT EXISTS",
+      "rows": [
+        {
+          "feature": "NULL IN SUBQUERY",
+          "old_val": "✗ RETURNS 0 ROWS",
+          "new_val": "✓ RIGHT ANSWER"
+        },
+        {
+          "feature": "WARNS YOU?",
+          "old_val": "✗ SILENT",
+          "new_val": "✓ NOTHING TO WARN"
+        },
+        {
+          "feature": "SAFE DEFAULT",
+          "old_val": "✗ NO",
+          "new_val": "✓ YES"
+        }
+      ],
+      "footer": "USE NOT EXISTS FOR ANTI-JOINS"
+    },
+    {
+      "type": "cta_card",
+      "headline": "SAVE THIS FOR",
+      "accent_headline": "YOUR NEXT INTERVIEW.",
+      "narration": "Save this for your next SQL interview, and follow Data A I Mentor for one data trap every day.",
+      "subtitle": "ONE DATA TRAP EVERY DAY",
+      "takeaways": [
+        "NOT IN returns zero rows if the subquery has a NULL",
+        "NOT EXISTS ignores NULLs and gives the right rows",
+        "Or filter: WHERE customer_id IS NOT NULL"
+      ],
+      "cta_title": "Follow @dataaimentor",
+      "cta_button": "FOLLOW @DATAAIMENTOR ->"
+    }
+  ]
+}
