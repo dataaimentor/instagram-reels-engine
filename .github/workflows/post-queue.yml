@@ -1,0 +1,55 @@
+name: Post next queued reel
+
+# Posts one reel from queue/ per slot. Nothing is posted when the queue is empty.
+#   05:30 UTC = 11:00 AM IST, 11:30 UTC = 5:00 PM IST, 15:30 UTC = 9:00 PM IST
+# Set the repository variable QUEUE_PUBLISH=false to stop posting.
+on:
+  schedule:
+    - cron: "30 5 * * *"
+    - cron: "30 11 * * *"
+    - cron: "30 15 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show which reel would post"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-reels
+  cancel-in-progress: false
+
+jobs:
+  post:
+    if: vars.QUEUE_PUBLISH != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Pick the next due reel
+        id: pick
+        run: |
+          NEXT=$(python src/post_queue.py --pick)
+          echo "next=$NEXT" >> "$GITHUB_OUTPUT"
+          if [ -z "$NEXT" ]; then echo "Queue empty or nothing due: nothing posted."; else echo "Next reel: $NEXT"; cat "$NEXT/caption.txt"; fi
+      - name: Create GitHub Release (Zapier posts it to Instagram)
+        if: steps.pick.outputs.next != '' && env.DRY_RUN != 'true'
+        run: python src/post_queue.py --release "${{ steps.pick.outputs.next }}"
+      - name: Move the posted reel to archive/queue
+        if: steps.pick.outputs.next != '' && env.DRY_RUN != 'true'
+        run: |
+          git config user.name "dataaimentor-bot"
+          git config user.email "dataaimentor-bot@users.noreply.github.com"
+          git add -A queue archive/queue
+          git commit -m "chore: post queued reel ${{ steps.pick.outputs.next }}"
+          git pull --rebase
+          git push
