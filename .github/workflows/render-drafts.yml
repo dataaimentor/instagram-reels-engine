@@ -1,0 +1,48 @@
+name: Render draft reels (preview only, never posts)
+
+# Renders every drafts/<slug>/spec.json on a drafts/* branch into a preview
+# artifact. It creates no release and publishes nothing. Approved reels are
+# moved into queue/ by a separate PR, and post-queue.yml posts them.
+on:
+  push:
+    branches: ["drafts/**"]
+    paths: ["drafts/**/spec.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install chromium --with-deps
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-onnx-v1.0
+      - name: Render each draft spec
+        env:
+          KOKORO_DIR: ~/.cache/kokoro
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for spec in drafts/*/spec.json; do
+            [ -f "$spec" ] || continue
+            slug=$(basename "$(dirname "$spec")")
+            rm -rf output && mkdir -p output
+            python src/generate.py --spec "$spec"
+            mkdir -p "dist/$slug"
+            cp output/reel.mp4 output/cover.jpg output/caption.txt output/post.json "dist/$slug/"
+          done
+          ls -lR dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: draft-reels
+          path: dist/
