@@ -6,7 +6,7 @@ name: Render draft reels (preview only, never posts)
 on:
   push:
     branches: ["drafts/**"]
-    paths: ["drafts/**/spec.json"]
+    paths: ["drafts/**/spec.json", "drafts/**/punch.json"]
   workflow_dispatch:
 
 permissions:
@@ -29,7 +29,7 @@ jobs:
           key: kokoro-onnx-v1.0
       - name: Render each draft spec
         env:
-          KOKORO_DIR: ~/.cache/kokoro
+          KOKORO_DIR: /home/runner/.cache/kokoro
         run: |
           set -euo pipefail
           mkdir -p dist
@@ -38,6 +38,14 @@ jobs:
             slug=$(basename "$(dirname "$spec")")
             rm -rf output && mkdir -p output
             python src/generate.py --spec "$spec"
+            mkdir -p "dist/$slug"
+            cp output/reel.mp4 output/cover.jpg output/caption.txt output/post.json "dist/$slug/"
+          done
+          for spec in drafts/*/punch.json; do
+            [ -f "$spec" ] || continue
+            slug=$(basename "$(dirname "$spec")")
+            rm -rf output && mkdir -p output
+            python -m src.punch.render --spec "$spec" --out output
             mkdir -p "dist/$slug"
             cp output/reel.mp4 output/cover.jpg output/caption.txt output/post.json "dist/$slug/"
           done
