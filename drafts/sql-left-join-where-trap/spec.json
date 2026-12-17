@@ -99,9 +99,9 @@
     },
     {
       "type": "cta_card",
-      "headline": "CHECK YOUR",
-      "accent_headline": "DASHBOARDS TODAY.",
-      "narration": "Check your dashboard queries for this today. Save this reel and follow Data A I Mentor for one data trap every day.",
+      "headline": "SEND THIS TO",
+      "accent_headline": "YOUR DATA TEAM.",
+      "narration": "Send this to whoever owns your dashboards, and follow Data A I Mentor for one data trap every day.",
       "subtitle": "ONE DATA TRAP EVERY DAY",
       "takeaways": [
         "A WHERE filter on the right table drops NULL rows",
