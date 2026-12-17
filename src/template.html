@@ -1248,9 +1248,12 @@
         if (raw.trim().startsWith('#') || raw.trim().startsWith('--')) {
           return `<span class="code-comment">${esc(raw)}</span>`;
         }
-        return esc(raw)
-          .replace(/('[^']*')/g, '<span class="str">$1</span>')
-          .replace(/\b(from|import|def|async|return|if|not|raise|class|for|in)\b/g, '<span class="kw">$1</span>');
+        // One pass, so a keyword such as "class" is never matched inside the
+        // <span class="str"> markup that the string rule just added.
+        return esc(raw).replace(
+          /('[^']*')|\b(from|import|def|async|return|if|not|raise|class|for|in)\b/g,
+          (m, str, kw) => (str ? `<span class="str">${str}</span>` : `<span class="kw">${kw}</span>`)
+        );
       };
       lines.forEach((line, i) => {
         const el = document.getElementById(`code-line-${i}`);
