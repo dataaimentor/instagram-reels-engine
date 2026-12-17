@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-17",
+  "slug": "sql-not-in-null-trap",
+  "tag": "reel-2026-12-17-sql-not-in-null-trap",
+  "title": "NOT IN + one NULL = zero rows",
+  "archive_dir": "archive/2026-12-17-sql-not-in-null-trap",
+  "video": "output/reel.mp4",
+  "cover": "output/cover.jpg",
+  "video_url": "https://raw.githubusercontent.com/dataaimentor/instagram-reels-engine/drafts/batch-1/archive/2026-12-17-sql-not-in-null-trap/reel.mp4",
+  "duration_sec": 35.99
+}

@@ -1,0 +1,11 @@
+Your WHERE clause killed your LEFT JOIN ⚡
+
+You wrote LEFT JOIN, but one filter in WHERE quietly turned it into an INNER JOIN. Rows with no match are gone.
+
+Key takeaways:
+• A WHERE filter on the right table drops NULL rows
+• Put right-table filters in the ON clause
+• Keep left-table filters and IS NULL in WHERE
+
+Save this Reel and follow @dataaimentor for daily Data & AI breakdowns!
+

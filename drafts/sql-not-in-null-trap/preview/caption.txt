@@ -1,0 +1,11 @@
+NOT IN + one NULL = zero rows ⚡
+
+One NULL in a NOT IN subquery wipes out your whole result. No error, no warning, just zero rows.
+
+Key takeaways:
+• NOT IN returns zero rows if the subquery has a NULL
+• NOT EXISTS ignores NULLs and gives the right rows
+• Or filter: WHERE customer_id IS NOT NULL
+
+Save this Reel and follow @dataaimentor for daily Data & AI breakdowns!
+

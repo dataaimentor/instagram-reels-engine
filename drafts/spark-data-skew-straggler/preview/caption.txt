@@ -1,0 +1,11 @@
+199 tasks done. 1 task stuck for 40 minutes. ⚡
+
+Your Spark job is not slow. One key holds most of your data, so one task does all the work.
+
+Key takeaways:
+• One very slow task means skew, not a small cluster
+• Turn on AQE skew join handling in Spark 3
+• Salt hot keys, or filter NULL join keys first
+
+Save this Reel and follow @dataaimentor for daily Data & AI breakdowns!
+
